@@ -1,0 +1,10 @@
+Wingman 1.0 / live / F6F Hellcat
+No visible throttle response to tap
+Start heading 222.73 deg | start altitude 303.7 m
+13 requested taps
+Windows track B / Mac A
+Hold samples 547 | taps include hold and follow
+Closest sampled 3D gap 40.51 m
+No follow phase. See the hold log for the alignment checks.
+12 taps with corresponding telemetry changes
+Max scheduled release overrun: 16.3 ms

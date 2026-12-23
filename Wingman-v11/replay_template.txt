@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wingman 1.1 · Multiplayer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e7f4fb;background:#09141d;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1020px;margin:auto;padding:28px 20px}
+header,.line,.keys,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:700;letter-spacing:1.9px;font-size:12px;color:#adc6d9}header span:last-child,.gold{color:#ffca77}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.14;letter-spacing:-.04em;margin:20px 0 7px}
+h2{font-size:17px;letter-spacing:-.02em;margin:0}p{margin:4px 0 15px;color:#a8c4d7}
+article{background:#102331;border:1px solid #203b4f;border-radius:15px;padding:19px;margin:16px 0}
+.keys{gap:18px;font-size:13px}.cyan{color:#69dfdd}.muted,small{color:#a6c0d1}canvas{display:block;height:218px;width:100%}
+#err{height:145px;cursor:crosshair}nav{flex-wrap:nowrap}input{min-width:40px;flex:1;accent-color:#68dcdb}
+button,select{font:inherit;border-radius:7px;background:#172f42;color:#d2e5f1;border:1px solid #375368;padding:6px 12px;cursor:pointer}
+button{color:#0b2026;background:#69dfdd;border:0;font-weight:700;min-width:84px}output{width:70px;text-align:right}
+section{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px;border-top:1px solid #294354;padding-top:15px}
+strong{display:block;font-size:22px}summary{cursor:pointer;color:#b9cede}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+@media(max-width:630px){main{padding:18px 12px}article{padding:13px}section{grid-template-columns:1fr 1fr}strong{font-size:20px}canvas{height:165px}.keys{gap:13px}nav{gap:5px}button{min-width:67px;padding:6px 8px}#rate{padding:5px}}
+</style><main>
+<header><span>WINGMAN / 1.1</span><span>@MODE@</span></header>
+<h1>Automatic join and formation</h1>
+<p>@LABEL@ &nbsp;·&nbsp; @SCENE@</p>
+<article>
+<div class="line"><select id="view" aria-label="Map view"><option value="full">Full flight path</option><option value="close">Follow aircraft</option></select><div class="keys"><b class="gold">▲ Leader</b><b class="cyan">▲ Hellcat</b><b>◯ Assigned slot</b></div></div>
+<canvas id="map" aria-label="Windows and remote positions on the game map"></canvas>
+<nav><button id="play">Play</button><input aria-label="Flight time" id="scrub" type="range" min="0" step="1"><output id="time"></output>
+<select id="rate" aria-label="Playback speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="10">10×</option><option value="30">30×</option></select></nav>
+<section>
+<div><small>3D slot error</small><strong class="cyan" id="slot"></strong></div>
+<div><small>Horizontal gap</small><strong id="gap"></strong></div>
+<div><small>Hellcat speed</small><strong id="speed"></strong></div>
+<div><small>Leader speed</small><strong class="gold" id="leader"></strong></div>
+</section>
+<small><b id="phase"></b> &nbsp;·&nbsp; Leader course at approach start points right. The circle follows the recorded leader path.</small>
+</article>
+<article><div class="line"><h2>Flight data</h2><select id="metric" aria-label="Position metric"><option value="18">Altitude comparison</option><option value="12">Speed comparison</option><option value="17">Throttle</option><option value="7">3D slot error</option><option value="9">Ahead (+) / behind (−)</option><option value="10">Right (+) / left (−)</option><option value="11">Above (+) / below (−)</option></select></div>
+<div id="series" class="keys" style="justify-content:flex-start;margin-top:9px"><b class="gold">Leader</b><b class="cyan">Hellcat</b><span id="reference">− − Slot altitude</span></div>
+<canvas id="err" aria-label="Selected metric by game time in seconds"></canvas>
+<div class="line"><div>Mean error including approach <b>@MEAN@ m</b> &nbsp;·&nbsp; Peak <b>@PEAK@ m</b></div><b id="now" class="cyan"></b></div></article>
+<details><summary>Run details and keyboard responses</summary><pre>@SUMMARY@</pre></details></main>
+<script>
+const rows=@DATA@, el=id=>document.getElementById(id),scrub=el('scrub'),play=el('play'),rate=el('rate'),metric=el('metric');
+let lowX=0,highX=1,lowY=0,highY=1,anim=0,last=0,clock=0;
+for(const r of rows){lowX=Math.min(lowX,r[1],r[3],r[5]);highX=Math.max(highX,r[1],r[3],r[5]);lowY=Math.min(lowY,r[2],r[4],r[6]);highY=Math.max(highY,r[2],r[4],r[6])}
+const end=rows.at(-1)[0],cyan='#69dfdd',gold='#ffca77';scrub.max=rows.length-1;scrub.value=0;
+function ctx(id){const c=el(id),w=c.clientWidth,h=c.clientHeight,q=devicePixelRatio||1;if(c.width!==Math.round(w*q)||c.height!==Math.round(h*q)){c.width=Math.round(w*q);c.height=Math.round(h*q)}
+const g=c.getContext('2d');g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,w,h);g.font='12px system-ui';g.fillStyle='#a6c0d1';return [g,w,h]}
+function path(g,pts,color,width=1){g.beginPath();for(const p of pts)g.lineTo(...p);g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+function dot(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,2*Math.PI);g.lineWidth=1.6;g.strokeStyle=color;g.stroke()}
+function map(i,r){
+const [g,w,h]=ctx('map'),close=el('view').value==='close';
+const dx=Math.max(260,1.8*Math.abs(r[1]-r[3]),2.6*Math.abs(r[1]-r[5]),2.6*Math.abs(r[5]-r[3]));
+const dy=Math.max(75,2.6*Math.abs(r[2]-r[4]),3*Math.abs(r[2]-r[6]),3*Math.abs(r[6]-r[4]));
+const s=Math.min((w-52)/(close?dx:highX-lowX),(h-54)/(close?dy:highY-lowY));
+const X=x=>w/2+s*(x-(close?(r[1]+r[3])/2:(lowX+highX)/2)),Y=y=>h/2+s*(y-(close?(r[2]+r[4])/2:(lowY+highY)/2));
+if(close){g.strokeStyle='#203b4e';g.lineWidth=1;for(let m=Math.floor((r[1]-dx)/50)*50;m<r[1]+dx;m+=50)path(g,[[X(m),10],[X(m),h-24]],'#1d3647')}
+g.setLineDash([3,6]);path(g,[[X(0),Y(0)],[X(highX),Y(0)]],'#345365');g.setLineDash([]);
+const stride=Math.max(1,Math.floor(i/1500)),pts=[];
+for(let j=0;j<i;j+=stride)pts.push(rows[j]);pts.push(r);
+const lead=pts.map(a=>[X(a[3]),Y(a[4])]);path(g,lead,gold,2);path(g,pts.map(a=>[X(a[1]),Y(a[2])]),cyan,2);
+function plane(x,y,ang,color){g.save();g.translate(X(x),Y(y));g.rotate(ang*Math.PI/180);g.beginPath();g.moveTo(10,0);g.lineTo(-7,-6);g.lineTo(-4,0);g.lineTo(-7,6);g.closePath();g.fillStyle=color;g.fill();g.strokeStyle='#09141d';g.lineWidth=1;g.stroke();g.restore()}
+plane(r[3],r[4],r[13],gold);plane(r[1],r[2],r[14],cyan);dot(g,X(r[5]),Y(r[6]),11,'white');
+const m=[1000,500,200,100,50,20,10,5,1].find(n=>n*s<w*.25)||1;path(g,[[14,h-9],[14+m*s,h-9]],'#a6c0d1',2);g.fillText(m+' m',14,h-15)}
+function graph(r){
+const [g,w,h]=ctx('err'),k=+metric.value,speed=k===12,throttle=k===17,alt=k===18;
+const keys=alt?[19,20,18]:speed?[15,16,12]:[k],unit=speed?' km/h':throttle?'%':' m';
+el('series').style.display=speed||alt?'flex':'none';el('reference').textContent=alt?'− − Slot altitude':'− − Requested speed';
+let lo=Infinity,hi=-Infinity;
+for(const p of rows)for(const key of keys){lo=Math.min(lo,p[key]);hi=Math.max(hi,p[key])}
+const max=(speed||alt)?Math.ceil(hi)+1:throttle?100:Math.max(1,Math.ceil(Math.max(-lo,hi)));
+const min=(speed||alt)?Math.floor(lo)-1:throttle||k===7?0:-max;
+const X=t=>52+(w-70)*t/end,Y=y=>15+(h-40)*(max-y)/(max-min);
+g.textAlign='right';for(const v of [max,(max+min)/2,min]){path(g,[[X(0),Y(v)],[X(end),Y(v)]],'#294354');g.fillText(v+((speed||alt)?'':unit),46,Y(v)+4)}
+g.textAlign='center';for(let j=0;j<=5;j++)g.fillText((end*j/5).toFixed(end<10?1:0)+'s',X(end*j/5),h-5);
+for(const key of keys){g.setLineDash((key===16||key===20)?[4,5]:[]);path(g,rows.filter((p,j)=>j%Math.max(1,Math.floor(rows.length/1600))===0||j===rows.length-1).map(p=>[X(p[0]),Y(p[key])]),(key===15||key===19)?gold:(key===16||key===20)?'#bcc7d2':cyan,(key===16||key===20)?1.4:2)}
+g.setLineDash([]);path(g,[[X(r[0]),15],[X(r[0]),h-25]],'#b4c8d7');dot(g,X(r[0]),Y(r[k]),4,'#fff');
+el('now').textContent=r[k].toFixed(2)+unit+' at '+r[0].toFixed(2)+' s';
+el('phase').textContent=r[22]+' · Altitude '+r[18].toFixed(1)+' m · Slot '+r[20].toFixed(1)+' m · Throttle '+r[17].toFixed(0)+'%'}
+function draw(){const i=+scrub.value,r=rows[i];map(i,r);graph(r);el('time').textContent=r[0].toFixed(2)+' s';for(const [id,k] of [['slot',7],['gap',8],['speed',12],['leader',15]])el(id).textContent=r[k].toFixed(1)+(k<10?' m':' km/h')}
+function stop(){cancelAnimationFrame(anim);anim=0;play.textContent='Play'}
+function seek(t){let l=0,h=rows.length-1;while(l<h){const m=(l+h)>>1;if(rows[m][0]<t)l=m+1;else h=m}scrub.value=l;draw()}
+function frame(t){clock+=(t-last)*.001*+rate.value;last=t;seek(clock);if(clock>=end)stop();else anim=requestAnimationFrame(frame)}
+play.onclick=()=>{if(anim)return stop();clock=+scrub.value===rows.length-1?0:rows[+scrub.value][0];play.textContent='Pause';last=performance.now();anim=requestAnimationFrame(frame)};
+scrub.oninput=()=>{stop();draw()};el('err').onclick=e=>{stop();seek(end*(e.offsetX-52)/(el('err').clientWidth-70))};
+el('view').onchange=metric.onchange=window.onresize=draw;draw();
+</script></html>

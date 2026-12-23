@@ -1,0 +1,24 @@
+Wingman 0.8 / live / F6F Hellcat
+90-second test complete
+Start heading 262.12 deg | start altitude 3145.2 m
+2584 samples, 99 requested taps
+Route seed 153230219
+Virtual leader | trail 100 m | observed motion only
+3D slot error: mean 4.48 m | max 14.19 m | final 2.56 m
+Final horizontal separation 100.13 m | along -0.10 m | lateral +2.38 m
+Mean absolute along error 3.04 m | lateral error 2.03 m
+Horizontal gap range 96.05 to 113.72 m
+Leader altitude range 3121.2 to 3153.2 m
+Leader speed range 451.9 to 461.3 km/h
+After 5 s: mean slot error 4.69 m | 100.0% of samples within 25 m
+First throttle command Shift at 1.23 s
+99 taps with corresponding telemetry changes
+Max scheduled release overrun: 15.3 ms
+Time recorded: 89.99 seconds
+Final heading 261.54 deg | remaining heading error -0.14 deg
+Taps by key: KeyW 6, KeyS 10, KeyA 14, KeyD 11, Shift 27, Control 31
+Final speed 461.0 km/h | final throttle 87%
+Altitude relative to slot (m): mean absolute error 1.34, max 3.32
+Steering heading (deg): mean absolute error 1.37, max 2.72
+Speed (m/s): mean absolute error 0.84, max 3.15
+Commanded speed (km/h): mean absolute error 3.01, max 11.35

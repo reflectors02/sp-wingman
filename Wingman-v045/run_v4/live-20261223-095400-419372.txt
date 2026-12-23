@@ -1,0 +1,15 @@
+Wingman 0.4.5 / live / F6F Hellcat
+F9 stop
+Start heading 207.6 deg | requested change -8 deg
+Targets: 626.1 m, 199.6 deg, 398.0 km/h (110.6 m/s)
+584 samples, 35 requested taps
+35 taps with corresponding telemetry changes
+Max scheduled release overrun: 14.1 ms
+Time recorded: 20.33 seconds
+Final heading 199.68 deg | remaining heading error -0.09 deg
+Taps by key: KeyW 1, KeyS 13, KeyA 4, KeyD 4, Shift 0, Control 13
+Final speed 402.6 km/h | final throttle 81%
+Altitude (m): mean absolute error 1.93, max 3.01
+Heading (deg): mean absolute error 2.01, max 8.61
+Speed (m/s): mean absolute error 1.83, max 2.59
+Speed (km/h): mean absolute drift 6.60, max 9.33

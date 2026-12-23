@@ -1,0 +1,11 @@
+Wingman 0.4.3 / preview / F6F Hellcat
+Game lost focus
+Targets: 1121.4 m, 136.8 deg, 483.5 km/h (134.3 m/s)
+286 samples, 26 proposed taps only
+Time recorded: 10.14 seconds
+Altitude (m): mean absolute drift 91.92, max 195.01
+Heading (deg): mean absolute drift 12.32, max 49.09
+Speed (m/s): mean absolute drift 4.98, max 10.29
+Speed (km/h): mean absolute drift 17.94, max 37.05
+Preview recorded manual flight only. Wingman sent no keys.
+Samples beyond live limits with suggestions suspended: 105

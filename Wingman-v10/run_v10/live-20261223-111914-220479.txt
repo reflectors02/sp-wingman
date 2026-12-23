@@ -1,0 +1,10 @@
+Wingman 1.0 / live / F6F Hellcat
+Game lost focus
+Start heading 52.65 deg | start altitude 550.1 m
+106 requested taps
+Windows track B / Mac A
+Hold samples 1377 | taps include hold and follow
+Closest sampled 3D gap 4152.94 m
+No follow phase. See the hold log for the alignment checks.
+106 taps with corresponding telemetry changes
+Max scheduled release overrun: 15.6 ms

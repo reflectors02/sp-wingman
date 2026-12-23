@@ -1,0 +1,27 @@
+"""Build an offline, interactive view from the exact frames saved to CSV."""
+from html import escape
+from math import cos,sin,degrees
+from pathlib import Path
+import json
+
+def save_report(path,route,rows,lines,*,demo=False):
+    a=route.a
+    def local(x,z):
+        dx,dz=x-route.x0,z-route.z0
+        return dx*sin(a)+dz*cos(a), dx*cos(a)-dz*sin(a)
+    data=[]
+    for row,n in zip(rows,route.history,strict=True):
+        values=(n.leader_time_s,*local(row[3],row[5]),*local(n.leader_x,n.leader_z),
+                *local(n.slot_x,n.slot_z),n.slot_error_m,n.separation_m,n.along_error_m,
+                n.lateral_error_m,row[9]-route.alt,row[-6]*3.6,n.leader_course_deg-degrees(a),
+                row[12]-degrees(a),n.leader_kmh)
+        data.append([round(x,4) for x in values])
+    mode='SIMULATED EXAMPLE' if demo else 'MANUAL PREVIEW' if 'preview' in lines[0] else 'LIVE FLIGHT'
+    label='Offline simulation only. No in-game results.' if demo else lines[1]
+    template=Path(__file__).with_name('replay_template.txt').read_text(encoding='utf-8')
+    page=(template.replace('@MODE@',mode).replace('@LABEL@',escape(label))
+          .replace('@SCENE@',escape(route.scenario.describe()))
+          .replace('@MEAN@',f'{sum(row[7] for row in data)/len(data):.2f}')
+          .replace('@PEAK@',f'{max(row[7] for row in data):.2f}')
+          .replace('@SUMMARY@',escape('\n'.join(lines))).replace('@DATA@',json.dumps(data,separators=(',',':'),allow_nan=False)))
+    path.write_text(page,encoding='utf-8')

@@ -1,0 +1,20 @@
+Wingman 0.9  /  SimplePlanes 2  /  Windows observations only
+Capture complete
+899 paired samples, 0 rejected packets
+Source network | network 2, linked 2, aircraft 2
+Local markers  A hint, B unknown
+Windows Unity time 34.11 s | game time 34.11 s
+3D separation 17.58 to 557.84 m
+26.3 pairs/s | median interval 39.5 ms | max 82.4 ms
+Skipped sequence numbers 0
+A  max displacement 0.00 m | max step 0.00 m | velocity available 899/899
+   0 position changes >=1 cm
+B  max displacement 540.43 m | max step 2.60 m | velocity available 899/899
+   898 position changes >=1 cm | median spacing 39.5 ms | max 82.4 ms (includes stops)
+Parked Windows / moving Mac assumption suggests Windows A, Mac B.
+Roles provisional. No unique network local-player confirmation.
+Both tracks sampled in one Windows frame. This cannot measure Mac-to-PC latency.
+No control output. Timing includes game interpolation and any stops.
+
+0.0s  Pair acquired. Leave Windows parked and move the Mac plane.
+4.1s  Motion detected. Recording.

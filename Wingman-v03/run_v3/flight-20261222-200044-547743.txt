@@ -1,0 +1,25 @@
+WINGMAN 0.3    /    Wingman Probe
+1697 samples in 60.0 s, 28.3 Hz average
+0 skipped sequence numbers, 0 resets or reordered samples, 0 rejected packets
+
+Raw game values                  min           max      missing
+x                          5689.8042    16478.3145         0
+y                          2986.2432     3556.3994         0
+z                        -84550.6719   -72851.0938         0
+vx                          -71.8840      348.9283         0
+vy                          -72.9790       63.0078         0
+vz                         -279.2478      -93.8499         0
+altitude                   2986.2432     3556.3994         0
+pitch                       -18.8812       15.6185         0
+bank                       -177.9122      176.5309         0
+heading                    -179.8166      179.5065         0
+throttle                      0.0359        1.0000         0
+pitch_input                  -1.0000        1.0000         0
+roll_input                   -1.0000        1.0000         0
+yaw_input                     0.0000        0.0000         0
+speed                       223.4991      367.4305         0
+
+Median displacement / speed integral estimate = 0.998
+
+Motion and control variation detected.
+This check does not establish axis signs, world alignment or controller compatibility.

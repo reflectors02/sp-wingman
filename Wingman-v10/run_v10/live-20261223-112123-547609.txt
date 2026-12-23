@@ -1,0 +1,10 @@
+Wingman 1.0 / live / F6F Hellcat
+Planes closer than 40 m. Take over.
+Start heading 225.31 deg | start altitude 278.6 m
+6 requested taps
+Windows track B / Mac A
+Hold samples 1196 | taps include hold and follow
+Closest sampled 3D gap 40.41 m
+No follow phase. See the hold log for the alignment checks.
+6 taps with corresponding telemetry changes
+Max scheduled release overrun: 13.9 ms

@@ -1,0 +1,5 @@
+{
+  "minimum_kmh": 250,
+  "maximum_kmh": 750,
+  "extra_margin_after_F8_kmh": 50
+}

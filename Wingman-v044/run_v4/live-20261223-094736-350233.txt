@@ -1,0 +1,11 @@
+Wingman 0.4.4 / live / F6F Hellcat
+30-second test complete
+Targets: 2629.5 m, 272.6 deg, 616.6 km/h (171.3 m/s)
+852 samples, 57 requested taps
+57 taps with corresponding telemetry changes
+Max scheduled release overrun: 16.2 ms
+Time recorded: 29.96 seconds
+Altitude (m): mean absolute drift 13.24, max 29.97
+Heading (deg): mean absolute drift 0.14, max 0.62
+Speed (m/s): mean absolute drift 18.43, max 28.91
+Speed (km/h): mean absolute drift 66.36, max 104.09
