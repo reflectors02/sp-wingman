@@ -1,8 +1,0 @@
-Wingman 0.9.1 | parked identity check | read only
-Input sequence matched
-Windows B / other aircraft A
-Evidence: stable position match and neutral / left / neutral / right / neutral on the local game axis.
-Applies only to these aircraft instances with the Mac controls untouched. Recheck after respawning.
-549 matched samples | median absolute clock difference 10.7 ms
-Largest matched position difference 0.001 m
-Game roll axis range -1.000 to 1.000

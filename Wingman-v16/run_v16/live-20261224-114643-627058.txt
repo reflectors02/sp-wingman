@@ -1,0 +1,34 @@
+Wingman 1.6 / live / F6F Hellcat
+Resume the game | network 2, linked 2, aircraft 2
+Start heading 319.28 deg | start altitude 1076.8 m
+129 requested taps
+Windows track B / Mac A (marker)
+Hold samples 139 | taps include hold and follow
+Manual takeovers 1 | automatic return after 1.5 seconds
+Probe + Pair | telemetry interruptions 0
+Closest sampled 3D gap 662.93 m
+Peak local match error 1.119 m | peak horizontal filter adjustment 0.913 m
+Auto-join steering after 5.04 s | 1014 approach + follow samples
+Multiplayer leader | final request Trail 200 m | observed motion only
+3D slot error: mean 815.72 m | max 1105.11 m | final 609.50 m
+Final horizontal separation 242.45 m | along -42.45 m | lateral -3.26 m
+Mean absolute along error 611.15 m | lateral error 15.60 m
+Horizontal gap range 242.45 to 1303.21 m
+Leader altitude range 816.4 to 1163.2 m
+Leader speed range 266.3 to 409.5 km/h
+After 5 s: mean slot error 771.77 m | 0.0% of samples within 25 m
+Classic | 1014 tracking samples | peak bank 18.6 deg
+Formation not yet reached.
+Final phase: JOINING
+First follow throttle command Control at 5.71 s
+129 taps with corresponding telemetry changes | 0 timed out
+Timeouts by axis: roll 0, pitch 0, throttle 0
+Max scheduled release overrun: 18.8 ms
+Approach + follow time recorded: 36.98 seconds
+Final heading 307.08 deg | remaining heading error -1.21 deg
+Approach + follow taps by key: KeyW 0, KeyS 66, KeyA 10, KeyD 8, Shift 16, Control 29
+Final speed 356.4 km/h | final throttle 0%
+Altitude target (m): mean absolute error 395.67, max 608.01
+Steering heading (deg): mean absolute error 1.23, max 5.99
+Speed (m/s): mean absolute error 10.84, max 45.01
+Commanded speed (km/h): mean absolute error 39.03, max 162.02

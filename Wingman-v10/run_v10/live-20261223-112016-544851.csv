@@ -1,1 +1,0 @@
-elapsed_s,seq,game,x,y,z,vx,vy,vz,altitude,pitch,bank,heading,throttle,pitch_input,roll_input,yaw_input,speed,alt_error,heading_error,speed_error,tap,requested_ms,speed_kmh,target_kmh,speed_error_kmh,preview_limit,match_error_m,probe_skew_ms,horizontal_filter_m,probe_seq,a_id,b_id,windows_track
