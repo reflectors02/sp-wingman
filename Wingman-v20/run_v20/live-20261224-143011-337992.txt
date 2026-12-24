@@ -1,0 +1,40 @@
+Wingman 2.0 / live / F6F Hellcat
+Windows position or game time jumped. Take over.
+Start heading 318.29 deg | start altitude 927.3 m
+196 requested taps
+Windows following aircraft #4 (marker)
+Hold samples 34 | taps include hold and follow
+Manual takeovers 0 | automatic return after 1.5 seconds
+Probe + Roster | telemetry interruptions 3
+At 2.66 s | Roster updating | LINKS | network 4 | linked 3 | longest gap 0.806 s | auto-rejoin at 5.25 s | Windows following aircraft #4
+At 5.54 s | Remote position or velocity jumped | longest gap 0.149 s | auto-rejoin at 8.29 s | Windows following aircraft #4
+At 51.13 s | No active v0.3 flight, paused or wrong packet format | longest gap 2.127 s | not restored
+Closest sampled 3D gap 147.74 m
+Peak local match error 0.000 m | peak horizontal filter adjustment 0.673 m
+Auto-join steering after 0.15 s | 1157 approach + follow samples
+Multiplayer leader | final request Left 100 m | observed motion only
+3D slot error: mean 336.50 m | max 438.88 m | final 413.21 m
+Final horizontal separation 414.99 m | along -410.99 m | lateral +42.53 m
+Mean absolute along error 208.65 m | lateral error 213.89 m
+Horizontal gap range 142.32 to 414.99 m
+Leader altitude range 1148.4 to 1214.3 m
+Leader speed range 401.2 to 417.0 km/h
+After 5 s: mean slot error 332.51 m | 0.0% of samples within 25 m
+Sport | 1157 tracking samples | peak bank 36.0 deg
+Slot altitude after 15 s | mean absolute error 52.5 m | within 10 m 28.5% | 902 samples
+Formation not yet reached.
+Final phase: REPOSITIONING
+First follow throttle command Control at 0.04 s
+51 taps started while another key was down
+194 taps with corresponding telemetry changes | 1 timed out
+Timeouts by axis: roll 1, pitch 0, throttle 0
+Max scheduled release overrun: 18.0 ms
+Approach + follow time recorded: 50.98 seconds
+Last paired heading 310.64 deg | remaining heading error +2.73 deg
+Approach + follow taps by key: KeyW 0, KeyS 92, KeyA 21, KeyD 32, Shift 21, Control 12
+Last paired speed 349.6 km/h | final throttle 100%
+Altitude target (m): mean absolute error 87.43, max 235.48
+Steering heading (deg): mean absolute error 2.18, max 20.06
+Speed (m/s): mean absolute error 19.61, max 41.51
+Commanded speed (km/h): mean absolute error 70.58, max 149.45
+Hold target at end | 310.6 deg | 1219.2 m | waiting to rejoin
