@@ -1,0 +1,42 @@
+Wingman 2.4 / live / F6F Hellcat
+Speed jump -133.16 m/s
+Start heading 302.53 deg | start altitude 1277.9 m
+648 requested taps
+Windows following aircraft #1 (Windows #2 via chosen in panel)
+Hold samples 3 | taps include hold and follow
+Last blocked input | Game 74.60 s | Game input pitch +72.11%, roll -61.34% | center pitch (above 35%) | Release Esc
+Manual takeovers 0 | automatic return after 1.5 seconds
+Roster 2.4 | same-frame controls | telemetry interruptions 0
+Roster WMR3 | 4392 matched lists | 0 partial lists | peak incomplete entries 0
+Brief gaps recovered without rejoin 0 | repeated moving leader samples ignored 0
+Signal holds resumed 0/0 | total time in completed holds 0.00 s | kept side approach 0
+Closest sampled 3D gap 90.75 m
+Peak local match error 0.000 m | peak horizontal filter adjustment 0.676 m
+Auto-join steering after 0.15 s | 3539 approach + follow samples
+Multiplayer leader | final request Left 100 m | observed motion only
+3D slot error: mean 154.07 m | max 1155.94 m | final 1155.94 m
+Final horizontal separation 503.23 m | along -410.62 m | lateral +390.91 m
+Mean absolute along error 111.89 m | lateral error 29.66 m
+Horizontal gap range 88.92 to 503.23 m
+Leader altitude range 1013.4 to 1131.9 m
+Leader speed range 349.8 to 419.6 km/h
+After 5 s: mean slot error 147.56 m | 52.0% of samples within 25 m
+Sport | 3539 tracking samples | peak bank 179.7 deg
+Sport turns | pitch guard 0 samples | pull assist 0 samples | peak temporary setback 0.0 m
+Sport speed matching | lower target 688 samples | higher target 0 samples
+Slot altitude after 15 s | mean absolute error 67.4 m | within 10 m 36.5% | 3140 samples
+First formation after 44.22 s of steering | in-formation mean error 14.4 m
+Final phase: REJOINING
+First follow throttle command Control at 15.01 s
+193 taps started while another key was down
+648 taps with corresponding telemetry changes | 0 timed out
+Timeouts by axis: roll 0, pitch 0, throttle 0
+Max scheduled release overrun: 17.7 ms
+Approach + follow time recorded: 137.00 seconds
+Last paired heading 344.57 deg | remaining heading error -42.16 deg
+Approach + follow taps by key: KeyW 209, KeyS 31, KeyA 178, KeyD 136, Shift 61, Control 33
+Last paired speed 533.9 km/h | final throttle 100%
+Altitude target (m): mean absolute error 82.53, max 1007.36
+Steering heading (deg): mean absolute error 6.22, max 71.83
+Speed (m/s): mean absolute error 6.31, max 33.20
+Commanded speed (km/h): mean absolute error 22.70, max 119.51

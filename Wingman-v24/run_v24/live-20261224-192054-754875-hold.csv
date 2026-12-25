@@ -1,0 +1,5 @@
+hold_s,separation_m,match_error_m,probe_skew_ms,status
+0.04068000000000893,27194.835622958453,0.0,0.0,HOLD | Confirming flight | gap 27195 m
+0.08192999999999984,27194.177885067184,0.0,0.0,HOLD | Confirming flight | gap 27194 m
+0.11630300000001625,27193.781236047307,0.0,0.0,HOLD | Confirming flight | gap 27194 m
+0.15710500000000138,27193.249528803186,0.0,0.0,Auto-join started | Right 100 m
