@@ -1,0 +1,153 @@
+hold_s,separation_m,match_error_m,probe_skew_ms,status
+0.036380000000008295,141.06965822075622,0.0,0.0,HOLD | Confirming flight | gap 141 m
+0.07202000000006592,142.0143247846093,0.0,0.0,Auto-join started | Right 100 m
+36.60987,,,,Holding | 193.0 deg | 1549 m | Auto-rejoin when flight data is stable | 
+36.767340000000104,439.76575742019173,,,Holding | 193.0 deg | 1549 m | Auto-rejoin when flight data is stable | KeyD
+36.96973000000003,443.30849154365114,,,Holding | 193.0 deg | 1549 m | Auto-rejoin when flight data is stable | 
+37.01184000000012,444.04307684813796,,,Holding | 193.0 deg | 1549 m | Auto-rejoin when flight data is stable | KeyS
+38.42762000000016,,,,Holding | 185.3 deg | 1517 m | Auto-rejoin when flight data is stable | 
+38.5774600000002,500.35101903785676,,,Holding | 185.3 deg | 1517 m | Auto-rejoin when flight data is stable | KeyD
+38.80546000000004,509.3337708461717,,,Holding | 185.3 deg | 1517 m | Auto-rejoin when flight data is stable | 
+38.85083000000009,510.4636503817258,,,Holding | 185.3 deg | 1517 m | Auto-rejoin when flight data is stable | KeyS
+39.06555000000003,517.1023735994204,,,Holding | 185.3 deg | 1517 m | Auto-rejoin when flight data is stable | 
+42.058719999999994,,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | 
+42.24353000000019,623.4648679765669,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | KeyD
+42.45887000000016,631.8226085274573,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | 
+42.50428000000011,633.4808498733697,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | KeyS
+42.74036000000001,643.8298172939614,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | 
+42.786620000000084,645.6500787576687,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | KeyD
+43.06006000000002,658.2009675252176,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | KeyS
+43.298460000000205,668.9211993385584,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | 
+43.383910000000014,672.6164046455948,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | KeyD
+43.614750000000186,683.0347047280696,,,Holding | 165.5 deg | 1435 m | Auto-rejoin when flight data is stable | KeyS
+184.55176000000006,,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+184.76416000000017,59.18392397594746,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+184.99024000000009,59.02230503250592,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+185.07154000000014,57.29360267286895,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | KeyS
+185.35108000000014,57.122262269324715,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+185.58167000000003,56.99705656141829,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+185.65271000000007,56.956021626911586,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | KeyS
+185.86353000000008,56.8734164263797,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+185.90246000000002,56.851039113472446,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | Control
+186.10816,56.78947850685183,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+186.18689000000018,56.76933273787843,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | KeyS
+186.41931,56.75708577070839,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+186.54224,56.77189748629941,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+186.72388,56.817352652117606,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | KeyS
+186.9311600000001,56.93513510500408,,,Holding | 113.7 deg | 1612 m | Auto-rejoin when flight data is stable | 
+234.1337900000001,,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+234.36499000000026,58.23649036576649,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+234.4838900000002,58.66147313516746,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | KeyS
+234.6748100000002,58.797857188780625,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+234.9506899999999,59.07899414541545,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+235.02746000000002,59.17076468452202,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | KeyS
+235.25317999999993,59.40949193114145,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+235.36768000000006,59.55777299022348,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | Control
+235.55224999999996,,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | KeyS
+235.7927299999999,60.133964243065186,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+236.0129400000003,60.724319218796325,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+236.09789999999998,60.94142238855622,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | KeyS
+236.31299000000013,61.41758906768652,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+236.35846000000015,61.57556933065467,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | Control
+236.60546,62.21827377221384,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | KeyS
+236.8256899999999,63.06182765614096,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+237.06031000000007,63.94624687961604,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | KeyS
+237.27393000000006,64.61277726658736,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | 
+237.3559600000001,64.86138052793086,,,Holding | 114.2 deg | 1644 m | Auto-rejoin when flight data is stable | Control
+400.9034600000002,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+401.05518000000006,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+401.28296000000023,102.20178571814105,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+401.50513000000024,103.22007845111212,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+401.57646,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+401.8071299999999,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+401.9226100000003,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | Control
+402.12891000000013,105.58421041901639,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+402.36670000000026,106.69423752095365,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+402.58594000000016,107.77392133643568,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+402.66309000000024,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+402.8732900000002,109.10563460309399,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+402.9184600000001,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | Control
+403.1024600000003,110.26703692517818,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+403.31983000000014,111.34463087527614,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+403.54882999999995,112.49886554146019,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+403.76197000000025,113.64716737840806,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+403.79546000000005,113.9048678572646,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | Control
+403.99390000000017,114.89649146759889,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+404.20191,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+404.4125999999999,117.01847301563298,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+404.4599599999999,117.26582247179293,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+404.6667500000001,118.2669632826261,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+404.74170000000026,118.69458432979484,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | Control
+404.94190000000003,119.72801197064489,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+405.17046000000005,120.85387402272704,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+405.39209000000005,121.87907822363508,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+405.55762000000027,,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+405.6562500000002,123.18650034452182,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | Control
+405.8686600000003,124.2310903923651,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+406.0781300000001,125.15001875739695,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+406.2894600000002,126.12161999021207,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+406.5612800000001,127.34643240531568,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+406.6024600000003,127.53610168344252,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | Control
+406.81983000000014,128.51471042017755,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+407.0134599999999,129.20715892385368,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyD
+407.2841799999999,130.27475043943465,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+407.3704600000003,130.634432701456,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+407.5932599999999,131.65228148155776,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | Control
+407.8314600000001,132.6831245904846,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | 
+407.9069900000002,133.11291416769222,,,Holding | 114.4 deg | 1719 m | Auto-rejoin when flight data is stable | KeyS
+426.86206000000016,,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+427.07691,131.33120315548018,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+427.27612999999997,131.33106972134863,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | KeyS
+427.5410199999999,131.3377759992111,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+427.76612,131.4074932852067,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+427.85346000000004,131.39514860440306,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | KeyS
+428.0620099999999,131.44646580868914,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+428.27045999999996,131.54892795173765,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+428.39346,131.59377026133131,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | KeyS
+428.6223200000002,131.68112139740148,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+428.74390000000017,131.76881633089985,,,Holding | 114.0 deg | 1734 m | Auto-rejoin when flight data is stable | 
+470.5952199999999,,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | 
+470.71362999999997,251.48461202167078,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | KeyS
+470.9284600000003,251.0310276813584,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | 
+471.1557599999999,250.52776157138808,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | 
+471.2544599999999,250.3449648486396,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | KeyS
+471.4873100000002,249.830591887606,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | KeyD
+471.68360000000007,249.40209927658123,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | Control
+471.8728100000001,249.00618219435847,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | KeyS
+472.21314000000007,248.28503930556377,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | 
+472.2524599999999,248.17020261179775,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | KeyD
+472.50346000000013,247.7375732129118,,,Holding | 114.3 deg | 1777 m | Auto-rejoin when flight data is stable | Control
+613.7844600000001,,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | 
+613.92212,56.085825487326005,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | KeyS
+614.1862800000001,56.15418367877646,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | 
+614.41895,56.22420864218832,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | 
+614.4599599999999,56.24072599373328,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | KeyS
+614.6774600000001,56.37534228610061,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | 
+614.8833000000002,56.5112604677837,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | 
+614.9196800000002,56.555999520501004,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | Control
+615.10816,56.735267919995536,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | KeyS
+615.3420400000002,57.00581611181795,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | 
+615.5375999999999,57.35915472237218,,,Holding | 114.1 deg | 1734 m | Auto-rejoin when flight data is stable | KeyS
+709.3634600000003,,,,Holding | 172.1 deg | 2016 m | Auto-rejoin when flight data is stable | 
+709.5417500000001,,,,Holding | 172.1 deg | 2016 m | Auto-rejoin when flight data is stable | KeyA
+709.7556200000001,303.5888320882092,,,Holding | 172.1 deg | 2016 m | Auto-rejoin when flight data is stable | 
+709.7961499999999,302.76095662485017,,,Holding | 172.1 deg | 2016 m | Auto-rejoin when flight data is stable | KeyS
+710.01416,298.9679838538359,,,Holding | 172.1 deg | 2016 m | Auto-rejoin when flight data is stable | 
+710.0459000000003,298.41529512454173,,,Holding | 172.1 deg | 2016 m | Auto-rejoin when flight data is stable | KeyA
+789.1381899999999,,,,Holding | 222.7 deg | 1926 m | Auto-rejoin when flight data is stable | 
+789.2714600000002,428.1774528449003,,,Holding | 222.7 deg | 1926 m | Auto-rejoin when flight data is stable | KeyA
+789.4770500000002,422.7717096918168,,,Holding | 222.7 deg | 1926 m | Auto-rejoin when flight data is stable | 
+789.5151400000002,421.4069612165368,,,Holding | 222.7 deg | 1926 m | Auto-rejoin when flight data is stable | KeyS
+789.7219299999999,412.8141318682428,,,Holding | 222.7 deg | 1926 m | Auto-rejoin when flight data is stable | 
+792.6330599999999,,,,Holding | 241.8 deg | 1893 m | Auto-rejoin when flight data is stable | 
+792.8012700000002,305.65591976983336,,,Holding | 241.8 deg | 1893 m | Auto-rejoin when flight data is stable | KeyA
+793.0280800000003,302.18220528990855,,,Holding | 241.8 deg | 1893 m | Auto-rejoin when flight data is stable | KeyS
+793.2580599999999,300.5251271887622,,,Holding | 241.8 deg | 1893 m | Auto-rejoin when flight data is stable | 
+995.0834600000001,,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | 
+995.2424600000002,62.87685041235853,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | KeyS
+995.4736399999999,63.19525407754718,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | 
+995.5119700000002,63.23471788068806,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | KeyD
+995.7254599999999,63.560479829224946,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | 
+995.7612300000003,63.6338913894575,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | KeyS
+995.9956100000002,64.00350036876546,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | 
+996.0351600000001,64.07075346139226,,,Holding | 82.6 deg | 1858 m | Auto-rejoin when flight data is stable | KeyD

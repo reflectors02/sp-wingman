@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wingman · Formation</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--mint:#71ead1;--gold:#ffc374;--muted:#a0b1be;--edge:#2a3948;--mono:Consolas,"Liberation Mono",monospace}
+body{margin:0;background:#0a1119;color:#ecf3f6;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1100px,95%);padding:24px 10px 30px;margin:auto}
+header,.row,footer,.bar,.stepper,.stats,.brand,.tag,.tools,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding-bottom:18px;border-bottom:1px solid var(--edge)}
+.brand{letter-spacing:3px;font-size:15px;font-weight:750}.brand span{font:12px var(--mono);letter-spacing:.4px;color:var(--muted);padding:4px 8px;border:1px solid var(--edge);border-radius:5px}
+.brand svg{width:35px;color:var(--mint)}.tag,small,.label,.compass{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.4px;color:var(--muted)}
+.tag{color:var(--mint);letter-spacing:1px}.tag:before,.dot{display:inline-block;content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.title{margin:23px 0 20px}h1{font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-1.3px;margin:0 0 6px;font-weight:600}
+p{margin:0;color:var(--muted);font-size:14px}button{color:#e4edf2;font:600 14px "Segoe UI",Arial,sans-serif;cursor:pointer;background:#1a2836;border:1px solid #344454;border-radius:8px;min-height:40px;padding:0 15px;transition:background .12s,border-color .12s}
+button:hover:enabled{background:#233848;border-color:#7393aa}button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button[aria-pressed=true],button[aria-pressed=true]:hover{color:var(--mint);border-color:var(--mint);background:#153632}
+button:disabled{opacity:.55;cursor:default}kbd{font:12px var(--mono);color:var(--muted);margin-left:8px}#stop{color:#ffaba3;background:#291e25;border-color:#59383f}
+.layout{display:grid;grid-template-columns:1.43fr 1fr;gap:18px}
+article,aside{min-width:0;border-radius:16px;border:1px solid var(--edge);background:#111c28;overflow:hidden}
+article{display:flex;flex-direction:column}.bar{padding:17px 21px}
+#phase{font-size:15px;font-weight:600;color:var(--mint)}
+.scope{position:relative;flex:1;min-height:310px;border-block:1px solid var(--edge);background:radial-gradient(ellipse at center,#142c39,#0a1622 85%)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.compass{position:absolute;top:14px;left:16px;font-size:10px;color:#89a4b8}
+.legend{font-size:12px;color:#c6d4de;gap:14px}.dot{margin-right:5px}.gold{color:var(--gold)}.mint{color:var(--mint)}
+.stats{padding:19px 6px}.stats div{flex:1;padding-left:20px;border-left:1px solid var(--edge)}.stats div:first-child{border:0}
+.stats b{display:block;font-size:24px;line-height:1.3;letter-spacing:-.5px;font-weight:600;white-space:nowrap;margin-top:3px}
+.stats span{font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
+aside{padding:24px}h2{font-size:17px;font-weight:600;margin:0 0 13px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.modes button{display:grid;justify-items:center;gap:4px;padding:13px 0 11px}.modes svg{width:64px;height:52px}
+.modes button kbd{margin:0;font-size:11px}.line{height:1px;background:var(--edge);margin:21px 0}
+.stepper button{width:41px;padding:0;font-size:23px;font-weight:400}output{font-weight:600;font-size:31px;letter-spacing:-.9px}
+output span{font-size:18px;font-weight:400;color:var(--muted)}
+input{display:block;width:100%;margin:14px 0 6px;accent-color:var(--mint);cursor:pointer}.scale{font:12px var(--mono);color:var(--muted)}
+.presets{display:flex;gap:7px;margin-top:15px}.presets button{flex:1;font-size:13px;padding:0 2px;min-height:34px}
+#tip{min-height:43px;font-size:13px;margin-top:18px;color:#b6c7d2}#request{font:13px var(--mono);color:var(--mint)}
+.readout{margin:16px 0 13px;display:flex;gap:14px;background:#101b27;border:1px solid var(--edge);padding:13px 18px;border-radius:10px;align-items:baseline}
+#status{font:13px/1.6 var(--mono);color:#cadbe5;overflow-wrap:anywhere}
+#axes,#motion{font:12px/1.7 var(--mono);color:#8ee7d5;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{font-size:12px;color:var(--muted);flex-wrap:wrap}
+@media(max-width:880px){.layout{grid-template-columns:1fr 1fr}aside{padding:17px}.legend{gap:7px}.stats div{padding-left:9px}.stats b{font-size:19px}.stats small{font-size:10px;letter-spacing:.4px}.bar{padding:13px}.tools button{padding:0 10px}}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.title{align-items:flex-start;flex-wrap:wrap;gap:14px}main{max-width:540px;padding-top:14px}.scope{min-height:285px}header{gap:6px}.brand{letter-spacing:1.5px;font-size:13px}.tag{font-size:10px;letter-spacing:.4px}.stats div{padding-left:12px}.tools{width:100%}.tools button{flex:1}.readout{display:block}.bar{flex-wrap:wrap}.brand span{display:none}}
+.turns{border-top:1px solid var(--edge);margin-top:16px;padding-top:15px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.turns b{font-size:15px}.turns div{display:flex;gap:6px}.turns button{font-size:13px;min-height:34px;padding:0 13px}
+#tip{margin-top:12px;min-height:39px}.line{margin:16px 0}#sport[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#342b22}
+#roster{margin:0 0 18px;background:#101b27;border:1px solid var(--edge);border-radius:12px;padding:15px 20px}
+#signal{display:flex;flex-wrap:wrap;gap:5px 13px;align-items:baseline;margin-top:10px;font:12px/1.5 var(--mono);color:#9fb1c0}
+#signal b{color:var(--mint);font-weight:600}
+#signal #coverage,#signal.legacy b{color:var(--gold)}
+#coverage:empty{display:none}
+#roster h2{margin:0;font-size:17px}
+#flightRows{max-height:225px;overflow:auto;margin-top:10px}
+.flight{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,1fr) 88px;align-items:center;gap:12px;border-top:1px solid var(--edge);padding:8px 0;font:14px var(--mono)}
+.flight b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.flight button,#clearLead{min-height:32px;padding:0 10px;font-size:13px}
+.flight.lead,#leaderText{color:var(--gold)}.flight.home{color:var(--mint)}
+.flight button:enabled{border-color:#407165;background:#153632;color:var(--mint)}
+.flight .choices{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.flight.picking{grid-template-columns:minmax(120px,1.4fr) repeat(3,1fr) 216px}
+.flight.picking .choices button:first-child{background:#182d46;color:#b8d9ff;border-color:#3c5874}
+.flight .choices button{white-space:nowrap}
+#resetPlanes{color:#b7c9dc;font-size:13px;min-height:32px;padding:0 10px}
+.row .pickTools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+@media(max-width:800px){.flight.picking{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.flight.picking b,.flight.picking .choices{grid-column:1/-1}.flight.picking .choices{justify-content:flex-start}}
+#roster small{display:block;font-size:10px;letter-spacing:1px;margin-bottom:1px}
+#flightRows:empty{display:none}
+@media(max-width:680px){#roster{padding:12px}.flight{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px}.flight b{grid-column:1/3}.flight button{grid-row:1;grid-column:3}.flight small{font-size:9px}}
+#holdBox{border:1px solid #795a32;border-radius:12px;padding:14px 18px;margin-bottom:16px;background:#29231c}
+#holdBox b{font-size:18px;color:var(--gold)}
+#holdBox p{margin-top:3px;color:#d1c5b5}
+@media(max-width:680px){#holdBox .row{align-items:stretch;flex-direction:column}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.stats div{padding-left:clamp(7px,1vw,16px)}
+.stats b{font-size:clamp(17px,2vw,23px)}
+.stats small{letter-spacing:.6px}
+@media(max-width:990px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.stats div:nth-child(3){border:0}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 44 32" fill="currentColor"><path d="M0 7h13l9 13 9-13h13L22 32Z"/><path d="M15 0h14l-7 13Z" opacity=".6"/></svg> WINGMAN <span>v2.6</span></div><div class="tag" id="tag">Layout preview</div></header>
+<div class="row title"><div><h1>Formation control</h1><p>SimplePlanes 2 &nbsp; / &nbsp; F6F Hellcat &nbsp; / &nbsp; Windows wingman</p></div>
+<div class="tools"><button id="pause"><span>Pause</span><kbd>F8</kbd></button><button id="stop">Stop AI <kbd>F9</kbd></button></div></div>
+<section id="holdBox" hidden>
+<div class="row"><div><b id="lockTarget"></b><p id="lockHelp" role="status"></p></div>
+</div></section>
+<section id="roster" hidden>
+<div class="row"><h2>Aircraft <span id="leaderText"></span></h2><div class="pickTools"><button id="resetPlanes" hidden>Reset aircraft</button><button id="clearLead" hidden>Change leader</button></div></div>
+<p id="rosterHelp"></p>
+<div id="signal"><b id="plugin"></b><span id="counts"></span><span id="coverage"></span></div>
+<div id="flightRows"></div></section>
+<div class="layout">
+<article><div class="bar"><span id="phase">Position preview</span><div class="legend"><span><i class="dot gold"></i>Leader</span><span><i class="dot mint"></i>Wingman</span><span>◌ Target</span></div></div>
+<div class="scope"><canvas id="canvas" aria-label="Leader-relative overhead view with requested position"></canvas><div class="compass">↑ &nbsp;Leader forward</div></div>
+<div class="stats"><div><small>Horiz. gap</small><b id="gap">—</b></div><div><small>Slot error</small><b id="error">—</b></div><div title="Windows altitude relative to the assigned position"><small>Slot height</small><b id="height">—</b></div><div><small>Wingman</small><b id="speed">—</b></div></div></article>
+<aside>
+<div class="row"><h2>Position</h2><span id="request"></span></div>
+<div class="modes" id="modes" role="group" aria-label="Wingman position"></div>
+<div class="line"></div>
+<h2>Spacing</h2>
+<div class="stepper"><button id="less" aria-label="Decrease spacing">−</button><output for="slider" id="value"></output><button id="more" aria-label="Increase spacing">+</button></div>
+<input type="range" id="slider" aria-label="Spacing in metres" min="60" max="300" value="200" step="10">
+<div class="row scale"><span>60 m</span><span>300 m</span></div>
+<div class="presets" id="presets"></div>
+<div class="turns"><b>Flight response <kbd>F4</kbd></b><div role="group" aria-label="Flight response"><button id="classic">Classic</button><button id="sport">Sport</button></div></div>
+<p id="tip"></p>
+</aside></div>
+<div class="readout"><small id="source">Panel</small><div><div id="status" role="status">Launch LIVE_V26.cmd to connect to the Windows game.</div><div id="axes" hidden></div><div id="motion" hidden></div></div></div>
+<footer><span>Changes apply immediately. Return focus to the game for automatic control.</span><span>Closing this tab leaves Wingman running. F9 stops it.</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),offline=location.hostname!=='127.0.0.1'||location.protocol!=='http:'||!location.pathname.endsWith('/'),mint='#71ead1',gold='#ffc374';
+let state={fast:true,mode:'trail',spacing:200,sizes:{left:100,trail:200,right:100},phase:'Position preview'},drag=false,busy=0,ended=false,seq=0,fails=0,chain=Promise.resolve();
+const title=s=>s[0].toUpperCase()+s.slice(1);
+function mini(x,y,c){return '<path transform="translate('+x+' '+y+')" fill="'+c+'" d="M0 -11Q2 -10 2 -4L12 0V3L2 2L1 7L5 9V11L0 10L-5 11V9L-1 7L-2 2L-12 3V0L-2 -4Q-2 -10 0 -11Z"/>'}
+for(const [i,m] of ['left','trail','right'].entries()){
+ const b=document.createElement('button');b.dataset.mode=m;
+ b.innerHTML='<svg viewBox="0 0 64 52" aria-hidden="true">'+mini([47,32,17][i],[26,13,26][i],gold)+mini([17,32,47][i],[26,39,26][i],mint)+'</svg>'+title(m)+'<kbd>F'+(i+5)+'</kbd>';
+ b.onclick=()=>choose(m,state.sizes[m]);el('modes').append(b)
+}
+for(const n of [60,100,150,200]){const b=document.createElement('button');b.textContent=n+' m';b.dataset.n=n;b.onclick=()=>choose(state.mode,n);el('presets').append(b)}
+function paintRoster(){
+ const r=state.roster, view=el('roster');
+ view.hidden=!r;
+ if(!r)return;
+ el('leaderText').textContent=r.selected?' · Leader #'+r.selected:' · '+r.rows.length;
+ el('clearLead').hidden=!r.selected;
+ el('resetPlanes').hidden=!(r.unified && (r.owner!=null || r.selected!=null));
+ el('rosterHelp').textContent=(state.link && !r.selected && state.link.preferred!=null?'Waiting for leader #'+state.link.preferred:r.message)+(r.selected&&!state.link?' · Change leader releases controls.':'');
+ el('signal').className=r.version===1?'legacy':'';
+ el('plugin').textContent=r.version===3?'Roster 2.4':r.version===2?'Roster 2.1':r.version===1?'Older roster · Run SETUP_ROSTER.cmd with game closed':'Checking roster';
+ el('counts').textContent=r.version?r.rows.length+' visible · '+r.bridged+' brief gaps recovered · '+r.holds+' signal holds':'';
+ const note=[];
+ if(r.skipped)note.push(r.skipped+' entries unavailable');
+ if(r.partial)note.push(r.partial+' with position only');
+ el('coverage').textContent=note.join(' · ');
+ const picking=!!r.unified && r.owner==null;
+ const box=el('flightRows'), rows=r.rows.filter(a=>picking||!r.selected||a.id===r.selected||(r.unified&&a.id===r.local));
+ if(r.unified)rows.sort((a,b)=>Number(b.id===r.local)-Number(a.id===r.local));
+ const key=r.epoch+'/'+rows.map(a=>a.id).join('/')+'/'+r.selected+'/'+r.local+'/'+picking;
+ if(box.dataset.key!==key){
+   box.dataset.key=key; box.replaceChildren();
+   for(const a of rows){
+     const line=document.createElement('div'); line.className='flight';
+     line.append(document.createElement('b'));
+     const field=picking?'Heading':r.unified&&a.id===r.local?'Heading / power':'Distance';
+     for(const label of ['Speed','Altitude',field]){
+       const cell=document.createElement('span'), head=document.createElement('small');
+       head.textContent=label;cell.append(head,document.createElement('span'));line.append(cell);
+     }
+     const btn=document.createElement('button');
+     btn.onclick=()=>send({cmd:'leader',id:a.id,epoch:r.epoch});
+     if(picking){
+       const actions=document.createElement('div'), own=document.createElement('button');
+       actions.className='choices';own.textContent='This is Windows';
+       own.onclick=()=>send({cmd:'windows',id:a.id,epoch:r.epoch});
+       actions.append(own,btn);line.append(actions);
+     }else line.append(btn);
+     box.append(line);
+   }
+ }
+ rows.forEach((a,i)=>{
+   const line=box.children[i], [id,spd,alt,gap,action]=line.children;
+   const button=picking?action.lastChild:action;
+   const own=a.id===r.local, picked=a.id===r.selected;
+   line.className='flight'+(picking?' picking':'')+(own?' home':picked?' lead':'');
+   id.textContent='#'+a.id+'  '+(own?'Windows · You':a.name||'Aircraft');
+   id.title=id.textContent;
+   spd.lastChild.textContent=a.speed==null?'—':a.speed+' km/h';alt.lastChild.textContent=a.alt+' m';
+   gap.lastChild.textContent=picking||own&&r.unified?
+     (a.heading==null?'—':a.heading+'°'+(a.throttle==null?'':' / '+a.throttle+'%')):own?'—':a.gap+' m';
+   if(picking)action.children[0].disabled=!!state.stopped||!a.usable||picked||!r.ready;
+   button.textContent=own?'Local':a.speed==null?'Waiting':picked?'Locked':'Follow';
+   button.disabled=own||!!r.selected||a.speed==null||!r.ready||!!state.stopped;
+ });
+}
+el('clearLead').onclick=()=>send({cmd:'clear'});
+el('resetPlanes').onclick=()=>send({cmd:'resetPlanes'});
+function paint(){
+ const lock=state.link;
+ document.querySelector('.compass').style.display=lock?'none':'';
+ document.querySelector('.legend').style.display=lock?'none':'';
+ const waiting=state.standby&&!state.stopped;
+ el('holdBox').hidden=!lock&&!waiting;
+ if(waiting){
+   el('lockTarget').textContent='Standby · '+state.standby;
+   el('lockHelp').textContent=state.handback?
+     'Compare Windows with the game gauges. If different, use Reset aircraft. Otherwise check game focus and controls, then move W, S, A or D and release.':
+     'Wingman released its keys. Take control, then press F8 in the game or click Resume when ready.';
+ }else if(lock){
+   el('lockTarget').textContent='Hold target · '+lock.heading.toFixed(1)+'°  /  '+lock.altitude+' m';
+   el('lockHelp').textContent=state.pause?'Paused. F8 enables automatic rejoin.':
+     state.phase==='Game paused'?'Waiting for the game to resume.':
+     !lock.local?'Checking Windows data. Keys released.':
+     state.roster && state.roster.selected==null?
+       (lock.preferred==null?'Choose a leader to rejoin.':'Waiting for #'+lock.preferred+'. If the Mac respawned, choose its new number.'):
+     state.phase==='Manual'?'Focus the game and release controls for 1.5 seconds to allow automatic rejoin.':
+     lock.ready?'Leader verified. Rejoining automatically.':'Wingman will rejoin automatically when flight data is verified.';
+   if(lock.reason&&!state.pause&&state.phase!=='Game paused')el('lockHelp').textContent+=' · '+lock.reason;
+ }
+ paintRoster();
+ let {mode,spacing:n}=state;
+ el('request').textContent=title(mode)+' · '+n+' m';el('value').innerHTML=n+' <span>m</span>';el('slider').value=n;
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===mode);
+ for(const b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===n);
+ el('less').disabled=n<=60||ended;el('more').disabled=n>=300||ended;
+ el('tip').textContent=(mode==='trail'?'Follow the leader’s path '+n+' m behind.':'Fly '+n+' m off the leader’s '+mode+' wing at the same altitude.')+(n<100?' Close passes keep formation control active.':' Side changes pass behind the leader.');
+ el('classic').setAttribute('aria-pressed',!state.fast);
+ el('sport').setAttribute('aria-pressed',!!state.fast);
+ if(state.fast)el('tip').textContent=mode==='trail'?'Sport looks ahead for turns, dives and pullouts on the leader’s path.':'Sport eases back in hard outside turns and returns to your chosen spacing.';
+ if(state.fast && state.turnFocus)
+   el('tip').textContent='Banked turn · Keeping pull in the turn while Windows catches up.';
+ else if(state.fast && state.steepDive)
+   el('tip').textContent='Steep dive · Following the slot down. Terrain height is unavailable.';
+ else if(state.fast && state.turnBack>=5 && mode!=='trail')
+   el('tip').textContent='Tight turn · Allowing up to '+state.turnBack+' m behind the '+n+' m '+mode+' slot. The map shows your original slot.';
+ else if(state.fast && state.turnGuard)
+   el('tip').textContent='Turning dive · Easing nose-down input to follow the turn.';
+ else if(state.fast && Math.abs(state.capture)>=2)
+   el('tip').textContent=state.capture>0?'Matching speed · Slowing early to settle alongside the slot.':'Matching speed · Restoring power before the leader pulls away.';
+ el('pause').querySelector('span').textContent=state.pause?'Resume':'Pause';
+ el('phase').textContent=state.phase;
+ if(!offline && state.source){
+ el('tag').textContent=state.stopped?'Stopped':state.standby?'Keys released':state.live?'Live session':'Preview · no keys';
+ el('status').textContent=state.stopped||state.status;el('source').textContent=state.source;
+ el('motion').textContent=state.motion||'';el('motion').hidden=!state.motion||!state.fast;
+ el('axes').textContent=state.axes||'';el('axes').hidden=!state.axes;
+ }
+ for(const k of ['gap','error','speed'])el(k).innerHTML=state[k]==null?'—':state[k]+' <span>'+(k==='speed'?'km/h':'m')+'</span>';
+ const dy=state.height;
+ el('height').innerHTML=dy==null?'—':dy===0?'Level':Math.abs(dy)+' <span>m '+(dy<0?'low':'high')+'</span>';
+ el('height').style.color=dy==null?'':Math.abs(dy)<=10?mint:gold;
+ if(offline||ended)el('pause').disabled=el('stop').disabled=true;
+ draw()
+}
+function choose(mode,spacing,commit=true){
+ if(ended)return;
+ state.mode=mode;state.spacing=spacing;state.motion='';state.turnBack=0;state.turnGuard=false;state.turnFocus=false;state.steepDive=false;state.capture=0;state.target=null;state.error=null;state.height=null;
+ if(mode==='trail')state.sizes.trail=spacing;else state.sizes.left=state.sizes.right=spacing;
+ paint();if(commit)send({cmd:'select',mode,spacing})
+}
+el('less').onclick=()=>choose(state.mode,state.spacing-10);el('more').onclick=()=>choose(state.mode,state.spacing+10);
+el('slider').oninput=e=>{drag=true;choose(state.mode,+e.target.value,false)};
+el('slider').onchange=e=>{drag=false;choose(state.mode,+e.target.value)};
+el('slider').onblur=()=>{if(drag){drag=false;choose(state.mode,state.spacing)}};
+for(const key of ['classic','sport'])el(key).onclick=()=>{state.fast=key==='sport';paint();send({cmd:key})};
+el('pause').onclick=()=>send({cmd:state.pause?'resume':'pause'});el('stop').onclick=()=>send({cmd:'stop'});
+function send(data){
+ if(offline||ended)return;
+ busy++;seq++;
+ chain=chain.then(async()=>{try{const res=await fetch('control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(1800)});if(!res.ok)throw Error()}catch{el('status').textContent='Command unconfirmed. Check the console.'}finally{busy--}})
+}
+async function update(){
+ if(ended||offline)return;
+ const id=seq;
+ try{const res=await fetch('state',{cache:'no-store',signal:AbortSignal.timeout(2000)});if(!res.ok)throw Error();
+ const info=await res.json();fails=0;
+ if(id===seq&&!busy&&!drag){state=info;paint();if(info.stopped)end(info.stopped)}
+ }catch{if(++fails>=3){el('tag').textContent='Reconnecting';el('status').textContent='Retrying the panel connection. F9 stops Wingman.';}}
+ setTimeout(update,250)
+}
+function end(msg){ended=true;el('tag').textContent=state.stopped?'Stopped':'Disconnected';el('status').textContent=msg;el('phase').textContent=el('tag').textContent;for(const b of document.querySelectorAll('button,input'))b.disabled=true}
+const c=el('canvas'),g=c.getContext('2d');
+function draw(){
+ const w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+ if(w<125||h<125)return;
+ c.width=Math.round(w*d);c.height=Math.round(h*d);g.scale(d,d);
+ if(state.link){
+   const l=state.link;
+   g.textAlign='center';
+   const print=(s,y,sz,color)=>{g.fillStyle=color;g.font='600 '+sz+'px Consolas, monospace';g.fillText(s,w/2,y,w-26)};
+   print('WINDOWS  /  ACTUAL',h*.29,12,mint);
+   print(l.actual?l.actual[0].toFixed(1)+'°   '+l.actual[1]+' m':'Awaiting local data',h*.29+34,24,mint);
+   print('SAVED HOLD TARGET',h*.61,12,gold);
+   print(l.heading.toFixed(1)+'°   '+l.altitude+' m',h*.61+34,24,gold);
+   return;
+ }
+ const n=state.spacing,side=state.mode==='left'?-1:state.mode==='right'?1:0;
+ const target=state.target||[side*n,side?0:n],p=state.point||[...target,0];
+ const axis=i=>[Math.min(p[i],target[i],0),Math.max(p[i],target[i],0)];
+ const [x0,x1]=axis(0),[y0,y1]=axis(1);
+ const scale=Math.min((w-115)/Math.max(215,x1-x0+60),(h-110)/Math.max(148,y1-y0+40));
+ const x=w/2-(x0+x1)*scale/2,y=h/2-(y0+y1)*scale/2;
+ const tx=x+target[0]*scale,ty=y+target[1]*scale,px=x+p[0]*scale,py=y+p[1]*scale;
+ function line(a,b,u,v,color,width=1){g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(a,b);g.lineTo(u,v);g.stroke()}
+ function ring(a,b,r,color){g.beginPath();g.strokeStyle=color;g.arc(a,b,r,0,Math.PI*2);g.stroke()}
+ function text(str,a,b,color){g.font='bold 11px Consolas, monospace';g.textAlign='center';g.fillStyle=color;g.fillText(str,a,b)}
+ for(let i=x%28;i<w;i+=28)line(i,0,i,h,'#1b3442');
+ for(let i=y%28;i<h;i+=28)line(0,i,w,i,'#1b3442');
+ let unit=[10,20,25,50,100,200,500,1000,2000,5000,10000].find(a=>a*scale>=48)||20000;
+ for(let i=1;i<13;i++)ring(x,y,i*scale*unit,'#294758');
+ g.setLineDash([3,6]);line(x,0,x,h,'#456071');line(0,y,w,y,'#456071');g.setLineDash([6,5]);line(x,y,tx,ty,'#a3c4d4',1.4);ring(tx,ty,29,'#c7dfec');g.setLineDash([]);
+ const plane=new Path2D('M0 -24Q5 -23 5 -15L5 -8L24 -4Q28 -3 28 1L27 5L5 5L3 15L10 18L10 21L2 20L0 24L-2 20L-10 21L-10 18L-3 15L-5 5L-27 5L-28 1Q-28 -3 -24 -4L-5 -8L-5 -15Q-5 -23 0 -24Z');
+ function aircraft(a,b,deg,color){
+ g.save();g.translate(a,b);g.rotate(deg*Math.PI/180);g.scale(.86,.86);
+ g.shadowBlur=12;g.shadowColor='#05101b';g.strokeStyle='#0c1824';g.lineWidth=4;g.stroke(plane);g.shadowBlur=0;g.fillStyle=color;g.fill(plane);
+ g.fillStyle='#1d3543';g.beginPath();g.ellipse(0,-4,2.65,6,0,0,Math.PI*2);g.fill();line(-21,0,-21,4,'#274651',2);line(21,0,21,4,'#274651',2);line(-10,-23,10,-23,color,1.7);g.restore()}
+ aircraft(x,y,0,gold);aircraft(px,py,p[2],mint);
+ const mx=(x+tx)/2,my=(y+ty)/2;
+ if(Math.hypot(tx-x,ty-y)>92){g.fillStyle='#0d2130';g.fillRect(mx-26,my-11,52,22);text(n+' m',mx,my+4,'#daf1fa')}
+ if(!state.point||Math.hypot(px-x,py-y)>80){text('LEADER',x,y-31,gold);text(state.point?'WINDOWS':'SLOT',px,py+42,mint)}
+ text(state.point?'LIVE POSITIONS':'LAYOUT PREVIEW',68,h-16,'#91afc1');
+ line(w-94,h-21,w-34,h-21,'#8ca8b9');for(const a of [w-94,w-34])line(a,h-25,a,h-17,'#8ca8b9');
+ text(Math.round(60/scale)+' m',w-64,h-30,'#92b2c4')
+}
+new ResizeObserver(draw).observe(c);window.addEventListener('resize',draw);
+if(offline){
+ document.querySelector('footer').innerHTML='<span>Offline preview · Try the position and spacing controls here.</span><span>Use LIVE_V26.cmd to fly.</span>';
+}
+paint();update();
+</script></body></html>

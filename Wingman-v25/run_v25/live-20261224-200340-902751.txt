@@ -1,0 +1,67 @@
+Wingman 2.5 / live / F6F Hellcat
+Three unconfirmed roll taps
+Start heading 284.45 deg | start altitude 1355.5 m
+3480 requested taps
+Windows following aircraft #9 (Windows #19 via flight keys)
+Hold samples 152 | taps include hold and follow
+Last blocked input | Game 1841.65 s | Game input pitch -10.98% | checking steady offset 0.0/2.0s | no override key detected
+Manual takeovers 2 | automatic return after 1.5 seconds
+Roster 2.4 | same-frame controls | telemetry interruptions 13
+Roster WMR3 | 25928 matched lists | 25928 partial lists | peak incomplete entries 3
+Brief gaps recovered without rejoin 11 | repeated moving leader samples ignored 0
+Signal holds resumed 13/13 | total time in completed holds 31.93 s | kept side approach 5
+At 64.02 s | Remote position or velocity jumped | verified after 507 ms | peak clock difference 38 ms
+At 104.10 s | Roster delayed beyond 180 ms | verified after 246 ms | peak clock difference 158 ms
+At 231.17 s | Remote position or velocity jumped | verified after 160 ms | peak clock difference 4 ms
+At 250.68 s | Roster delayed beyond 180 ms | verified after 251 ms | peak clock difference 50 ms
+At 540.82 s | Remote position or velocity jumped | verified after 149 ms | peak clock difference 9 ms
+At 544.42 s | Remote position or velocity jumped | verified after 385 ms | peak clock difference 10 ms
+At 571.75 s | Remote position or velocity jumped | verified after 504 ms | peak clock difference 41 ms
+At 597.91 s | Remote position or velocity jumped | verified after 304 ms | peak clock difference 43 ms
+At 608.69 s | Remote position or velocity jumped | verified after 347 ms | peak clock difference 7 ms
+At 616.84 s | Remote position or velocity jumped | verified after 418 ms | peak clock difference 2 ms
+At 672.74 s | Remote position or velocity jumped | verified after 388 ms | peak clock difference 43 ms
+At 36.06 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.546 s | auto-rejoin at 37.23 s | Windows following aircraft #9
+At 37.82 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.666 s | auto-rejoin at 39.07 s | Windows following aircraft #9
+At 41.56 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.539 s | auto-rejoin at 43.80 s | Windows following aircraft #9
+At 184.01 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.545 s | auto-rejoin at 186.93 s | Windows following aircraft #9 | kept side approach
+At 233.61 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.520 s | auto-rejoin at 237.44 s | Windows following aircraft #9 | kept side approach
+At 400.35 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.549 s | auto-rejoin at 408.03 s | Windows following aircraft #9
+At 426.32 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.538 s | auto-rejoin at 428.86 s | Windows following aircraft #9
+At 470.03 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.564 s | auto-rejoin at 472.58 s | Windows following aircraft #9 | kept side approach
+At 613.22 s | Remote position or velocity jumped / Checking next frame | longest gap 0.613 s | auto-rejoin at 615.68 s | Windows following aircraft #9 | kept side approach
+At 708.83 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.531 s | auto-rejoin at 710.23 s | Windows following aircraft #9
+At 788.59 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.552 s | auto-rejoin at 789.72 s | Windows following aircraft #9
+At 792.08 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.583 s | auto-rejoin at 793.26 s | Windows following aircraft #9
+At 994.54 s | Remote position or velocity jumped / Leader motion still inconsistent | longest gap 0.542 s | auto-rejoin at 996.14 s | Windows following aircraft #9 | kept side approach
+Closest sampled 3D gap 38.35 m
+Peak local match error 0.000 m | peak horizontal filter adjustment 5.524 m
+Auto-join steering after 0.18 s | 24593 approach + follow samples
+Multiplayer leader | final request Right 60 m | observed motion only
+3D slot error: mean 351.22 m | max 1750.77 m | final 47.68 m
+Final horizontal separation 82.38 m | along -46.98 m | lateral +7.67 m
+Mean absolute along error 336.32 m | lateral error 36.19 m
+Horizontal gap range 39.50 to 1730.11 m
+Leader altitude range 1490.2 to 2213.1 m
+Leader speed range 250.7 to 447.4 km/h
+After 5 s: mean slot error 352.15 m | 43.8% of samples within 25 m
+Sport | 24505 tracking samples | peak bank 64.6 deg
+Sport turns | pitch guard 177 samples | pull assist 177 samples | peak temporary setback 92.2 m
+Sport pitch | banked turn support 177 samples | extended nose-down commands planned 0
+Sport speed matching | lower target 4072 samples | higher target 0 samples
+Slot altitude after 15 s | mean absolute error 16.8 m | within 10 m 78.6% | 24127 samples
+First formation after 132.82 s of steering | in-formation mean error 6.1 m
+Final phase: REJOINING
+First follow throttle command Control at 0.40 s
+777 taps started while another key was down
+3460 taps with corresponding telemetry changes | 18 timed out
+Timeouts by axis: roll 4, pitch 2, throttle 12
+Max scheduled release overrun: 19.3 ms
+Approach + follow time recorded: 1033.82 seconds
+Last paired heading 90.16 deg | remaining heading error +2.39 deg
+Approach + follow taps by key: KeyW 10, KeyS 1865, KeyA 404, KeyD 460, Shift 344, Control 324
+Last paired speed 399.2 km/h | final throttle 100%
+Altitude target (m): mean absolute error 18.47, max 198.01
+Steering heading (deg): mean absolute error 3.11, max 85.64
+Speed (m/s): mean absolute error 12.25, max 48.75
+Commanded speed (km/h): mean absolute error 44.09, max 175.50
