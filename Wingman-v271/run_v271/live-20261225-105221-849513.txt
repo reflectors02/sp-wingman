@@ -1,0 +1,45 @@
+Wingman 2.7.1 / live / F6F Hellcat
+F9 stop
+Start heading 286.56 deg | start altitude 1067.4 m
+1196 requested taps
+Windows following aircraft #5 (Windows #6 via chosen in panel)
+Hold samples 4 | taps include hold and follow
+Last blocked input | Game 1249.52 s | Game input pitch -16.55% | checking steady pitch 0.1/4.0s | no override key detected
+Manual takeovers 0 | automatic return after 1.5 seconds
+Roster 2.4 | same-frame controls | telemetry interruptions 0
+Roster WMR3 | 6869 matched lists | 0 partial lists | peak incomplete entries 0
+Brief gaps recovered without rejoin 0 | repeated moving leader samples ignored 0
+Signal holds resumed 0/0 | total time in completed holds 0.00 s | kept side approach 0
+Closest sampled 3D gap 118.76 m
+Peak local match error 0.000 m | peak horizontal filter adjustment 0.882 m
+Auto-join steering after 0.14 s | 6672 approach + follow samples
+Multiplayer leader | final request Trail 150 m | observed motion only
+3D slot error: mean 166.86 m | max 922.48 m | final 139.03 m
+Final horizontal separation 288.25 m | along -138.15 m | lateral +7.06 m
+Mean absolute along error 94.00 m | lateral error 117.29 m
+Horizontal gap range 115.41 to 847.02 m
+Leader altitude range 237.9 to 1312.2 m
+Leader speed range 288.3 to 528.8 km/h
+After 5 s: mean slot error 151.99 m | 32.6% of samples within 25 m
+Sport | 6672 tracking samples | peak bank 176.2 deg
+Sport targets | peak bank 83.8 deg | vertical speed -85.6 to +33.0 m/s
+Sport turns | pitch guard 98 samples | pull assist 98 samples | peak temporary setback 0.0 m
+Sport pitch | banked turn support 88 samples | extended nose-down commands planned 8
+Sport recovery | early rollout 0 samples | dive power adjustment 351 samples | tight turn pull 0 samples
+Sport speed matching | lower target 727 samples | higher target 7 samples
+Slot altitude after 15 s | mean absolute error 8.6 m | within 10 m 72.5% | 6269 samples
+First formation after 84.44 s of steering | in-formation mean error 21.4 m
+Final phase: REJOINING
+First follow throttle command Control at 0.07 s
+399 taps started while another key was down
+1195 taps with corresponding telemetry changes | 1 timed out
+Timeouts by axis: roll 0, pitch 0, throttle 1
+Max scheduled release overrun: 18.0 ms
+Approach + follow time recorded: 252.80 seconds
+Last paired heading 177.64 deg | remaining heading error -31.52 deg
+Approach + follow taps by key: KeyW 16, KeyS 464, KeyA 252, KeyD 211, Shift 119, Control 134
+Last paired speed 209.2 km/h | final throttle 99%
+Altitude target (m): mean absolute error 18.77, max 266.71
+Steering heading (deg): mean absolute error 5.90, max 82.83
+Speed (m/s): mean absolute error 10.60, max 47.69
+Commanded speed (km/h): mean absolute error 38.15, max 171.69

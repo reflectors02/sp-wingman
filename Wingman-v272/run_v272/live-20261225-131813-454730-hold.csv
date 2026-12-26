@@ -1,0 +1,84 @@
+hold_s,separation_m,match_error_m,probe_skew_ms,status
+0.03505000000001246,81.43404722405421,0.0,0.0,HOLD | Confirming flight | gap 81 m
+0.06646800000001463,82.62450191873207,0.0,0.0,HOLD | Confirming flight | gap 83 m
+0.09912099999999668,83.5266346068456,0.0,0.0,HOLD | Confirming flight | gap 84 m
+0.13337599999999838,84.43321928302603,0.0,0.0,Auto-join started | Trail 150 m
+326.285176,,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | 
+326.44107599999995,91.59865060696274,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | KeyD
+326.666476,91.7179852146711,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | 
+326.83372499999996,91.80809122073094,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | KeyS
+327.027817,91.90827978249192,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | KeyD
+327.26857599999994,92.03601302570645,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | 
+327.35520999999994,92.088818109086,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | KeyS
+327.562376,92.18582266243368,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | 
+327.603976,92.2042046777695,,,Holding | 198.4 deg | 1507 m | Auto-rejoin when flight data is stable | KeyD
+412.46967599999994,,,,Holding | 196.4 deg | 1660 m | Auto-rejoin when flight data is stable | 
+412.603745,90.58227694058318,,,Holding | 196.4 deg | 1660 m | Auto-rejoin when flight data is stable | KeyW
+412.88304199999993,89.93952522887129,,,Holding | 196.4 deg | 1660 m | Auto-rejoin when flight data is stable | KeyD
+845.1931659999999,,,,Holding | 227.5 deg | 866 m | Auto-rejoin when flight data is stable | 
+845.4115459999999,97.00637045606666,,,Holding | 227.5 deg | 866 m | Auto-rejoin when flight data is stable | KeyW
+845.622356,96.55796454466252,,,Holding | 227.5 deg | 866 m | Auto-rejoin when flight data is stable | 
+893.5533859999999,,,,Holding | 47.7 deg | 1007 m | Auto-rejoin when flight data is stable | 
+893.708786,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyW
+893.9194759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+893.9799059999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyD
+894.1840060000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+894.4113060000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyD
+894.577926,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+894.7391859999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+894.851976,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyD
+895.047166,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+895.2447960000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+895.445476,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyD
+895.7037859999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+895.7849560000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+895.986256,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+896.0644960000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+896.297776,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+896.5365459999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+896.5792660000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyD
+896.775436,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+896.996266,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+897.0348359999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+897.273116,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+897.4766759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+897.5554659999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyD
+897.7238060000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+897.9634259999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+898.0452159999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+898.2463859999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+898.2921560000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+898.525436,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+898.7395459999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+898.9459659999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+899.0326759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+899.2828860000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+899.3254860000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+899.536676,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+899.7446759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+900.0245859999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+900.096606,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+900.302906,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+900.346846,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+900.5391060000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+900.7621359999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+900.803266,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+901.0228759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+901.104786,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+901.3346760000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+901.5414259999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+901.7535859999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+901.7927659999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+902.035076,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+902.0754860000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+902.2846759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+902.325606,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+902.554246,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+902.598186,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyD
+902.7567559999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+902.9751459999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+903.0222660000001,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | Control
+903.2346759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+903.2673759999999,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
+903.491506,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | 
+903.703676,,,,Holding | 47.7 deg | 1007 m | Waiting for #18 or choose a new leader | KeyS
