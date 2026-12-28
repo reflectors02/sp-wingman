@@ -1,0 +1,209 @@
+<style>
+/* Touch presentation only. The panel still owns all telemetry and flight commands. */
+:root.wmTouch{
+  color-scheme:light;
+  --wt-paper:#e4e7df;--wt-card:#f2f3eb;--wt-control:#f8f8f1;--wt-line:#ced6ca;--wt-ink:#1d3129;
+  --wt-quiet:#51645a;--wt-green:#1f604c;--wt-tint:#d6e6d9;--wt-alert:#894033;--wt-danger:#f3e5df;
+  --wt-gold:#875421;--wt-keys:#fffef5;--wt-head:124px;
+  scroll-padding-top:var(--wt-head);scroll-padding-bottom:20px;
+}
+:root.wmTouch.wmDusk{
+  color-scheme:dark;
+  --wt-paper:#181c19;--wt-card:#222823;--wt-control:#2b332d;--wt-line:#414d44;--wt-ink:#f0f2ea;
+  --wt-quiet:#b2c0b7;--wt-green:#acd3ba;--wt-tint:#314539;--wt-alert:#f8b5a7;--wt-danger:#3b2a25;
+  --wt-gold:#e4bc82;--wt-keys:#15281f
+}
+.wmTouch body{
+  margin:0;background:var(--wt-paper);color:var(--wt-ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mint:var(--wt-green);--gold:var(--wt-gold);--edge:var(--wt-line);--muted:var(--wt-quiet);
+  -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+.wmTouch body main{
+  width:min(1140px,100%);max-width:1140px;margin:0 auto;box-sizing:border-box;padding:0 max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))
+}
+.wmTouch main kbd,.wmTouch main .brand>span{display:none!important}
+.wmTouch main .wmMast{
+  display:flex;position:sticky;top:0;z-index:20;background:var(--wt-paper);border-bottom:1px solid var(--wt-line);
+  padding:max(12px,env(safe-area-inset-top)) 0 12px;gap:18px;margin:0 0 15px;align-items:center;justify-content:space-between
+}
+.wmTouch main .wmMast .brand{display:flex;align-items:center;justify-content:flex-start;gap:8px;letter-spacing:.16em;font:700 12px/1.3 system-ui;color:var(--wt-ink)}
+.wmTouch main .wmMast .brand svg{width:28px;color:var(--wt-green)}
+.wmTouch main .wmMast .brand em{font:550 12px/1.2 system-ui;letter-spacing:0;color:var(--wt-quiet);border-left:1px solid var(--wt-line);padding-left:9px}
+.wmTouch main #tag{display:flex;justify-content:flex-start;gap:6px;font:550 12px/1.3 system-ui;text-transform:none;letter-spacing:0;color:var(--wt-green);margin-left:auto;min-width:0}
+.wmTouch main #tag::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:currentColor}
+.wmTouch .wmMast .tools{width:auto;display:flex;align-items:stretch;gap:9px}
+.wmTouch main :is(button,select),.wmTouch main #macPairing :is(button,select),.wmTouch main #roster button{
+  min-height:44px;touch-action:manipulation;font-family:inherit;border-radius:10px;-webkit-tap-highlight-color:transparent
+}
+.wmTouch main :is(input[type=range],select),.wmTouch main #macPairing select{font-size:16px;max-width:100%}
+.wmTouch main input[type=range]{height:44px;margin:3px 0 0;accent-color:var(--wt-green);touch-action:pan-y}
+.wmTouch main :is(button,select){font-weight:550;background-color:var(--wt-control);color:var(--wt-ink);border-color:var(--wt-line)}
+.wmTouch main button:active:enabled{filter:brightness(.95)}
+.wmTouch main button:not(:disabled):hover{filter:none}
+.wmTouch main button:is([aria-pressed=true],.selected,.active),.wmTouch main #sport[aria-pressed=true],.wmTouch main #roster .flight button:enabled{
+  border-color:var(--wt-green);background:var(--wt-tint);color:var(--wt-green)
+}
+.wmTouch main :focus-visible{outline:2px solid var(--wt-green);outline-offset:2px}
+.wmTouch main .wmMast #pause,.wmTouch main .wmMast #stop{padding:0 18px;font-size:15px;line-height:1.15;white-space:nowrap;font-weight:620;border:0;flex:0 0 auto}
+.wmTouch main .wmMast #pause{color:var(--wt-keys);background:var(--wt-green)}
+.wmTouch main .wmMast #stop{color:var(--wt-alert);background:var(--wt-danger)}
+.wmTouch main #wmSections{display:none}
+.wmTouch main :is(article,aside,.readout),.wmTouch main #roster,.wmTouch main #macPairing{
+  background:var(--wt-card);border:1px solid var(--wt-line);border-radius:17px;box-shadow:none;color:var(--wt-ink)
+}
+.wmTouch main #holdBox{border-color:var(--wt-gold);background:var(--wt-card)}
+.wmTouch main .layout{gap:14px;margin-bottom:14px;min-width:0}
+.wmTouch main .stats{background:var(--wt-card);border-color:var(--wt-line)}
+.wmTouch main .stats :is(small,label),.wmTouch main :is(#tip,#rosterHelp,#signal,#status,#lockHelp,.legend,.compass,#resetPlanes,footer,.readout small){color:var(--wt-quiet)}
+.wmTouch main :is(#phase,#motion,#axes,#request){color:var(--wt-green)}
+.wmTouch main :is(.bar,.turns,.stepper,.modes,.presets,.layout .row,#roster>.row){flex-wrap:wrap;min-width:0}
+.wmTouch main .modes button{padding:10px 3px;min-width:0;gap:3px}
+.wmTouch main .modes svg{width:min(59px,100%);height:42px}
+.wmTouch main .stepper button{width:46px;min-width:44px;padding:0}
+.wmTouch main .presets{margin-top:12px}
+.wmTouch main .presets button{min-width:57px}
+.wmTouch main .readout{gap:8px;margin-block:14px;min-width:0}
+.wmTouch .readout>*{min-width:0}
+.wmTouch main .stats b{overflow-wrap:anywhere;white-space:normal}
+.wmTouch main .stats span{display:inline-block}
+.wmTouch main #flightRows{max-height:min(430px,55vh);overflow:auto}
+.wmTouch main .flight{font:500 14px/1.35 system-ui;gap:12px 8px}
+.wmTouch main #roster .flight small{font:600 10px/1.45 system-ui;letter-spacing:.06em;color:var(--wt-quiet)}
+.wmTouch main #macPairing .macAction{color:var(--wt-keys);background:var(--wt-green);border-color:var(--wt-green)}
+.wmTouch main .legend{flex-wrap:wrap;gap:8px 12px}
+.wmTouch main .legend>span{white-space:nowrap}
+.wmTouch main .compass{pointer-events:none}
+.wmTouch main .bar{padding:14px 16px;gap:8px}
+.wmTouch main .wmMast [hidden]{display:none!important}
+@media(max-width:850px){
+  .wmTouch body main{max-width:660px}
+  .wmTouch main .wmMast{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:max(10px,env(safe-area-inset-top)) 0 10px;margin-bottom:12px}
+  .wmTouch main .wmMast .brand{gap:6px;font-size:11px;letter-spacing:.12em}
+  .wmTouch main .wmMast .brand svg{width:22px}
+  .wmTouch main .wmMast .brand em{font-size:11px;padding-left:6px}
+  .wmTouch main #tag{grid-column:1;grid-row:2;margin:0;font-size:11px}
+  .wmTouch main .wmMast .tools{grid-column:2;grid-row:1/3;gap:7px}
+  .wmTouch main .wmMast #pause,.wmTouch main .wmMast #stop{font-size:14px;padding:0 14px}
+  .wmTouch main .wmStaticTitle{display:none}
+  .wmTouch main #wmSections{grid-column:1/-1;display:flex;gap:3px;background:var(--wt-line);border-radius:12px;margin-top:5px;padding:3px}
+  .wmTouch #wmSections button{display:flex;align-items:center;justify-content:center;flex:1;gap:7px;min-width:0;padding:0 4px;background:transparent;color:var(--wt-quiet);font:600 13px/1.25 system-ui;border:none}
+  .wmTouch #wmSections svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .wmTouch #wmSections button[aria-current=location]{background:var(--wt-control);color:var(--wt-green);border-radius:9px}
+  .wmTouch main .layout{display:grid;grid-template-columns:minmax(0,1fr);border:none;box-shadow:none;background:none;overflow:visible;gap:12px}
+  .wmTouch main .layout .scope{min-height:clamp(260px,78vw,390px);max-height:none}
+  .wmTouch main .layout :is(article,aside){width:100%;max-width:100%;min-width:0}
+  .wmTouch main .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:13px 8px;gap:13px 4px}
+  .wmTouch main .stats>div{padding-left:12px;border-color:var(--wt-line)}
+  .wmTouch main .stats>div:nth-child(odd){border-left:none}
+  .wmTouch main .stats b{margin:2px 0 0;font-size:20px;line-height:1.2}
+  .wmTouch main .stats small{font-size:10px;font-weight:600;letter-spacing:.055em}
+  .wmTouch main .layout aside,.wmTouch main #macPairing,.wmTouch main #roster{padding:16px}
+  .wmTouch main #request{font:500 13px/1.4 system-ui;overflow-wrap:anywhere}
+  .wmTouch main .turns>div{display:flex;flex:auto}
+  .wmTouch main .turns button{flex:1}
+  .wmTouch main #roster .pickTools{justify-content:flex-start}
+  .wmTouch main .readout{display:grid;grid-template-columns:minmax(0,1fr);padding:14px 16px}
+  .wmTouch main #status{font:500 13px/1.45 system-ui}
+  .wmTouch main .flight{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0;font-size:13px}
+  .wmTouch main .flight>b{grid-column:1/3;white-space:normal;overflow-wrap:anywhere;font-size:15px;line-height:1.25}
+  .wmTouch main .flight>button{grid-row:1;grid-column:3;justify-self:stretch;padding:0 4px}
+  .wmTouch main .flight>span{overflow-wrap:anywhere}
+  .wmTouch main .flight.picking>b,.wmTouch main .flight.picking .choices{grid-column:1/-1}
+  .wmTouch main .flight.picking .choices{justify-content:flex-start}
+  .wmTouch main #macPairing .macTools{width:100%}
+  .wmTouch main #macPairing select{width:100%}
+  .wmTouch main .legend{font-size:11px}
+  .wmTouch main footer{padding:0 3px;font-size:12px}
+}
+@media(max-width:370px){
+  .wmTouch body main{padding-inline:10px}
+  .wmTouch main .wmMast .brand em{border:0;padding-left:0;font-size:10px}
+  .wmTouch main .wmMast #pause,.wmTouch main .wmMast #stop{padding:0 10px;font-size:13px}
+  .wmTouch main #wmSections button{font-size:12px;gap:4px}
+  .wmTouch main #wmSections svg{width:15px;height:15px}
+  .wmTouch main .layout aside,.wmTouch main #macPairing,.wmTouch main #roster{padding:12px}
+}
+@media(max-width:330px){
+  .wmTouch main .wmMast .brand em{display:none}
+  .wmTouch main #wmSections svg{display:none}
+}
+@media(max-height:480px){
+  .wmTouch main #wmSections{display:none}
+  .wmTouch main .wmMast{padding-block:5px}
+}
+</style>
+<nav id="wmSections" hidden aria-label="Remote sections">
+  <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v4m0 10v4M3 12h4m10 0h4M9 15l3-7 3 7-3-1z"/></svg>Map</button>
+  <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h3m4 0h9M4 17h9m4 0h3"/><circle cx="9" cy="7" r="2.2"/><circle cx="15" cy="17" r="2.2"/></svg>Controls</button>
+  <button type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10.5 9.5V5c0-3 3-3 3 0v4.5L21 14v2l-7.5-2-1 4.5 3 1.5v1.5L12 21l-3.5.5V20l3-1.5-1-4.5L3 16v-2z"/></svg>Aircraft</button>
+</nav>
+<script>
+(function(){
+  'use strict';
+  const root=document.documentElement, main=document.querySelector('main');
+  const nav=document.getElementById('wmSections');
+  if(!main)return;
+  const get=selector=>main.querySelector(selector);
+  const mast=get('header'),tools=get('.tools'),map=get('.layout'),roster=get('#roster');
+  if(!mast||!tools||!map||!roster)return;
+  const copy=get('.title'),brand=get('.brand'),foot=get('footer');
+  const shade=getComputedStyle(document.body).backgroundColor.match(/[0-9.]+/g)?.map(Number);
+  const dark=shade && shade.length>=3 && shade[3]!==0 ? shade[0]*.21+shade[1]*.72+shade[2]*.07<125 :
+    getComputedStyle(root).colorScheme==='dark';
+  root.classList.toggle('wmDusk',dark);
+  root.classList.add('wmTouch');
+  document.title='Wingman · Remote';
+  mast.classList.add('wmMast');
+  mast.append(tools,nav);
+  if(brand){
+    const badge=document.createElement('em');
+    badge.textContent='Remote';
+    brand.append(badge);
+  }
+  if(copy && copy.querySelector('h1') && !copy.querySelector('button,input,select,a,canvas,[role],[id]'))copy.classList.add('wmStaticTitle');
+  if(foot)for(const item of foot.querySelectorAll('span')){
+    if(item.childElementCount)continue;
+    if(/return focus/i.test(item.textContent))item.textContent='Changes apply to the Windows game.';
+    if(/closing this tab/i.test(item.textContent))item.textContent='Closing this tab leaves Wingman running. Use Stop AI to end the session.';
+  }
+  const first=get('#macPairing')||roster;
+  if(first.parentNode===map.parentNode)first.parentNode.insertBefore(map,first);
+  const article=get('.layout article'),aside=get('.layout aside');
+  if(!article||!aside)return;
+  const targets=[()=>article,()=>aside,()=>get('#macPairing:not([hidden])')||roster];
+  const buttons=Array.from(nav.querySelectorAll('button'));
+  nav.hidden=false;
+  let height=0,frame=0;
+  function refresh(){
+    frame=0;
+    const y=Math.ceil(mast.getBoundingClientRect().height)+12;
+    if(y!==height){height=y;root.style.setProperty('--wt-head',height+'px')}
+    const sections=targets.map(t=>t());
+    const absent=sections[2].hidden;
+    if(buttons[2].hidden!==absent)buttons[2].hidden=absent;
+    if(!nav.offsetHeight)return;
+    let active=0;
+    const bottom=window.scrollY+innerHeight>=root.scrollHeight-3;
+    sections.forEach((node,i)=>{
+      if(!node.hidden && (node.getBoundingClientRect().top<=height+10 || bottom))active=i;
+    });
+    buttons.forEach((b,i)=>{
+      if(active===i)b.setAttribute('aria-current','location');
+      else b.removeAttribute('aria-current');
+    });
+  }
+  function queue(){if(!frame)frame=requestAnimationFrame(refresh)}
+  buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+    const section=targets[i]();
+    if(!section.hidden)window.scrollTo({top:Math.max(0,window.scrollY+section.getBoundingClientRect().top-height),behavior:'auto'});
+    queue();
+  }));
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue,{passive:true});
+  if(typeof ResizeObserver==='function'){
+    const observer=new ResizeObserver(queue);
+    [mast,main,map,first,roster].forEach(n=>observer.observe(n));
+  }
+  refresh();
+})();
+</script>

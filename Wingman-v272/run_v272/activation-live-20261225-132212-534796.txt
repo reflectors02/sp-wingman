@@ -1,5 +1,0 @@
-Wingman 2.7.2 / F6F Hellcat / live
-Last identity: No matched pair yet
-Status: Fly normally in the Windows game to identify your plane | Or select This is Windows using your gauges.
-Last reset: startup
-End: F9 stop
