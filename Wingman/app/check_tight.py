@@ -1,13 +1,7 @@
 """Offline checks against the installed Wingman planner. No game keys sent."""
-import argparse
 from dataclasses import replace
 import math
-from pathlib import Path
-import subprocess
-import sys
-from tempfile import TemporaryDirectory
 from types import SimpleNamespace
-import launch
 import tight
 
 
@@ -232,6 +226,7 @@ def run(pilot):
         def __init__(self):
             self.fast=True
             self.history=[nav]
+            self.courses=[]
             self.path=[(0.,SimpleNamespace(t=0.))]
             self.turn_plan=SimpleNamespace(last_speed=100.)
             self.phase='IN FORMATION'
@@ -256,40 +251,163 @@ def run(pilot):
     assert controller.step(turn,SimpleNamespace(t=4.08))==n
     print('Passed speed ramp-up, return, no compounding and response switch checks.')
 
+    for side in (1,-1):
+        # In a steep bend the wingman can still be gaining altitude when
+        # the recorded Mac slot starts dropping. Tests use both directions.
+        def crest(bank=79.,high=26.,vy=6.,moving=0.,last=''):
+            start=replace(s,bank=-side*bank,vy=vy,pitch=2.)
+            h=pilot.Hold(start)
+            h.fast=h.following=True
+            h.track_rate=side*moving
+            h.track_span=1.
+            h.slot_alt=h.alt=start.altitude-high
+            h.slot_course_deg=h.hdg=side*17.
+            h.slot_vy=h.preview_vy=-10.
+            h.turn_rate=h.mac_rate=side*9.
+            for step in range(1,7):
+                blocked={'roll','throttle','pitch'}
+                dt=.04
+                if step==6:
+                    if last!='busy':blocked.remove('pitch')
+                    if last=='pause':dt=.32
+                    if last=='reverse':h.mac_rate*=-1
+                    if last=='align':h.slot_course_deg=None
+                    if last=='overlap':h.alt+=85.
+                    if last=='classic':h.fast=False
+                    if last=='hold':h.link_hold=True
+                    if last=='reset':h.clear_turn()
+                    if last=='due':h.due['pitch']=3.
+                    if last=='caught':h.slot_course_deg=side*.4
+                    if last=='exit':h.mac_rate=h.turn_rate=0.
+                    if last=='pullout':h.slot_vy=h.preview_vy=15.
+                h.track_rate=side*moving
+                f=replace(start,seq=step+1,game=h.prev.game+dt)
+                keys=h.commands(f,step*.04,blocked)
+                if step<6:assert not keys
+            return h,keys
+        for bank in (64.,79.):
+            h,keys=crest(bank=bank,moving=7. if bank<70. else 0.)
+            assert h.coord.base_pitch<0. and h.coord.relief_count==1
+            assert not h.keep_pitch(-1)
+            if bank>70.:
+                assert len(keys)==1 and keys[0].direction==1 and keys[0].axis=='pitch'
+                assert .07<keys[0].seconds<=.110001 and h.coord.mode=='entry pull'
+            else:
+                assert not keys and h.due['pitch']==0. and h.coord.mode=='glide'
+        for bypass in ('busy','due','reverse','exit','align','pause','reset','classic','hold','caught','overlap','pullout'):
+            h,keys=crest(last=bypass)
+            if bypass in ('busy','due'):
+                assert not keys and not h.coord.own
+            else:
+                assert h.coord.mode not in ('glide','entry pull'),bypass
+            assert not h.coord.relief_count
+        h,keys=crest(high=95.)
+        assert keys and keys[0].direction==-1 and not h.coord.relief_count
+        h,keys=crest(bank=0.)
+        assert keys and keys[0].direction==-1 and not h.coord.relief_count
+        h,keys=crest(moving=45.)
+        assert not h.coord.relief_count
+    print('Passed steep descent entries on both sides, pitch priority, height, exits and straight dives.')
+
+    for side in (1,-1):
+        # Start near a moving outside slot. Use actual planner and hold
+        # wrappers so the cue must survive the same packet handoff as Live.
+        target=nav._replace(formation='right' if side<0 else 'left',
+            observed_turn_dps=side*6.,slot_turn_dps=side*6.,slot_x=-side*100.,
+            slot_z=0.,commanded_kmh=374.4,steer_heading_deg=side*8.)
+        frame=replace(s,bank=-side*22.,vy=0.,pitch=0.,throttle=.64)
+        def power(n=target,*,state=frame,blocked=False,delay=False,brake=False,
+                  legacy=False,stale=False,link=False,bypass=False,receding=False):
+            f=tight.PrecisionFollower(Reference)()
+            f.nav=n
+            f.bypass=int(bypass)
+            f.turn_plan.rate_mean=side*(11. if receding else 5.)
+            for j in (1,2):
+                sample=replace(state,game=1.+.04*j,seq=j+1)
+                plan=f.step(sample,SimpleNamespace(t=.04*j))
+            h=pilot.Hold(replace(state,game=1.04))
+            h.fast=h.following=True
+            h.link_hold=link
+            h.slot_course_deg=plan.slot_course_deg
+            h.slot_alt=h.alt
+            h.hdg=plan.steer_heading_deg
+            h.turn_rate,h.mac_rate=plan.slot_turn_dps,plan.observed_turn_dps
+            h.track_span=1.
+            h.spd=92. if brake else plan.commanded_kmh/3.6
+            if delay:h.due['throttle']=2.
+            if not legacy:h.turn_route=f
+            if stale:sample=replace(sample,game=1.12)
+            taps=h.commands(sample,1.,('roll','pitch','throttle') if blocked else ('roll','pitch'))
+            assert len(taps)<=1
+            return h,taps
+        h,keys=power()
+        plain,ordinary=power(legacy=True)
+        assert 0.<h.outside_gain<=1. and h.arc_speed>110.
+        assert keys[0].axis=='throttle' and keys[0].direction==1
+        assert ordinary[0].seconds<keys[0].seconds<=.160001
+        assert 1.+keys[0].seconds+.109<h.due['throttle']<plain.due['throttle']
+        for case in (dict(stale=True),dict(link=True),dict(brake=True),dict(bypass=True),
+                     dict(receding=True),dict(state=replace(frame,throttle=1.)),
+                     dict(blocked=True),dict(delay=True),dict(n=target._replace(slot_x=side*100.)),
+                     dict(n=target._replace(formation='trail')),dict(n=target._replace(response='Classic')),
+                     dict(n=target._replace(maneuver='ALIGN')),dict(n=target._replace(slot_age_s=.4)),
+                     dict(n=target._replace(capture_correction_kmh=5.)),dict(n=target._replace(along_error_m=14.))):
+            h,keys=power(**case)
+            plain,ordinary=power(legacy=True,**case)
+            assert not h.outside_gain and not h.outside_extra and keys==ordinary,case
+            assert h.due==plain.due
+        for change in (dict(capture_correction_kmh=8.),dict(slot_x=side*100.),
+                       dict(slot_turn_dps=-side*7.),dict(along_error_m=20.)):
+            f=tight.PrecisionFollower(Reference)()
+            f.nav=target
+            for j in range(1,21):f.step(frame,SimpleNamespace(t=.04*j))
+            assert f.tight_speed>0 and f.outside
+            f.nav=target._replace(**change)
+            result=f.step(frame,SimpleNamespace(t=.84))
+            assert not f.outside and abs(result.commanded_kmh-f.nav.commanded_kmh)<1.e-6
+    print('Passed outside power, reversal, timing, saturation, braking and stale navigation checks.')
+
+    # 3.4 passed its old startup test but failed when pilot sent lift_m,
+    # including an explicit zero. Use a nonzero default to catch omission.
+    class HeightReference(Reference):
+        def step(self,s,obs,*,max_step,lift_m=7):
+            self.received=(max_step,lift_m)
+            return self.nav._replace(slot_altitude_m=800.+lift_m)
+    for fast in (False,True):
+        controller=tight.PrecisionFollower(HeightReference)()
+        controller.fast=fast
+        controller.nav=n
+        for kwargs,expected in [({},7),({'lift_m':25},25),({'lift_m':0},0),({'lift_m':-25},-25)]:
+            result=controller.step(turn,SimpleNamespace(t=.04),max_step=.43,**kwargs)
+            assert controller.received==(.43,expected)
+            assert result.slot_altitude_m==800.+expected
+    print('Passed relative altitude forwarding, signed offsets, explicit zero and legacy defaults.')
+
     o=Observation(1.,0.,200.,800.,0.,100.,0.)
+    options=tight._step_options(pilot,Follower,pilot.Follower)
+    if 'lift_m' in options:
+        # Compare with the actual installed planner on identical fresh paths.
+        for value in (20,0,-20):
+            sample=replace(s,bank=0.,vy=0.,seq=2,game=1.04,z=4.,pitch=0.)
+            moving=o._replace(t=.04,z=204.)
+            for fast in (False,True):
+                def probe(cls):
+                    obj=cls.from_track(200.,s,hold.HELLCAT,[(0.,o)])
+                    obj.fast=fast
+                    return obj.step(sample,moving,max_step=.21,lift_m=value)
+                plain,wrapped=probe(Follower),probe(pilot.Follower)
+                assert wrapped.slot_altitude_m==plain.slot_altitude_m
+                assert wrapped.slot_error_m==plain.slot_error_m
+        print('Passed altitude comparisons against the selected controller.')
     f=pilot.Follower.from_track(200.,s,hold.HELLCAT,[(0.,o)])
     f.fast=True
     for i in range(1,11):
         next_frame=replace(s,bank=0.,vy=0.,seq=i+1,game=1.+.04*i,z=4.*i,pitch=0.)
         moving=o._replace(t=.04*i,z=200.+4.*i)
-        nav=f.step(next_frame,moving)
+        nav=f.step(next_frame,moving,**options)
         f.history.append(nav)
         assert f.tight_speed==f.tight_heading==0. and nav.slot_error_m<.01
     f=f.reacquire(next_frame,[(0.,moving._replace(t=next_frame.game))],same_leader=True)
     assert type(f) is pilot.Follower and f._emitted is None
-    assert any('Wingman 3.4' in line for line in f.summary())
+    assert any('Wingman 3.6' in line for line in f.summary())
     print('Passed straight flight, fresh rejoin and report checks on your installed controller.')
-
-
-def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('--pairing',type=Path)
-    p.add_argument('--base',type=Path)
-    a=p.parse_args()
-    if a.pairing and (a.pairing/'pilot.py').is_file() and not a.base:
-        a.base,a.pairing=a.pairing,None
-    pairing=launch.pairing_dir(a.pairing)
-    with TemporaryDirectory(prefix='wm_check_') as tmp:
-        pilot,_,_=launch.load(pairing,a.base,Path(tmp))
-        run(pilot)
-        base=pilot.CONTROLLER_ROOT
-    sys.stdout.flush()
-    # A fresh interpreter isolates the phone test from the first staged panel.
-    subprocess.run([sys.executable,'-E','-s','-B',str(launch.HERE/'check_remote.py'),
-                    '--pairing',str(pairing),'--base',str(base)],check=True)
-    print('Wingman 3.4 checks passed. No game keys sent.')
-
-
-if __name__=='__main__':
-    if not __debug__:raise SystemExit('Run CHECK.cmd with assertions enabled.')
-    main()

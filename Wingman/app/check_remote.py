@@ -1,5 +1,4 @@
 """Offline test server on loopback only. No SimplePlanes 2 or input hooks."""
-import argparse
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection
 import ctypes as C
@@ -8,7 +7,6 @@ import json
 from pathlib import Path
 import tempfile
 from urllib.parse import urlsplit
-import launch
 import networks
 import phone_qr
 
@@ -67,10 +65,9 @@ def http(url,payload=None,auth='',override=None):
     finally:
         c.close()
 
-def check(base,pairing):
+def check(base,pilot,panel,acc):
     with tempfile.TemporaryDirectory() as td:
         folder=Path(td)
-        pilot,panel,acc=launch.load(pairing,base,folder)
         s=pilot.Session(Keys(),pilot.profile()[0],False)
         s.roster=acc.AccountRoster(s.kb,s,folder/'test-pref.txt')
         ui=panel.Panel()
@@ -84,7 +81,7 @@ def check(base,pairing):
             admin=d+'phone'
             desktop=http(d)[1]
             assert desktop.count(b'id="wmPhoneLaunch"')==1
-            assert b'Wingman 3.4' in desktop
+            assert b'Wingman 3.6' in desktop
             assert not http(admin)[1]['active'] and not g.server
             args=dict(action='open',ip='127.0.0.1')
             assert http(admin,args,override={'Origin':'http://bad.test'})[0]==403
@@ -142,7 +139,7 @@ def check(base,pairing):
             assert not apply({'cmd':'resume'})['pause']
             assert apply({'cmd':'sport'})['fast']
             assert not apply({'cmd':'classic'})['fast']
-            if base and base.name in ('Wingman-v272','Wingman-v28'):
+            if 'lift_m' not in (base/'follower.py').read_text(encoding='utf-8-sig') and 'custom' not in (base/'formation.py').read_text(encoding='utf-8-sig'):
                 res=apply({'cmd':'select','mode':'right','spacing':120})
                 assert (res['mode'],res['spacing'])==('right',120)
             assert http(d+'control',{'cmd':'pause'})[0]==200
@@ -169,11 +166,3 @@ def check(base,pairing):
             print('Passed revocation, Stop, listener closure and network change checks')
         finally:
             ui.close()
-
-if __name__=='__main__':
-    parser=argparse.ArgumentParser()
-    parser.add_argument('--base',type=Path)
-    parser.add_argument('--pairing',type=Path)
-    args=parser.parse_args()
-    test_adapters()
-    check(args.base,launch.pairing_dir(args.pairing))

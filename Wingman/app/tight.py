@@ -1,9 +1,9 @@
-"""Wingman 3.4. Coordinated Sport turns in SimplePlanes 2.
+"""Wingman 3.6. Coordinated Sport turns in SimplePlanes 2.
 
 All inputs are game telemetry. The existing game-key scheduler, response checks,
 manual priority, link handling and target position remain authoritative.
 """
-from dataclasses import replace
+from dataclasses import dataclass, replace
 import math
 from turns import Coordinator
 
@@ -16,7 +16,32 @@ def wrap(deg):
     return (deg+180.)%360.-180.
 
 
-def guide(s, nav):
+@dataclass(frozen=True)
+class OutsidePower:
+    """One frame of evidence that an outside slot is moving away."""
+    game:float
+    path_speed:float
+    strength:float
+
+    def apply(self,h,s,t,taps,Tap):
+        # Only lengthen a Shift already selected by the normal speed loop.
+        # Respect its anticipation of acceleration and the keyboard cap.
+        short=h.spd-math.hypot(s.vx,s.vz)-2.0*max(0.,h.horizontal_accel)
+        gain=self.strength*unit((short-.35)/2.5)*unit((.99-s.throttle)/.10)
+        if gain<=.01:return
+        for i,key in enumerate(taps):
+            if key.axis=='throttle' and key.direction==1:
+                if key.seconds>.16:return
+                duration=key.seconds+gain*(.16-key.seconds)
+                taps[i]=Tap('throttle',1,duration)
+                # Keep the key release and positive response checks intact.
+                h.due['throttle']=t+duration+.22-.11*gain
+                h.outside_gain=gain
+                h.outside_extra=duration-key.seconds
+                return
+
+
+def guide(s, nav, *, route=None):
     """Project a rigid slot's direction of travel and outside speed.
 
     Leader coordinates are right, forward. During a right turn the leader's
@@ -75,6 +100,19 @@ def guide(s, nav):
         reserve=min(5.,.55*abs(rate),.9*abs(w*lane))
         extra=max(0.,min(6.,path_speed+reserve-new_speed))
         new_speed+=weight*space*extra
+        if route is not None:
+            # A late wingman may still be slightly faster than the arc.
+            # Allow a little catch-up speed only while well behind. Fade
+            # as the bend opens, the gap closes or aircraft get ahead.
+            mean=sign*getattr(route.turn_plan,'rate_mean',rate)
+            opening=unit((abs(rate)-mean+1.8)/1.5)
+            catchup=4.*unit((-nav.along_error_m-12.)/28.)
+            deficit=path_speed-actual+catchup
+            strength=proximity*opening*unit(min((abs(rate)-1.5)/1.75,
+                (8.-nav.along_error_m)/9.,(4.-closing)/2.,(42.-lag)/16.,
+                (into+9.)/8.,(deficit-.25)/2.5,abs(w*lane)/4.))
+            if strength>0.:
+                route.outside=OutsidePower(s.game,path_speed,strength)
     if not correction and abs(new_speed*3.6-nav.commanded_kmh)<1e-8:
         return nav
     return nav._replace(steer_heading_deg=(nav.steer_heading_deg+correction)%360.,
@@ -90,12 +128,16 @@ def PrecisionHold(base):
             self.coord=Coordinator()
             self.cancel_turn=False
             self.cancel_entry=False
+            self.turn_route=None
+            self.outside_gain=self.outside_extra=0.
+            self.arc_speed=None
 
         def clear_turn(self):
             self.cancel_turn=self.cancel_turn or bool(self.coord.own)
             self.cancel_entry=self.cancel_entry or bool(self.coord.entry)
             self.coord.reset()
             self.coord.entry=0
+            self.turn_route=None
 
         def commands(self,s,t,blocked=()):
             dt=s.game-self.prev.game
@@ -107,6 +149,15 @@ def PrecisionHold(base):
                 self.cancel_entry=False
             taps=super().commands(s,t,blocked)
             taps=self.coord.plan(self,s,t,dt,blocked,old_due,list(taps),Tap)
+            self.outside_gain=self.outside_extra=0.
+            self.arc_speed=None
+            hint=getattr(self.turn_route,'outside',None)
+            if (hint and hint.game==s.game and self.fast and self.following and not self.link_hold
+                    and self.slot_course_deg is not None and self.slot_alt==self.alt
+                    and 0.<dt<=.21 and self.track_span>=.12 and 'throttle' not in blocked
+                    and t>=old_due['throttle'] and s.throttle<.99):
+                self.arc_speed=hint.path_speed
+                hint.apply(self,s,t,taps,Tap)
             if self.cancel_entry:self.roll_demand=0.
             return taps
 
@@ -115,7 +166,7 @@ def PrecisionHold(base):
                 return False
             if self.coord.own:
                 return direction==1 and self.coord.keep and self.fast and self.following and not self.link_hold
-            if direction<0 and self.coord.mode in ('pull','coast'):
+            if direction<0 and self.coord.mode in ('pull','coast','glide','entry pull'):
                 return False
             return super().keep_pitch(direction)
 
@@ -158,13 +209,17 @@ def PrecisionFollower(base):
     class TightFollower(base):
         tight_heading=tight_speed=trail_adjustment=0.
         _emitted=None
+        outside=None
 
-        def step(self,s,obs,*,max_step=.21):
+        def step(self,s,obs,*,max_step=.21,**options):
             dt=obs.t-self.path[-1][1].t
             previous=self._emitted if self.turn_plan.last_speed is not None else None
             self._emitted=None
+            self.outside=None
             self.tight_heading=self.tight_speed=self.trail_adjustment=0.
-            nav=super().step(s,obs,max_step=max_step)
+            # The base planner owns relative altitude. Preserve explicit zero
+            # and signed lift_m values. Older callers omit this keyword.
+            nav=super().step(s,obs,max_step=max_step,**options)
             if (not self.fast or self.bypass or not 0.<dt<=.21 or not self.history or
                     nav.maneuver!='FINAL' or nav.response!='Sport' or
                     self.phase in ('MANUAL','WAITING FOR MAC','RECOVERING')):
@@ -182,10 +237,16 @@ def PrecisionFollower(base):
             self._emitted=original
             if previous is None:
                 return nav
-            adjusted=guide(s,nav)
+            adjusted=guide(s,nav,route=self)
             # Keep our output separate from TurnPlan's memory. Applying the
             # forecast to the next frame's starting speed would compound it.
-            # Ease back at the existing Sport rate even as the bend ends.
+            # Never carry a previous outside bonus into capture braking
+            # or an inside turn. On rollout keep the ordinary smooth decay.
+            a=math.radians(nav.leader_course_deg)
+            lane=(nav.slot_x-nav.leader_x)*math.cos(a)-(nav.slot_z-nav.leader_z)*math.sin(a)
+            if (nav.capture_correction_kmh>.1 or nav.along_error_m>=14. or
+                    nav.observed_turn_dps*lane>0. or nav.slot_turn_dps*nav.observed_turn_dps<0.):
+                previous=original
             pace=min(original+6.,max(original,previous-12.*dt,
                      min(adjusted.commanded_kmh/3.6,previous+12.*dt)))
             self._emitted=pace
@@ -196,13 +257,20 @@ def PrecisionFollower(base):
             return adjusted._replace(commanded_kmh=pace*3.6)
 
         def summary(self):
-            return [*super().summary(),'Wingman 3.4 | Coordinated Turns add-on | Sport only']
+            return [*super().summary(),'Wingman 3.6 | Descending turns and outside throttle | Sport only']
 
     return TightFollower
 
 
 def session_with_diagnostics(base):
     class TurnSession(base):
+        def packet(self,*args,**kwargs):
+            # The pilot calls route.step and then hold.commands in the
+            # same packet. Rebuilt holds safely skip one frame of assist.
+            if hasattr(self.hold,'turn_route'):
+                self.hold.turn_route=self.route
+            return super().packet(*args,**kwargs)
+
         def begin_tap(self,m,tap,key,now):
             super().begin_tap(m,tap,key,now)
             # Leave the main flight table and replay schema alone. Record
@@ -211,7 +279,11 @@ def session_with_diagnostics(base):
             c=getattr(h,'coord',None)
             active=bool(c and h.fast and h.following and not h.link_hold and not self.link)
             self.pending[tap.axis].update(
-                controller_version='3.4',
+                controller_version='3.6',
+                descent_veto_frames=c.relief_count if active else '',
+                outside_arc_kmh=round(h.arc_speed*3.6,1) if active and h.arc_speed is not None else '',
+                outside_gain=round(h.outside_gain,3) if active and tap.axis=='throttle' else '',
+                extra_shift_ms=round(1000.*h.outside_extra,2) if active and tap.axis=='throttle' else '',
                 turn_mode=c.mode if active else 'base',
                 turn_share=round(c.share,3) if active else '',
                 coordinated_press=int(bool(active and c.own and tap.axis=='pitch')),
@@ -239,6 +311,32 @@ def session_with_diagnostics(base):
     return TurnSession
 
 
+def _step_options(pilot,base,wrapped):
+    """Check the selected pilot and planner before the first live packet."""
+    import ast
+    import inspect
+    from pathlib import Path
+    source=Path(pilot.__file__).read_text(encoding='utf-8-sig')
+    sends_lift=any(isinstance(node,ast.Call)
+                   and isinstance(node.func,ast.Attribute) and node.func.attr=='step'
+                   and getattr(node.func.value,'attr',None)=='route'
+                   and any(k.arg=='lift_m' for k in node.keywords)
+                   for node in ast.walk(ast.parse(source)))
+    options={'max_step':.21}
+    sig=inspect.signature(base.step)
+    if sends_lift or 'lift_m' in sig.parameters:
+        options['lift_m']=0
+    try:
+        sig.bind(None,None,None,**options)
+        inspect.signature(wrapped.step).bind(None,None,None,**options)
+    except TypeError as error:
+        raise ValueError(
+            f'Incompatible pilot.py and follower.py in {pilot.CONTROLLER_ROOT} ({error}). '
+            'Check that all controller files belong to the same build.'
+        ) from error
+    return options
+
+
 def install(pilot):
     """Attach only to this launcher process. Probe the local game planner before Live."""
     import hold
@@ -260,7 +358,7 @@ def install(pilot):
     H=PrecisionHold(pilot.Hold)
     F=PrecisionFollower(pilot.Follower)
     inspect.signature(pilot.Session.begin_tap).bind(None,None,None,None,0.)
-    inspect.signature(pilot.Follower.step).bind(None,None,None,max_step=.21)
+    options=_step_options(pilot,pilot.Follower,F)
     # Offline object probes only. No keyboard or telemetry connection is opened.
     s=hold.Frame(seq=1,game=1.,x=0.,y=800.,z=0.,vx=0.,vy=-27.,vz=100.,
                  altitude=800.,pitch=-12.,bank=-73.,heading=0.,throttle=.7,
@@ -279,9 +377,10 @@ def install(pilot):
     if not isinstance(f,F) or not hasattr(f.turn_plan,'last_speed'):
         raise ValueError('This Sport controller has a different speed planner.')
     f.fast=True
-    n=f.step(replace(s,game=1.04,seq=2),o._replace(t=.04,z=204.))
+    n=f.step(replace(s,game=1.04,seq=2),o._replace(t=.04,z=204.),**options)
     if not hasattr(n,'_replace') or n.response!='Sport':
         raise ValueError('Missing Sport navigation output.')
+    print('Planner check passed with '+('lift_m.' if 'lift_m' in options else 'legacy spacing controls.'))
     pilot.Hold=linkhold.Hold=H
     pilot.Follower=F
     pilot.Session=session_with_diagnostics(pilot.Session)
