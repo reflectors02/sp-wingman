@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import base64
 import contextlib
+import csv
 import http.client
 import io
 import json
@@ -145,6 +146,8 @@ class FakeSocket:
 def flight(folder,mode):
     (folder/'mac-account.txt').write_text(MAC)
     a,r,kb=make(folder,live=(mode!='preview'))
+    if mode=='gap':
+        a.set_response(True)
     ui=panel.Panel()
     old,remote=FakeSocket(),FakeSocket()
     i=0
@@ -223,7 +226,7 @@ def exercise(controller,desktop,accounts):
         stopped,_,_=make(data)
         with contextlib.redirect_stdout(io.StringIO()):
             stopped.save(data)
-        assert next(data.glob('activation-*.txt')).read_text(encoding='utf-8').startswith('Wingman 3.6 / ')
+        assert next(data.glob('activation-*.txt')).read_text(encoding='utf-8').startswith('Wingman 3.7.1 / ')
         for name in ['swap','gap','duplicate','direct','preview','pause']:
             with contextlib.redirect_stdout(io.StringIO()):
                 a=flight(data,name)
@@ -237,7 +240,16 @@ def exercise(controller,desktop,accounts):
                 for end in ('.csv','.txt','.html','-inputs.csv','-hold.csv','-link-hold.csv'):
                     saved=Path(str(stem)+end)
                     assert saved.is_file() and saved.stat().st_size>0,(end,output.getvalue())
-                assert stem.with_suffix('.txt').read_text(encoding='utf-8').startswith('Wingman 3.6 / ')
+                summary=stem.with_suffix('.txt').read_text(encoding='utf-8')
+                assert summary.startswith('Wingman 3.7.1 / ')
+                assert 'Sport after first join' in summary and 'Sport on target' in summary
+                with Path(str(stem)+'-inputs.csv').open(encoding='utf8',newline='') as file:
+                    events=list(csv.DictReader(file))
+                assert events and all(row['controller_version']=='3.7.1' for row in events)
+                assert 'Sport recovery | DROP BACK blend' in summary
+                assert all('drop_blend_deg' in row and 'align_preview_dps' in row for row in events)
+                assert any(row['precision_active']=='1' and row['forecast_dps'] for row in events)
+                assert any(row['precision_axis']=='1' for row in events)
                 replay=reports[-1].read_text(encoding='utf-8')
-                assert 'Wingman 3.6' in replay and 'Wingman 3.5 ' not in replay and 'WINGMAN / 3.5<' not in replay
+                assert 'Wingman 3.7.1' in replay and 'WINGMAN / 3.7.1<' in replay
         print('Passed simulated pairing, signal hold, rejoin, pause, F9 and six-file archive in runs.')

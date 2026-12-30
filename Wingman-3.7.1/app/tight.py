@@ -1,4 +1,4 @@
-"""Wingman 3.6. Coordinated Sport turns in SimplePlanes 2.
+"""Wingman 3.7.1. Sport formation guidance in SimplePlanes 2.
 
 All inputs are game telemetry. The existing game-key scheduler, response checks,
 manual priority, link handling and target position remain authoritative.
@@ -6,6 +6,13 @@ manual priority, link handling and target position remain authoritative.
 from dataclasses import dataclass, replace
 import math
 from turns import Coordinator
+from formation_core import Director, Motion, Slot, clamp as clamp_change
+from servo import SportServo
+from rejoin_turns import Rejoin
+from turn_forecast import load_model
+
+FORECAST = load_model()
+REJOIN_PHASES = ('JOINING','IN FORMATION','REJOINING','REPOSITIONING')
 
 
 def unit(x):
@@ -119,7 +126,7 @@ def guide(s, nav, *, route=None):
                         commanded_kmh=new_speed*3.6)
 
 
-def PrecisionHold(base):
+def PrecisionHold(base, *, precision=True):
     from hold import Tap
 
     class TurnHold(base):
@@ -131,10 +138,12 @@ def PrecisionHold(base):
             self.turn_route=None
             self.outside_gain=self.outside_extra=0.
             self.arc_speed=None
+            self.servo=SportServo()
 
         def clear_turn(self):
-            self.cancel_turn=self.cancel_turn or bool(self.coord.own)
-            self.cancel_entry=self.cancel_entry or bool(self.coord.entry)
+            self.cancel_turn=self.cancel_turn or bool(self.coord.own or self.servo.pitch)
+            self.cancel_entry=self.cancel_entry or bool(self.coord.entry or self.servo.roll_sign)
+            self.servo.reset()
             self.coord.reset()
             self.coord.entry=0
             self.turn_route=None
@@ -158,12 +167,17 @@ def PrecisionHold(base):
                     and t>=old_due['throttle'] and s.throttle<.99):
                 self.arc_speed=hint.path_speed
                 hint.apply(self,s,t,taps,Tap)
+            if precision:
+                demand=getattr(self.turn_route,'guidance',None)
+                self.servo.apply(self,s,t,dt,demand,old_due,blocked,taps,Tap)
             if self.cancel_entry:self.roll_demand=0.
             return taps
 
         def keep_pitch(self,direction):
             if self.cancel_turn:
                 return False
+            if self.servo.pitch:
+                return self.servo.keep==direction and self.fast and self.following and not self.link_hold
             if self.coord.own:
                 return direction==1 and self.coord.keep and self.fast and self.following and not self.link_hold
             if direction<0 and self.coord.mode in ('pull','coast','glide','entry pull'):
@@ -205,25 +219,108 @@ def trail_bend(s,nav,roll_gain,local_rate):
     return -side*unit((travel+2.-left)/5.)*min(2.,max(0.,side*rate+left/3.5))
 
 
-def PrecisionFollower(base):
+def sport_report(history, diagnostics, rows):
+    """Count misses after joining, even when the pilot drops out of formation."""
+    joined=False
+    samples=[]
+    for nav, diag, row in zip(history,diagnostics,rows):
+        if nav.response!='Sport':
+            continue
+        phase=diag[7]
+        if phase=='IN FORMATION':
+            joined=True
+        if joined and phase in ('IN FORMATION','JOINING','REJOINING','REPOSITIONING'):
+            samples.append((nav.slot_error_m,row[0]))
+    if not samples:
+        return ()
+    errors=sorted(error for error,_ in samples)
+    n=len(errors)
+    peak,elapsed=max(samples,key=lambda item:item[0])
+    p95=errors[math.ceil(.95*n)-1]
+    return (
+        f'Sport after first join | {n} automatic samples including rejoins and position changes',
+        f'Sport slot error | mean {sum(errors)/n:.1f} m | 95th percentile {p95:.1f} m | '
+        f'peak {peak:.1f} m at {elapsed:.1f} s',
+        f'Sport on target | within 10 m {sum(e<=10 for e in errors)/n:.1%} | '
+        f'within 25 m {sum(e<=25 for e in errors)/n:.1%}',
+    )
+
+
+def PrecisionFollower(base, *, precision=True, predictor=FORECAST):
     class TightFollower(base):
         tight_heading=tight_speed=trail_adjustment=0.
         _emitted=None
         outside=None
+        guidance=None
+        director=None
+        rejoin=None
+        report=()
+
+        def reacquire(self,*args,**kwargs):
+            fresh=super().reacquire(*args,**kwargs)
+            # The flight report spans signal holds. Only carry the counts,
+            # never the steering correction or the previous aircraft frame.
+            if self.rejoin is not None:
+                fresh.rejoin=Rejoin()
+                fresh.rejoin.drop_frames=self.rejoin.drop_frames
+                fresh.rejoin.align_frames=self.rejoin.align_frames
+            return fresh
+
+        def update_guidance(self,s,obs,nav):
+            if self.director is None:
+                self.director=Director(predictor=predictor)
+            lane=self.form.offset
+            aft=getattr(self.form,'aft',0) if nav.formation=='custom' else 0.
+            trail=nav.formation=='trail'
+            angle=math.radians(obs.course)
+            own=Motion(s.x,s.z,s.altitude,s.vx,s.vz,s.vy)
+            leader=Motion(obs.x,obs.z,obs.altitude,obs.speed*math.sin(angle),
+                          obs.speed*math.cos(angle),obs.vertical)
+            slot=Slot(nav.slot_x,nav.slot_z,nav.slot_altitude_m,nav.slot_course_deg,
+                      obs.speed,nav.preview_vy_mps if trail else nav.slot_vy_mps,
+                      nav.slot_turn_dps if trail else nav.observed_turn_dps,lane,aft,trail)
+            self.guidance=self.director.update(s.game,own,leader,slot)
+            g=self.guidance
+            if not g or abs(nav.capture_correction_kmh)>.01:
+                return nav
+            weight=g.weight*unit((5.-abs(nav.observed_turn_dps))/3.)*unit((22.-abs(s.vy))/12.)
+            original=nav.commanded_kmh/3.6
+            pace=original+weight*clamp_change(g.speed-original,5.)
+            return nav._replace(commanded_kmh=pace*3.6)
 
         def step(self,s,obs,*,max_step=.21,**options):
             dt=obs.t-self.path[-1][1].t
+            tracking=self.phase in REJOIN_PHASES
             previous=self._emitted if self.turn_plan.last_speed is not None else None
+            self.guidance=None
+            if self.turn_plan.last_speed is None:
+                self.director=None
+                if self.rejoin is not None:self.rejoin.reset()
             self._emitted=None
             self.outside=None
             self.tight_heading=self.tight_speed=self.trail_adjustment=0.
             # The base planner owns relative altitude. Preserve explicit zero
             # and signed lift_m values. Older callers omit this keyword.
             nav=super().step(s,obs,max_step=max_step,**options)
+            nav=self._formation_guidance(s,obs,nav,dt,previous)
+            if precision and hasattr(self,'form'):
+                # Remember the heading actually emitted in FINAL. Join still
+                # owns the path, height, throttle and passing side.
+                if self.rejoin is None:self.rejoin=Rejoin()
+                automatic=(tracking and self.fast and not self.bypass and bool(self.history)
+                           and 0.<dt<=.21 and self.phase in REJOIN_PHASES)
+                nav=self.rejoin.apply(s,nav,automatic=automatic,local_rate=self.local_rate,
+                                      retreat_side=getattr(getattr(self,'join',None),'side',0.))
+            return nav
+
+        def _formation_guidance(self,s,obs,nav,dt,previous):
             if (not self.fast or self.bypass or not 0.<dt<=.21 or not self.history or
                     nav.maneuver!='FINAL' or nav.response!='Sport' or
                     self.phase in ('MANUAL','WAITING FOR MAC','RECOVERING')):
+                self.director=None
                 return nav
+            if precision and hasattr(self,'form'):
+                nav=self.update_guidance(s,obs,nav)
             if nav.formation=='trail':
                 if (len(self.courses)>=3 and self.courses[-1][0]-self.courses[0][0]>=.12
                         and not self.rollout.adjustment):
@@ -257,13 +354,24 @@ def PrecisionFollower(base):
             return adjusted._replace(commanded_kmh=pace*3.6)
 
         def summary(self):
-            return [*super().summary(),'Wingman 3.6 | Descending turns and outside throttle | Sport only']
+            forecast=getattr(predictor,'__name__','observed')
+            recovery=[]
+            if self.rejoin:
+                recovery.append(f'Sport recovery | DROP BACK blend {self.rejoin.drop_frames} frames | '
+                                f'ALIGN preview {self.rejoin.align_frames} frames')
+            return [*super().summary(),f'Wingman 3.7.1 | Sport formation guidance | Turn forecast: {forecast}',
+                    *recovery,*self.report]
 
     return TightFollower
 
 
 def session_with_diagnostics(base):
     class TurnSession(base):
+        def save(self,folder,**kwargs):
+            if self.live and self.route:
+                self.route.report=sport_report(self.route.history,self.diag,self.rows)
+            return super().save(folder,**kwargs)
+
         def packet(self,*args,**kwargs):
             # The pilot calls route.step and then hold.commands in the
             # same packet. Rebuilt holds safely skip one frame of assist.
@@ -278,8 +386,23 @@ def session_with_diagnostics(base):
             h=self.hold
             c=getattr(h,'coord',None)
             active=bool(c and h.fast and h.following and not h.link_hold and not self.link)
+            guidance=getattr(self.route,'guidance',None) if active else None
+            if guidance and guidance.time!=m.frame.game:
+                guidance=None
+            servo=h.servo if guidance and h.servo.active else None
+            recovery=getattr(self.route,'rejoin',None) if active else None
+            if recovery and recovery.frame!=m.frame.game:
+                recovery=None
             self.pending[tap.axis].update(
-                controller_version='3.6',
+                controller_version='3.7.1',
+                precision_active=int(bool(servo)),
+                precision_axis=int(bool(servo and ((tap.axis=='pitch' and servo.pitch) or
+                                                   (tap.axis=='roll' and servo.roll_sign)))),
+                guidance_weight=round(guidance.weight,3) if guidance else '',
+                forecast_dps=round(guidance.forecast,3) if guidance else '',
+                guidance_turn_dps=round(guidance.turn,3) if guidance else '',
+                guidance_climb_mps=round(guidance.climb,3) if guidance else '',
+                guidance_speed_mps=round(guidance.speed,3) if guidance else '',
                 descent_veto_frames=c.relief_count if active else '',
                 outside_arc_kmh=round(h.arc_speed*3.6,1) if active and h.arc_speed is not None else '',
                 outside_gain=round(h.outside_gain,3) if active and tap.axis=='throttle' else '',
@@ -296,7 +419,9 @@ def session_with_diagnostics(base):
                 requested_bank_deg=round(h.request_bank,2) if active else '',
                 base_pitch_ms=round(1000.*c.base_pitch,2) if active and tap.axis=='pitch' else '',
                 proposed_pull_ms=round(1000.*c.proposed,2) if active and tap.axis=='pitch' else '',
-                entry_extra_ms=round(1000.*c.extra_roll,2) if active and tap.axis=='roll' else '')
+                entry_extra_ms=round(1000.*c.extra_roll,2) if active and tap.axis=='roll' else '',
+                drop_blend_deg=round(recovery.heading_delta,3) if recovery else '',
+                align_preview_dps=round(recovery.rate_delta,3) if recovery else '')
 
         def set_response(self,fast):
             if fast!=self.fast and getattr(self.hold,'coord',None):
@@ -347,7 +472,7 @@ def install(pilot):
     if (pilot.Hold is not hold.Hold or pilot.Follower is not follower.Follower
             or linkhold.Hold is not pilot.Hold):
         raise ValueError('The installed controller uses different hold or navigation classes.')
-    required=set(('response maneuver formation slot_age_s observed_turn_dps leader_kmh '
+    required=set(('response maneuver formation spacing_m slot_altitude_m slot_age_s observed_turn_dps leader_kmh '
                   'slot_turn_dps along_error_m lateral_error_m leader_course_deg '
                   'slot_x slot_z leader_x leader_z steer_heading_deg commanded_kmh '
                   'capture_correction_kmh').split())

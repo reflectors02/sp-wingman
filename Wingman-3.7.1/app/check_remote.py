@@ -81,7 +81,7 @@ def check(base,pilot,panel,acc):
             admin=d+'phone'
             desktop=http(d)[1]
             assert desktop.count(b'id="wmPhoneLaunch"')==1
-            assert b'Wingman 3.6' in desktop
+            assert b'Wingman 3.7.1' in desktop
             assert not http(admin)[1]['active'] and not g.server
             args=dict(action='open',ip='127.0.0.1')
             assert http(admin,args,override={'Origin':'http://bad.test'})[0]==403

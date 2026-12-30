@@ -1,0 +1,4 @@
+# Optional offline analysis only. Versions used for the 3.7 release on Python 3.13.
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2

@@ -1,0 +1,6 @@
+/.lab/
+/dist/
+/Wingman-Controls/
+/Wingman-Pairing/
+__pycache__/
+*.pyc

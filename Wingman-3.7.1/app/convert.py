@@ -32,7 +32,7 @@ def prepare(base,temp):
     pilot=re.sub(r"\bROOT\b","CONTROLLER_ROOT",pilot)
     pilot=sub_one(pilot,r"self\.save\(CONTROLLER_ROOT\s*/\s*['\"]run_[A-Za-z0-9._-]+['\"]\)",
                   "self.save(CONTROLLER_ROOT.parent/'runs')",'log folder')
-    pilot=re.sub(r'Wingman [0-9]+(?:\.[0-9]+)+(?: (?:Alpha|Beta) [0-9]+)?(?= / | \| )', 'Wingman 3.6',pilot)
+    pilot=re.sub(r'Wingman [0-9]+(?:\.[0-9]+)+(?: (?:Alpha|Beta) [0-9]+)?(?= / | \| )', 'Wingman 3.7.1',pilot)
     html=re.sub(r'LIVE_V[0-9a-zA-Z]+\.cmd','LIVE.cmd',html)
     def command(m):
         ind=m[1]
@@ -66,5 +66,5 @@ def prepare(base,temp):
     replay=temp/'replay_template.txt'
     page=replay.read_text(encoding='utf-8-sig')
     page=re.sub(r'(Wingman |WINGMAN / )[0-9]+(?:\.[0-9]+)+(?: (?:Alpha|Beta) [0-9]+)?',
-                lambda m:m[1]+'3.6',page)
+                lambda m:m[1]+'3.7.1',page)
     replay.write_text(page,encoding='utf-8')

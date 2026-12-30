@@ -11,10 +11,13 @@ from paths import APP, HOME, CONTROLLER, RUNS, PAIRING
 
 def upgrade_labels(pilot):
     """Use the current app label when an existing controller writes a new report."""
-    # 3.5 embedded the release in the console, text reports and replay template.
+    # Earlier builds embedded the release in the console, reports and replay template.
     # Adapt only the output of this process. Leave controller and past flights intact.
     def label(text):
-        return text.replace('Wingman 3.5 ', 'Wingman 3.6 ').replace('WINGMAN / 3.5<','WINGMAN / 3.6<')
+        for old in ('3.5', '3.6', '3.7'):
+            text=text.replace(f'Wingman {old} ', 'Wingman 3.7.1 ')
+            text=text.replace(f'WINGMAN / {old}<','WINGMAN / 3.7.1<')
+        return text
 
     class ReportPath(type(Path())):
         def write_text(self,data,*args,**kwargs):
@@ -25,7 +28,7 @@ def upgrade_labels(pilot):
             return super().save(ReportPath(folder),**kwargs)
 
     def output(*items,**kwargs):
-        print(*(label(x) if isinstance(x,str) and x.startswith('Wingman 3.5 ') else x
+        print(*(label(x) if isinstance(x,str) and x.startswith('Wingman ') else x
                 for x in items),**kwargs)
 
     pilot.Session=Session
@@ -49,13 +52,14 @@ def load(root):
     inspect.signature(panel.Panel.open).bind(None,None,launch=False)
     if pilot.CONTROLLER_ROOT!=root:
         raise ValueError('The controller is using the wrong path.')
-    if 'Wingman 3.5 ' in (root/'pilot.py').read_text(encoding='utf-8-sig'):
+    source=(root/'pilot.py').read_text(encoding='utf-8-sig')
+    if any(old in source for old in ('Wingman 3.5 ','Wingman 3.6 ','Wingman 3.7 ')):
         upgrade_labels(pilot)
     tight.install(pilot)
     html=(root/'panel.html').read_text(encoding='utf8')
     badge="""<script>(()=>{const tag=document.querySelector('.brand span');
-    if(tag)tag.textContent='v3.6';
-    document.title='Wingman 3.6 · Formation'})()</script>"""
+    if(tag)tag.textContent='v3.7.1';
+    document.title='Wingman 3.7.1 · Formation'})()</script>"""
     html=html.replace('</body>',badge+'\n</body>')
     original=panel.Panel
     gateway.integrate(panel,html)
@@ -68,8 +72,10 @@ def check(root):
     if not __debug__:
         raise ValueError('Enable Python assertions for the offline checks.')
     pilot,panel,accounts=load(root)
-    import check_tight,check_remote,check_pairing
+    import check_tight,check_remote,check_pairing,check_formation,check_rejoin
     check_tight.run(pilot)
+    check_formation.run(pilot)
+    check_rejoin.run(pilot)
     check_remote.test_adapters()
     check_remote.check(root,pilot,panel,accounts)
     check_pairing.exercise(pilot,panel,accounts)
@@ -80,7 +86,8 @@ def main():
     parser.add_argument('mode',choices=['check','preview','live'])
     parser.add_argument('source',nargs='?',type=Path)
     args=parser.parse_args()
-    print('Wingman 3.6   /   SimplePlanes 2',flush=True)
+    print('Wingman 3.7.1   /   SimplePlanes 2',flush=True)
+    print('Sport turn forecast:',tight.FORECAST.__name__,flush=True)
     if args.source and args.mode!='check':
         raise ValueError('Only CHECK.cmd accepts an import folder on first use.')
     if not CONTROLLER.exists():
@@ -100,7 +107,7 @@ def main():
     print('Pairing   ',PAIRING)
     print('Flight logs',RUNS,flush=True)
     if args.mode=='check':
-        print('Wingman 3.6 checks passed. No game keys sent.')
+        print('Wingman 3.7.1 checks passed. No game keys sent.')
         return
     if os.name!='nt':
         raise ValueError('Run the game connection on Windows.')
@@ -115,4 +122,4 @@ if __name__=='__main__':
     try:
         main()
     except (AttributeError,ValueError,TypeError,ImportError,OSError,SyntaxError) as exc:
-        raise SystemExit('Wingman 3.6 stopped. '+str(exc))
+        raise SystemExit('Wingman 3.7.1 stopped. '+str(exc))
