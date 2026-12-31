@@ -4,6 +4,10 @@ Fly the leader on one computer. A Windows PC flies your wingman in the same mult
 
 **[Download the project ZIP](https://github.com/reflectors02/sp-wingman/archive/refs/heads/main.zip)** · **[Join our Discord](https://discord.com/invite/qSYmSYkpuA)** · [First flight](#first-flight) · [Fubuki radio](#fubuki-radio) · [Flight tests](Wingman-3.8/TURN_TESTS.md)
 
+**[▶ Watch the Wingman 3.8 demo on YouTube](https://youtu.be/60gfZ7llcuY)**
+
+[![Wingman’s 3D formation editor beside two aircraft flying in formation in SimplePlanes 2](https://i.ytimg.com/vi/60gfZ7llcuY/maxresdefault.jpg)](https://youtu.be/60gfZ7llcuY)
+
 Extract the whole ZIP. Only the wingman PC needs this software. Keep the folders side by side and run one version at a time.
 
 | Version | Choose it for |
