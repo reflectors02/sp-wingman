@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 import webbrowser
 import networks
 from phone_qr import matrix
+from radio import Radio
 
 ROOT=Path(__file__).resolve().parent
 TTL=120
@@ -23,7 +24,7 @@ def content(file):
     return (ROOT/file).read_text(encoding='utf-8')
 
 def pages(original):
-    desk=original.replace('</body>',content('desktop.html')+'\n</body>')
+    desk=original.replace('</body>',content('desktop.html')+'\n'+content('radio.html')+'\n</body>')
     # Patch only the LAN copy. Some Wingman versions use a file preview
     # flag that also treats all hosts except 127.0.0.1 as offline.
     phone,count=re.subn(r"""location\.hostname\s*!==?\s*['"]127\.0\.0\.1['"]""",
@@ -323,23 +324,33 @@ def attach(panel,desk,mobile,adapters=networks.interfaces):
     gate=Remote(panel,mobile,adapters)
     local=gate.local
     url=local.path+'phone'
+    radio_url=local.path+'radio'
+    gate.radio=Radio(panel)
     original=panel.server.RequestHandlerClass
     class Desktop(original):
         def do_GET(self):
-            if self.path not in (local.path,url):
+            if self.path not in (local.path,url,radio_url):
                 return super().do_GET()
             if not exact(self,'Host',local.netloc):
                 return respond(self,status=403)
             if self.path==local.path:
                 return respond(self,desk,html=True)
+            if self.path==radio_url:
+                return respond(self,gate.radio.status())
             return respond(self,gate.admin())
         def do_POST(self):
-            if self.path!=url:
+            if self.path not in (url,radio_url):
                 return super().do_POST()
             if not exact(self,'Host',local.netloc) or not exact(self,'Origin','http://'+local.netloc):
                 return respond(self,status=403)
             try:
                 obj=json.loads(request_body(self,160))
+                if self.path==radio_url:
+                    try:
+                        status=gate.radio.control(obj)
+                    except OSError:
+                        return respond(self,dict(error='Unable to save the radio settings.'),500)
+                    return respond(self,status)
                 action=obj['action']
                 ip=obj.get('ip','')
                 if action not in ('open','close','renew') or not isinstance(ip,str):
@@ -362,6 +373,7 @@ def integrate(module,html):
                 threading.Thread(target=webbrowser.open,args=(self.url,),daemon=True).start()
         def close(self):
             if self.gate:
+                self.gate.radio.close()
                 self.gate.shutdown()
             super().close()
     module.Panel=RemotePanel

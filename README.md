@@ -1,15 +1,17 @@
-# Wingman 3.7 for SimplePlanes 2
+# Wingman for SimplePlanes 2
 
 Fly the leader on one computer. A Windows PC flies the second aircraft in formation using the game's multiplayer telemetry and timed keyboard input. Only the Windows PC needs Wingman.
 
-**[Install or upgrade](Wingman/README.md)** · **[Replay results and training](lab/README.md)** · **[Adapting another game](examples/README.md)**
+**[3.7.1 stable](Wingman-3.7.1/README.md)** · **[3.8 experimental](Wingman-3.8/README.md)** · **[Replay results and training](lab/README.md)** · **[Adapting another game](examples/README.md)**
+
+**[Wingman 3.8 ZIP](Wingman-3.8.zip)** includes an optional [desktop radio](Wingman-3.8/README.md#desktop-radio). Drop the existing `Output\Takes` folder onto `IMPORT_VOICES.cmd` to shuffle three recordings per call. Audio stays local.
 
 ## First flight
 
-Use the single `Wingman` folder. A working 3.5 or 3.6 installation keeps its controller, pairing, controls, game plugin and recordings. Stop it with **F9** before merging the update. There is no need to keep older version folders.
+Choose one version to run. Keep the two releases in separate folders and stop the active session with **F9** before switching.
 
-1. Use 64-bit Python 3.10+ on Windows. Run [CHECK.cmd](Wingman/CHECK.cmd). On a fresh install, this builds the local controller from the bundled standard files. It tests the planner, simulated input and pairing without sending game keys.
-2. For a new game connection, follow the [Account Roster setup](Wingman/README.md#fresh-installation). The C# plugin needs BepInEx 5 x64 for Unity Mono and the Windows .NET Framework compiler.
+1. Use 64-bit Python 3.10+ on Windows. Run `CHECK.cmd` inside the chosen version. On a fresh install, this builds the local controller from the bundled standard files. It tests the planner, simulated input and pairing without sending game keys.
+2. For a new game connection, run `SETUP_ACCOUNTS.cmd` in that folder. The C# plugin needs BepInEx 5 x64 for Unity Mono and the Windows .NET Framework compiler.
 3. In a private room, start `PREVIEW.cmd` with both aircraft parked. Verify the local gauges and choose the leader with **Remember Mac**. The name comes from the original two-computer setup. Press **F9** to end preview.
 4. Start `LIVE.cmd` and select **Sport**. Try two F6F Hellcats at **Right 100 m** or **Trail 150 m**. Take off manually on both computers, keep the Windows game in focus and release the Windows flight controls. Allow room to join.
 
@@ -33,10 +35,10 @@ The [offline comparison](lab/README.md) uses recorded leader paths and a simulat
 
 ## Recording and phone access
 
-After **F9**, open the most recent HTML replay in `Wingman/runs`. The matching text summary, main CSV and `-inputs.csv` help distinguish an aircraft response from a command. When the leader disappears, Wingman can hold with fresh local telemetry and rejoin once both aircraft are verified. Loss of local telemetry releases the keys.
+After **F9**, open the most recent HTML replay in the active version's `runs` folder. The matching text summary, main CSV and `-inputs.csv` help distinguish an aircraft response from a command. When the leader disappears, Wingman can hold with fresh local telemetry and rejoin once both aircraft are verified. Loss of local telemetry releases the keys.
 
 For a phone or second browser, use **Connect phone** on the PC and scan the single-use QR code within two minutes. Phone access starts off. Use only a trusted private network, as the connection uses unencrypted HTTP. Keep the QR link, account fingerprint and flight logs private.
 
 ## Developers
 
-The [formation director](Wingman/app/formation_core.py) takes motion and slot data in metres and seconds. It returns bank, turn rate, climb and horizontal pace. [SimplePlanes integration](Wingman/app/tight.py) supplies the live slot and keeps joining, keyboard scheduling and telemetry checks with the installed game controller. A [second adapter example](examples/formation_bridge.py) runs from JSON lines or synthetic data. Brick Rigs still needs a verified telemetry source and control backend.
+The [formation director](Wingman-3.8/app/formation_core.py) takes motion and slot data in metres and seconds. It returns bank, turn rate, climb and horizontal pace. [SimplePlanes integration](Wingman-3.8/app/tight.py) supplies the live slot and keeps joining, keyboard scheduling and telemetry checks with the installed game controller. A [second adapter example](examples/formation_bridge.py) runs from JSON lines or synthetic data. Brick Rigs still needs a verified telemetry source and control backend.

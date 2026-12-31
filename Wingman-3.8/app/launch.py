@@ -42,12 +42,14 @@ def check(root):
         raise ValueError('Enable Python assertions for the offline checks.')
     pilot,panel,accounts=load(root)
     import check_tight,check_remote,check_pairing,check_formation,check_rejoin,check_positions
-    import check_lookahead
+    import check_lookahead,check_radio,check_radio_events
     check_tight.run(pilot)
     check_formation.run(pilot)
     check_rejoin.run(pilot)
     check_positions.run(pilot,panel)
     check_lookahead.run()
+    check_radio_events.run()
+    check_radio.run()
     check_remote.test_adapters()
     check_remote.check(root,pilot,panel,accounts)
     check_pairing.exercise(pilot,panel,accounts)
