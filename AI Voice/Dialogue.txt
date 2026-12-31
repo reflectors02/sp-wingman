@@ -1,0 +1,123 @@
+﻿吹雪  /  Fubuki     •     Wingman 3.7
+A  Standard      B  Brief      C  Playful
+
+This sheet shows the original lines. To change them, edit lines.json.
+
+01   Radio check   /   test.wav
+
+  A   司令官、吹雪です！　ちゃんと聞こえますか？
+      Commander, Fubuki here! Can you hear me clearly?
+
+  B   こちら吹雪。感度、良好です！
+      Fubuki here. Loud and clear!
+
+  C   マイクよし、声もよし……あっ、司令官！　今の、聞こえてました？
+      Mic, check. Voice, check… Oh, Commander! Did you hear all that?
+
+
+02   Joining   /   join.wav
+
+  A   あっ、見えました！　吹雪、そちらに向かいます！
+      There you are! Fubuki, coming up to join you!
+
+  B   吹雪、合流します！
+      Fubuki, joining up!
+
+  C   司令官、少しだけ待ってください。すぐ追いつきますから！
+      Wait just a second, Commander. I’ll catch right up!
+
+
+03   In formation   /   formed.wav
+
+  A   位置につきました！　えへへ、練習どおりです！
+      In position! Hehe, just like we practiced!
+
+  B   編隊に入りました！
+      In formation!
+
+  C   ぴったりです！　司令官、今の見てました？
+      Right on the mark! Did you see that, Commander?
+
+
+04   Left wing   /   left.wav
+
+  A   はいっ、左につきます！
+      Roger! Taking your left wing!
+
+  B   左に移ります。
+      Moving left.
+
+  C   左舷……じゃなかった、左につきます！
+      To port… I mean, taking your left wing!
+
+
+05   Right wing   /   right.wav
+
+  A   右は吹雪にお任せください！
+      Leave your right wing to me!
+
+  B   右につきます！
+      Taking your right wing!
+
+  C   右ですね！　今度は言い間違えませんよ！
+      Right wing! I got the words right this time!
+
+
+06   Trail   /   trail.wav
+
+  A   後ろにつきます。背中は任せてください！
+      Moving into trail. I’ve got your back!
+
+  B   後方につきます！
+      Taking trail!
+
+  C   ふふっ、司令官の後ろって、なんだか落ち着きます。
+      Hehe. Somehow I feel at ease flying behind you, Commander.
+
+
+07   Contact lost   /   lost.wav
+
+  A   司令官？　……応答なし。針路を維持します。
+      Commander? …No response. Holding course.
+
+  B   通信途絶。針路を維持します。
+      Contact lost. Holding course.
+
+  C   司令官、聞こえますか？　吹雪、このまま針路を保ちます。
+      Commander, do you read me? Fubuki holding present course.
+
+
+08   Rejoining   /   rejoin.wav
+
+  A   あっ、聞こえました！　司令官、今戻ります！
+      I hear you! Commander, I’m coming back!
+
+  B   通信回復。再合流します！
+      Contact restored. Rejoining!
+
+  C   よかった……司令官の声だ。吹雪、そちらに戻ります！
+      Thank goodness… I can hear you, Commander. Fubuki, coming back to you!
+
+
+09   Pause   /   pause.wav
+
+  A   ひと休みですね。ふうっ、肩に力が入ってました。
+      A little break, then. Whew, I didn’t realize how tense I was.
+
+  B   了解、いったん中断します。
+      Roger. Pausing here.
+
+  C   あの、司令官。今のうちに、おにぎり一つだけ、いいですか？
+      Um, Commander? While we’re stopped, could I have just one rice ball?
+
+
+10   Resume   /   resume.wav
+
+  A   はいっ、深呼吸も済みました。再開します！
+      Okay! I’ve taken a deep breath. Resuming!
+
+  B   了解、再開します！
+      Roger. Resuming!
+
+  C   も、もう食べ終わりました！　吹雪、準備できてます！
+      I—I’ve finished eating! Fubuki’s ready!

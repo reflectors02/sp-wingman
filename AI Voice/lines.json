@@ -1,0 +1,52 @@
+{
+  "test": [
+    ["司令官、吹雪です！　ちゃんと聞こえますか？", "Commander, Fubuki here! Can you hear me clearly?", "明るく元気に、返事を待つように。"],
+    ["こちら吹雪。感度、良好です！", "Fubuki here. Loud and clear!", "はきはきと短く報告する。"],
+    ["マイクよし、声もよし……あっ、司令官！　今の、聞こえてました？", "Mic, check. Voice, check… Oh, Commander! Did you hear all that?", "小声で確認し、途中で気づいて少し照れる。"]
+  ],
+  "join": [
+    ["あっ、見えました！　吹雪、そちらに向かいます！", "There you are! Fubuki, coming up to join you!", "見つけた喜びを込めて、きびきびと。"],
+    ["吹雪、合流します！", "Fubuki, joining up!", "短く、張りのある声で。"],
+    ["司令官、少しだけ待ってください。すぐ追いつきますから！", "Wait just a second, Commander. I’ll catch right up!", "少し慌てて、最後は力強く。"]
+  ],
+  "formed": [
+    ["位置につきました！　えへへ、練習どおりです！", "In position! Hehe, just like we practiced!", "報告のあと、照れくさそうに笑う。"],
+    ["編隊に入りました！", "In formation!", "落ち着いて、明瞭に。"],
+    ["ぴったりです！　司令官、今の見てました？", "Right on the mark! Did you see that, Commander?", "思わず声が弾む。褒めてほしそうに。"]
+  ],
+  "left": [
+    ["はいっ、左につきます！", "Roger! Taking your left wing!", "元気よく、すぐに返事をする。"],
+    ["左に移ります。", "Moving left.", "簡潔に、落ち着いて。"],
+    ["左舷……じゃなかった、左につきます！", "To port… I mean, taking your left wing!", "言い間違いに気づき、照れながら言い直す。"]
+  ],
+  "right": [
+    ["右は吹雪にお任せください！", "Leave your right wing to me!", "胸を張って、頼もしく。"],
+    ["右につきます！", "Taking your right wing!", "短く、明瞭に。"],
+    ["右ですね！　今度は言い間違えませんよ！", "Right wing! I got the words right this time!", "少し得意げに、笑顔で。"]
+  ],
+  "trail": [
+    ["後ろにつきます。背中は任せてください！", "Moving into trail. I’ve got your back!", "誠実に、しっかりと。"],
+    ["後方につきます！", "Taking trail!", "短く、きびきびと。"],
+    ["ふふっ、司令官の後ろって、なんだか落ち着きます。", "Hehe. Somehow I feel at ease flying behind you, Commander.", "小さく笑って、安心した声で。"]
+  ],
+  "lost": [
+    ["司令官？　……応答なし。針路を維持します。", "Commander? …No response. Holding course.", "不安がよぎるが、すぐ冷静な報告に戻る。"],
+    ["通信途絶。針路を維持します。", "Contact lost. Holding course.", "緊張感を保って、冷静に。"],
+    ["司令官、聞こえますか？　吹雪、このまま針路を保ちます。", "Commander, do you read me? Fubuki holding present course.", "呼びかけは真剣に、最後は自分に言い聞かせるように。"]
+  ],
+  "rejoin": [
+    ["あっ、聞こえました！　司令官、今戻ります！", "I hear you! Commander, I’m coming back!", "安堵して、ぱっと声が明るくなる。"],
+    ["通信回復。再合流します！", "Contact restored. Rejoining!", "はっきりと、手短に。"],
+    ["よかった……司令官の声だ。吹雪、そちらに戻ります！", "Thank goodness… I can hear you, Commander. Fubuki, coming back to you!", "ほっとして思わずつぶやき、元気に報告する。"]
+  ],
+  "pause": [
+    ["ひと休みですね。ふうっ、肩に力が入ってました。", "A little break, then. Whew, I didn’t realize how tense I was.", "ほっと息をついて、少し照れくさそうに。"],
+    ["了解、いったん中断します。", "Roger. Pausing here.", "落ち着いた声で、簡潔に。"],
+    ["あの、司令官。今のうちに、おにぎり一つだけ、いいですか？", "Um, Commander? While we’re stopped, could I have just one rice ball?", "遠慮がちに、期待を込めてたずねる。"]
+  ],
+  "resume": [
+    ["はいっ、深呼吸も済みました。再開します！", "Okay! I’ve taken a deep breath. Resuming!", "気を取り直して、元気いっぱいに。"],
+    ["了解、再開します！", "Roger. Resuming!", "明瞭に、素早く。"],
+    ["も、もう食べ終わりました！　吹雪、準備できてます！", "I—I’ve finished eating! Fubuki’s ready!", "少し慌てて答え、最後は張り切って。"]
+  ]
+}
