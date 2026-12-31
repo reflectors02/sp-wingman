@@ -1,0 +1,284 @@
+<style>
+#wmPhoneLaunch{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;min-width:36px;padding:0 12px;border:1px solid var(--edge,#859b8c70);background:transparent;color:inherit;font:550 13px/1.2 "Segoe UI",system-ui,sans-serif;border-radius:9px;white-space:nowrap}
+#wmPhoneLaunch[data-active=true]{background:#65e1c515;border-color:#226759}
+#wmPhoneLaunch:hover:enabled{background:#708b7729}
+#wmPhoneLaunch svg{width:17px;height:17px;flex:none}
+header.wmHasPhone{gap:16px;flex-wrap:wrap}
+@media(max-width:860px){header.wmHasPhone{gap:9px}#wmPhoneLaunch{padding:0 8px}}
+@media(max-width:680px){.wmHasPhone .tools{width:100%}.wmHasPhone .tools button{flex:1}}
+@media(max-width:520px){#wmPhoneLaunch span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}#wmPhoneLaunch{min-height:38px}}
+header.wmHasPhone #tag{margin-inline-start:auto}
+#wmPhoneDialog{color-scheme:light;--paper:#edf0e9;--ink:#192d24;--sub:#475d52;--line:#c7d1c8;--accent:#225a44;--tint:#d9e6dc;--warn:#9b4739;--primary:#245a45;--inverse:#fafbf5;box-sizing:border-box;position:fixed;inset:0;width:min(410px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:23px 24px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 90px #061c1542;text-align:left;font:14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#wmPhoneDialog.wmDark{color-scheme:dark;--paper:#111b26;--ink:#f1f6fa;--sub:#a4b7c8;--line:#2d4356;--accent:#65e1c5;--tint:#173a3b;--warn:#ffa6a3;--primary:#65e1c5;--inverse:#092620}
+#wmPhoneDialog::backdrop{background:rgba(18,32,24,.42);backdrop-filter:blur(3px)}
+#wmPhoneDialog [hidden],#wmPhoneLaunch[hidden],#wmPhoneDialog:not([open]){display:none!important}
+#wmPhoneDialog *{box-sizing:border-box}
+#wmPhoneDialog .wmTop,#wmPhoneDialog .wmActions,#wmPhoneDialog .wmLine,#wmPhoneDialog .wmCopy{display:flex;align-items:center;gap:10px}
+#wmPhoneDialog .wmTop{justify-content:space-between;color:var(--accent);margin-bottom:10px}
+#wmPhoneDialog .wmTop strong{display:flex;align-items:center;gap:8px;font:600 11px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}
+#wmPhoneDialog .wmTop svg{width:20px;height:20px}
+#wmPhoneDialog h2{color:inherit;margin:0 0 5px;padding:0;font:600 23px/1.22 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.035em;outline:none}
+#wmPhoneDialog p{margin:0;color:var(--sub);font:inherit;overflow-wrap:anywhere}
+#wmPhoneDialog .wmLine{margin-top:16px;background:var(--tint);border-radius:10px;padding:12px;justify-content:space-between;font-size:13px;flex-wrap:wrap;overflow-wrap:anywhere}
+#wmPhoneDialog .wmLine b{color:var(--accent);font-weight:600;min-width:0}
+#wmPhoneDialog button,#wmPhoneDialog input,#wmPhoneDialog select{min-height:40px;height:auto;border-radius:9px;color:var(--ink);background:transparent;border:1px solid var(--line);font:550 13px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;padding:0 12px;min-width:0;margin:0;cursor:pointer}
+#wmPhoneDialog button:hover:enabled{background:var(--tint)}
+#wmPhoneDialog #wmPhoneDismiss{display:grid;place-items:center;width:34px;min-height:34px;padding:0;margin:-5px -5px -5px 0;border:0;color:var(--sub)}
+#wmPhoneDialog #wmPhoneIp{width:100%;padding:0 8px;background:var(--paper)}
+#wmPhoneDialog #wmPhoneQr{stroke:none;display:block;margin:14px auto 5px;max-width:100%;width:min(247px,42vh);min-width:min(174px,100%);height:auto;aspect-ratio:1;background:#fff;border-radius:7px;shape-rendering:crispEdges}
+#wmPhoneDialog #wmPhoneExpiry{font:500 12px/1.5 Consolas,monospace;color:var(--sub);text-align:center;margin-top:7px}
+#wmPhoneDialog details{margin:10px 0 0;font-size:13px}
+#wmPhoneDialog summary{cursor:pointer;color:var(--accent);font-weight:550}
+#wmPhoneDialog .wmCopy{gap:6px;margin-top:8px}
+#wmPhoneDialog .wmCopy input{display:block;flex:1;width:0;font:12px/1.5 Consolas,monospace;cursor:text;letter-spacing:0;padding:0 8px}
+#wmPhoneDialog #wmPhoneWarning{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;font-size:12px}
+#wmPhoneDialog #wmPhoneError{color:var(--warn);margin-top:12px;font-size:13px}
+#wmPhoneDialog .wmActions{margin-top:16px;flex-wrap:wrap}
+#wmPhoneDialog .wmActions button{flex:1 1 auto;min-height:42px}
+#wmPhoneDialog #wmPhoneEnable{color:var(--inverse);background:var(--primary);border-color:transparent}
+#wmPhoneDialog #wmPhoneEnable:hover:enabled{filter:brightness(1.08)}
+#wmPhoneDialog #wmPhoneOff{color:var(--warn)}
+#wmPhoneDialog button:disabled{opacity:.52;cursor:default}
+#wmPhoneLaunch:focus-visible,#wmPhoneDialog :is(button,a,summary,input,select):focus-visible{outline:2px solid #599e80;outline-offset:3px}
+@media(max-width:540px){
+ header.wmHasPhone{gap:7px}
+ #wmPhoneLaunch{padding:0}
+ #wmPhoneLaunch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #wmPhoneDialog{padding:18px}
+}
+@media(max-height:650px){
+ #wmPhoneDialog{padding:16px 20px}
+ #wmPhoneDialog #wmPhoneQr{width:188px}
+ #wmPhoneDialog .wmTop{margin-bottom:4px}
+ #wmPhoneDialog .wmActions,#wmPhoneDialog #wmPhoneWarning{margin-top:10px}
+}
+</style>
+<button id="wmPhoneLaunch" type="button" aria-label="Connect phone" hidden aria-haspopup="dialog" aria-controls="wmPhoneDialog">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="5.7" y="1.8" width="12.6" height="20.4" rx="3"/><path d="M10.5 18.8h3"/></svg>
+ <span>Connect phone</span>
+</button>
+<dialog id="wmPhoneDialog" aria-labelledby="wmPhoneTitle" aria-describedby="wmPhoneHelp">
+ <div class="wmTop">
+  <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 7q10-8 20 0M5 11q7-6 14 0M8.5 15q3.5-3 7 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>Remote control</strong>
+  <button id="wmPhoneDismiss" type="button" aria-label="Close dialog" title="Close dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+ </div>
+ <div aria-live="polite" aria-atomic="true">
+  <h2 id="wmPhoneTitle" tabindex="-1" autofocus>Connect a phone</h2>
+  <p id="wmPhoneHelp">Checking your Windows network…</p>
+ </div>
+ <div id="wmPhoneNetwork" class="wmLine" hidden>
+  <label for="wmPhoneIp">Windows network</label>
+  <b id="wmPhoneOne"></b>
+  <select id="wmPhoneIp" hidden></select>
+ </div>
+ <div id="wmPhoneDevice" class="wmLine" hidden><span>Paired device</span><b id="wmPhoneWho" dir="auto"></b></div>
+ <div id="wmPhoneCode" hidden>
+  <svg id="wmPhoneQr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1" role="img" aria-label="Scan this one-time code on your phone"><path fill="#000"/></svg>
+  <p id="wmPhoneExpiry"></p>
+  <details id="wmPhoneManual">
+   <summary>Use the private link instead</summary>
+   <div class="wmCopy"><input id="wmPhoneLink" type="text" readonly aria-label="One-time pairing link" autocomplete="off" spellcheck="false"><button id="wmPhoneCopy" type="button">Copy</button></div>
+  </details>
+ </div>
+ <p id="wmPhoneError" role="alert" hidden></p>
+ <p id="wmPhoneWarning">Use trusted private Wi-Fi only. HTTP is unencrypted. If Windows Firewall asks, allow private networks only.</p>
+ <div class="wmActions">
+  <button id="wmPhoneEnable" type="button" disabled>Enable &amp; show QR</button>
+  <button id="wmPhoneRenew" type="button" hidden>New code</button>
+  <button id="wmPhoneOff" type="button" hidden>Turn off</button>
+ </div>
+</dialog>
+<script>
+(function(){
+ 'use strict';
+ const part=id=>document.getElementById('wmPhone'+id);
+ const launch=part('Launch'),dialog=part('Dialog'),tag=document.getElementById('tag');
+ const network=part('Network'),ip=part('Ip'),code=part('Code'),qr=part('Qr'),manual=part('Manual');
+ const enable=part('Enable'),renew=part('Renew'),off=part('Off'),link=part('Link'),copy=part('Copy');
+ if(location.hostname!=='127.0.0.1'||location.protocol!=='http:'||!tag||!dialog.showModal)return;
+ tag.insertAdjacentElement('afterend',launch);
+ tag.closest('header')?.classList.add('wmHasPhone');
+ launch.hidden=false;
+ let busy=false,active=false,paired=false,networks='',drawing='',deadline=0,timer,expiry,copyTimer;
+ const text=(node,value)=>{if(node.textContent!==value)node.textContent=value};
+ function error(message){
+   part('Error').hidden=!message;
+   text(part('Error'),message||'');
+ }
+ function clearCode(){
+   clearTimeout(expiry);
+   clearTimeout(copyTimer);
+   link.value='';
+   qr.firstElementChild.removeAttribute('d');
+   drawing='';
+   code.hidden=true;
+   manual.open=false;
+   text(copy,'Copy');
+ }
+ function draw(rows){
+   if(!Array.isArray(rows)||rows.length<21||rows.length>177||
+       !rows.every(r=>typeof r==='string'&&r.length===rows.length&&/^[01]+$/.test(r)))return false;
+   const n=rows.length+8;
+   let path='';
+   rows.forEach((row,y)=>{
+     for(const m of row.matchAll(/1+/g)){
+       const w=m[0].length;
+       path+='M'+(m.index+4)+' '+(y+4)+'h'+w+'v1h-'+w+'Z';
+     }
+   });
+   qr.setAttribute('viewBox','0 0 '+n+' '+n);
+   qr.firstElementChild.setAttribute('d',path);
+   return true;
+ }
+ function expire(){
+   clearTimeout(expiry);
+   const remaining=Math.ceil((deadline-Date.now())/1000);
+   if(remaining<=0){
+     clearCode();
+     text(part('Title'),'Code expired');
+     text(part('Help'),'Choose New code to try again, or turn off remote control.');
+     return;
+   }
+   text(part('Expiry'),'Expires in '+Math.floor(remaining/60)+'m '+String(remaining%60).padStart(2,'0')+'s');
+   expiry=setTimeout(expire,500);
+ }
+ function setNetworks(ips){
+   const list=Array.isArray(ips)?ips.filter(v=>typeof v?.ip==='string'&&v.ip):[];
+   const key=JSON.stringify(list);
+   if(key===networks)return;
+   networks=key;
+   const prev=ip.value;
+   ip.replaceChildren();
+   for(const item of list){
+     const o=document.createElement('option');
+     o.value=item.ip;
+     text(o,item.label&&!String(item.label).includes(item.ip)?item.label+' · '+item.ip:item.label||item.ip);
+     ip.append(o);
+   }
+   if(list.some(v=>v.ip===prev))ip.value=prev;
+   ip.hidden=list.length<=1;
+   part('One').hidden=!ip.hidden;
+   text(part('One'),list.length?list[0].ip:'No private IPv4 address');
+ }
+ function busyState(){
+   ip.disabled=busy||active;
+   enable.disabled=busy||active||!ip.value;
+   renew.disabled=off.disabled=busy||!active;
+ }
+ function show(s){
+   active=!!s.active;
+   paired=active&&!!s.paired;
+   const label=paired?'Phone paired':active?'Remote on':'Connect phone';
+   text(launch.querySelector('span'),label);
+   launch.title=label;launch.setAttribute('aria-label',label);
+   launch.dataset.active=String(active);
+   if(!dialog.open)return;
+   setNetworks(s.ips);
+   error(s.error);
+   enable.hidden=network.hidden=active;
+   renew.hidden=off.hidden=!active;
+   part('Device').hidden=!paired;
+   text(part('Who'),paired?String(s.device||'Connected'):'');
+   text(renew,paired?'Replace device':'New code');
+   const seconds=Math.floor(Number(s.expires)||0);
+   const valid=active&&!paired&&seconds>0&&typeof s.url==='string'&&s.url.startsWith('http://');
+   if(!valid)clearCode();
+   if(!active){
+     text(part('Title'),'Connect a phone');
+     text(part('Help'),ip.value?'Control Wingman from one phone, tablet or Mac on the same network. The first device to use the link gets access.':'Connect Windows to your home network, then check here again.');
+   }else if(paired){
+     text(part('Title'),'Device paired');
+     text(part('Help'),'You can close this dialog and return to the game. Replacing the device or turning off remote control ends its access.');
+   }else if(valid){
+     if(drawing!==s.url){
+       clearCode();
+       drawing=link.value=s.url;
+       qr.hidden=!draw(s.qr);
+       manual.open=qr.hidden;
+       deadline=Date.now()+seconds*1000;
+     }else deadline=Math.min(deadline,Date.now()+seconds*1000);
+     code.hidden=false;
+     text(part('Title'),qr.hidden?'Open the private link':'Scan to connect');
+     text(part('Help'),qr.hidden?'Open the link on one device on the same Wi-Fi. Keep it private.':'Scan with your phone camera on the same Wi-Fi. Closing this dialog leaves remote control on.');
+     expire();
+   }else{
+     text(part('Title'),'Code expired');
+     text(part('Help'),'Choose New code to try again, or turn off remote control.');
+   }
+ }
+ let reading=null;
+ async function sync(action){
+   if(busy||(!action&&reading))return;
+   clearTimeout(timer);
+   const post=!!action;
+   if(post){
+     reading?.abort();
+     reading=null;
+     busy=true;
+     busyState();
+     clearCode();
+     error('');
+   }
+   const ctl=new AbortController();
+   if(!post)reading=ctl;
+   const timeout=setTimeout(()=>ctl.abort(),4500);
+   try{
+     const cfg={cache:'no-store',signal:ctl.signal};
+     if(post){
+       cfg.method='POST';
+       cfg.headers={'Content-Type':'application/json'};
+       cfg.body=JSON.stringify(action==='open'?{action,ip:ip.value}:{action});
+     }
+     const r=await fetch('phone',cfg),s=await r.json();
+     if(!post&&reading!==ctl)return;
+     if(typeof s?.active!=='boolean')throw Error();
+     show(s);
+     if(!r.ok&&!s.error)error('The request was declined. Check the Windows console.');
+   }catch{
+     if(!post&&reading!==ctl)return;
+     clearCode();
+     if(dialog.open)error('Could not confirm remote access. Retrying while the Windows panel is running.');
+     text(launch.querySelector('span'),'Check remote');
+   }finally{
+     clearTimeout(timeout);
+     if(post||reading===ctl){
+       reading=null;
+       busy=false;
+       busyState();
+       if(dialog.open||active)timer=setTimeout(()=>sync(),dialog.open?(active&&!paired?1000:2500):5000);
+     }
+   }
+ }
+ function theme(){
+   const c=getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g)?.map(Number);
+   const dark=c&&c.length>=3&&c[3]!==0?(.299*c[0]+.587*c[1]+.114*c[2])<130:matchMedia('(prefers-color-scheme: dark)').matches;
+   dialog.classList.toggle('wmDark',dark);
+ }
+ launch.onclick=()=>{
+   theme();
+   error('');
+   dialog.showModal();
+   sync();
+ };
+ part('Dismiss').onclick=()=>dialog.close();
+ dialog.onclose=()=>{clearCode();text(part('Who'),'');launch.focus()};
+ enable.onclick=()=>{if(ip.value&&!active)sync('open')};
+ renew.onclick=()=>{if(active)sync('renew')};
+ off.onclick=()=>{if(active)sync('close')};
+ link.onfocus=()=>link.select();
+ copy.onclick=async()=>{
+   const value=link.value;
+   if(!value||Date.now()>=deadline)return;
+   try{
+     await navigator.clipboard.writeText(value);
+     if(link.value===value)text(copy,'Copied');
+   }catch{
+     if(link.value!==value)return;
+     link.focus();link.select();text(copy,'Press Ctrl+C');
+   }
+   clearTimeout(copyTimer);
+   copyTimer=setTimeout(()=>text(copy,'Copy'),2000);
+ };
+ sync();
+})();
+</script>

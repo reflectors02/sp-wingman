@@ -1,0 +1,70 @@
+# Wingman 3.8 Experimental
+
+A separate SimplePlanes 2 controller for the Windows F6F Hellcat wingman. **3.7.1 remains the stable release.** The 3.8 package includes the new panel, flight controller, Sport predictor and offline checks.
+
+## Start on Windows
+
+1. Stop any running Wingman session with **F9**. Extract the ZIP beside your existing folder so that `Wingman-3.8\CHECK.cmd` and `Wingman-3.7.1\CHECK.cmd` sit under the same parent. Keep both folders intact.
+2. Open **CHECK.cmd** inside 3.8. Look for `Sport turn forecast: neural` and `Wingman 3.8 checks passed`. The check uses simulated inputs. A linear forecast means the fallback loaded. Extract the complete ZIP again to restore the included weights.
+3. Open **PREVIEW.cmd** with the Windows game running. Check that the panel says **v3.8**. Select **Aircraft** to check the Windows aircraft against the game gauges. Choose **Remember Mac** to save your leader or **Follow** for a temporary choice. Preview sends no flight keys.
+4. Press **F9** to end Preview. Launch **LIVE.cmd** in 3.8 to fly. Select **Sport** for the new turn assistance. Take off manually, leave room to maneuver, focus the Windows game and release the flight controls. Keep the in-game autopilot off.
+
+To try the editor without running Python or the game, open [controller/panel.html](controller/panel.html) in a browser. Its sample position is local to that page. The Windows session starts with the usual **Trail 200 m**, level with the recorded path.
+
+**To switch back**, stop 3.8 with **F9** and open `Wingman-3.7.1\LIVE.cmd`. Run one controller at a time. Each release has its own runs folder. Both use the saved account and shared control profile when installed side by side. Changing or forgetting a shared Mac pairing affects both releases.
+
+## Set the position
+
+The gold aircraft is the leader. Mint shows the requested position. A white pointer shows where your wingman actually is when telemetry is available. The aircraft are enlarged for visibility. Distances refer to their centres.
+
+**Close pass** appears on the map when the measured distance to the leader falls below 45 m. It uses the actual horizontal and vertical separation, even while you edit a different target. The warning clears at 50 m. It cannot see other players or prevent a collision. A fast pass can happen between screen updates.
+
+- **Left / Right** fly beside the leader at the chosen spacing. The slot turns with the leader.
+- **Trail** follows a point on the route the leader already flew. Its height is relative to that earlier point. Before there is a path to display, the map shows a straight example.
+- **Custom** fixes a three-dimensional offset to the leader's current horizontal heading. A position directly behind the leader rotates as they turn. This can take a different path through a bend than Trail.
+
+Click the grid or drag the mint aircraft to preview a custom position in 5 m steps. Drag the grid in **3D** to orbit, or choose **Top** to face the leader up the screen. Use the round up/down handle or the Height slider for vertical placement. The camera reset button restores the view without changing the position.
+
+| Control | Negative | Positive | Limits |
+|---|---|---|---|
+| Lateral | Left | Right | Whole metres |
+| Longitudinal | Ahead | Behind | Whole metres |
+| Height | Below | Above | −200 to +200 m |
+| Preset spacing | | | 60–300 m in 10 m steps |
+
+Custom horizontal distance is measured diagonally and must be **60–300 m**. Height is independent. For example, enter **−120**, **90**, **25** to fly 120 m left, 90 m behind and 25 m above. This gives 150 m of horizontal separation.
+
+**Mirror** changes sides. **Level** returns height to zero. **Apply position** sends all position values together. **Revert** or **Esc** discards the preview. Edits on one panel stay there until applied. A newly applied position from another panel or hotkey replaces an older local preview. Flight response, Pause and Stop act immediately.
+
+| Game shortcut | Action |
+|---|---|
+| F4 | Switch Classic / Sport |
+| F5, F6, F7 | Immediately select Left, Trail or Right and keep the applied height |
+| F8 | Pause or resume |
+| F9 | Stop and save the session |
+
+The wingman can move behind the leader before changing sides. For a fixed position directly ahead, it first aims off to one side to pass. **These paths do not guarantee clearance.** Use a private session with space to recover and take over if either plane gets too close. The controller has no terrain awareness. A negative height can put the target below the ground. Stop before landing or opening chat.
+
+## What changed in Sport
+
+- **Closing side spacing** — The controller checks how quickly the wingman is moving toward the centreline, how far it still has to roll and whether the leader is reversing. When the margin is shrinking, it can start correcting toward the assigned wing earlier.
+- **Outside turns** — When the longer outside arc starts demanding more speed, Sport can request a little power sooner. It respects capture braking and available throttle. A wingman already at full power may still lose ground.
+- **Wide inside turns** — At more than 150 m to the side, Sport can ease the slowdown when the wingman is already approaching the speed of the shorter arc. This keeps more speed available when the leader rolls level. It can leave the wingman a little farther ahead in a sustained turn.
+- **Descending turns** — When the leader starts pulling out and the wingman is still sinking faster, Sport can begin lifting earlier. Existing pitch requests and release checks remain in charge of the keys.
+
+The neural weights are the same as 3.7.1. The new corrections apply to automatic Sport flight in side and custom positions. Classic and Trail keep their prior guidance. Manual takeover, pause, signal hold and recovery keep priority. For offline results, limitations and a suggested comparison, see [TURN_TESTS.md](TURN_TESTS.md).
+
+## Phone control
+
+On the Windows panel choose **Connect phone**, select your trusted home network and enable the QR code. Scan it and accept the connection. The phone has Map, Controls and Aircraft shortcuts. The code expires in two minutes and is single-use. Use a fresh code each time you start a new session.
+
+Access starts off. The local connection uses unencrypted HTTP. Allow private networks only in Windows Firewall and keep links and codes private. Closing a browser tab or losing the phone connection leaves Wingman running. Use **Stop AI** or **F9** to end it.
+
+## Setup and recordings
+
+- Use 64-bit Python 3.10 or newer. The launchers look for a shared `.venv` beside the version folders, a local `.venv` or the Windows Python launcher.
+- A working Account Roster plugin can stay installed. For first setup, install BepInEx 5 x64 for Unity Mono in SimplePlanes 2 on Windows. Launch the game once, close it and run **SETUP_ACCOUNTS.cmd**. This uses the Windows .NET Framework compiler. For an empty list, check `BepInEx\LogOutput.log` for `Wingman Account Roster ready on loopback UDP 5578`.
+- If the wrong leader is selected, pause with **F8**, check Aircraft, then change the selection or forget and pair again. If no inputs reach the game, check focus, key bindings and the selected Windows aircraft. Only **LIVE.cmd** sends flight keys.
+- `Wingman-3.8\runs` holds new CSVs, text summaries and HTML replays. Drag a previous recording folder onto **IMPORT_RUNS.cmd** to copy recordings to `runs\previous` without replacing existing files. Keep logs and saved accounts private.
+- Shared preferences are `Wingman-Controls\profiles.json` and `Wingman-Pairing\mac-account.txt` under the parent folder. The release contains no personal pairing, session keys or flight data.
+- The controller is included. On a clean checkout without `controller`, **CHECK.cmd** restores the matching 3.8 copy from `app\standard.zip`. Older controllers lack the three-coordinate interface. Keep the 3.7.1 controller in its own folder.
