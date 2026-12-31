@@ -6,7 +6,7 @@ Fly the leader on one computer. A Windows PC flies your wingman in the same mult
 
 **[▶ Watch the Wingman 3.8 demo on YouTube](https://youtu.be/60gfZ7llcuY)**
 
-[![Wingman’s 3D formation editor beside two aircraft flying in formation in SimplePlanes 2](https://i.ytimg.com/vi/60gfZ7llcuY/maxresdefault.jpg)](https://youtu.be/60gfZ7llcuY)
+[![A Wingman 3.8 banking turn and rejoin in SimplePlanes 2, with the 3D formation editor alongside the flight](docs/wingman-rejoin.gif)](https://youtu.be/60gfZ7llcuY)
 
 Extract the whole ZIP. Only the wingman PC needs this software. Keep the folders side by side and run one version at a time.
 
