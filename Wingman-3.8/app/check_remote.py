@@ -81,6 +81,22 @@ def check(base,pilot,panel,acc):
             admin=d+'phone'
             desktop=http(d)[1]
             assert desktop.count(b'id="wmPhoneLaunch"')==1
+            assert desktop.count(b'id="wmRadioLaunch"')==1
+            # Exercise desktop controls without using the pilot's recordings
+            # or changing their saved settings.
+            from radio import Radio
+            g.radio.close()
+            g.radio=Radio(ui,folder)
+            channel=d+'radio'
+            assert http(channel)[1]['counts']['test']==0
+            assert http(channel,override={'Host':'bad.test'})[0]==403
+            test=dict(action='test',event='join',volume=0)
+            assert http(channel,test,override={'Origin':'http://bad.test'})[0]==403
+            assert http(channel,dict(test,event='../join'))[0]==400
+            assert http(channel,dict(test,volume=True))[0]==400
+            assert http(channel,test)[0]==200 and not g.radio.config.exists()
+            assert http(channel,dict(action='save',enabled=True,volume=25))[0]==200
+            assert http(channel)[1]['enabled'] and g.radio.config.exists() and ui.commands.empty()
             assert b'Wingman 3.8' in desktop
             assert not http(admin)[1]['active'] and not g.server
             args=dict(action='open',ip='127.0.0.1')
@@ -111,6 +127,8 @@ def check(base,pilot,panel,acc):
             assert auth.encode() not in html and token.encode() not in html and b'wmPhoneLaunch' not in html
             assert b"location.hostname!=='127.0.0.1'" not in html
             assert http(ph+'phone',auth=auth)[0]==404
+            assert b'wmRadioLaunch' not in html and http(ph+'radio',auth=auth)[0]==404
+            assert http(ph+'radio',test,auth=auth)[0]==404
             assert http(ph+'state',auth='fake')[0]==401
             assert http(ph+'state',auth=auth,override={'Host':'host.invalid'})[0]==403
             assert http(ph+'state',auth=auth)[1]['live'] is False
@@ -181,3 +199,4 @@ def check(base,pilot,panel,acc):
             print('Passed revocation, Stop, listener closure and network change checks')
         finally:
             ui.close()
+        assert not g.radio.worker.is_alive()

@@ -54,6 +54,22 @@ The wingman can move behind the leader before changing sides. For a fixed positi
 
 The neural weights are the same as 3.7.1. The new corrections apply to automatic Sport flight in side and custom positions. Classic and Trail keep their prior guidance. Manual takeover, pause, signal hold and recovery keep priority. For offline results, limitations and a suggested comparison, see [TURN_TESTS.md](TURN_TESTS.md).
 
+## Desktop radio
+
+Use the 30 WAVs from the generator you already ran. The radio starts off. Audio plays on the Windows PC, even after the browser closes. The importer and radio use the Python standard library. They do not run a voice model during flight.
+
+1. Find the generator's **`Output\Takes`** folder. It contains **A**, **B** and **C**, each with ten WAVs. The old exported voice ZIP contains just ten selections.
+2. Drag **Takes** onto **`IMPORT_VOICES.cmd`** in this release, or double-click the command and choose the folder. It also accepts the enclosing Output or generator folder. It checks all 30 WAVs before replacing a pack and keeps the previous one under `voices\previous-…`. It leaves the source recordings alone.
+3. Open **PREVIEW.cmd → Radio** beside **Connect phone**. Check for **30 / 30 takes**. Choose a call and click **Preview** three times to hear all its versions. Select **Enable in flight**, set the volume and **Save settings**. Stop preview with **F9** and start **LIVE.cmd**.
+
+Each call plays all its available takes once in random order, then reshuffles. With two or more takes, the first one after a reshuffle always differs from the last one you heard for that call. Preview and flight have separate histories. A resume tries to match the previous pause when the corresponding take is available in its current round.
+
+The radio checks stable panel changes and skips outdated calls. The radio check is manual. Live calls cover joining, reaching formation, moving left, right or into trail, losing contact while holding course, rejoining, pausing and resuming. Custom positions use the dominant lateral or aft offset. There is no forward call.
+
+For manual installation, copy the **Takes** folder into **`Wingman-3.8\voices`**. Each of `voices\Takes\A`, `B` and `C` accepts `test.wav`, `join.wav`, `formed.wav`, `left.wav`, `right.wav`, `trail.wav`, `lost.wav`, `rejoin.wav`, `pause.wav` and `resume.wav`. Use 16-bit PCM, mono or stereo, 8–48 kHz, up to ten seconds per file. Choose **Refresh** to rescan. Missing or unreadable takes are skipped. A call with no usable take stays silent.
+
+The `voices` folder and `radio.json` preferences are local and ignored by Git. The phone panel has no radio controls or audio access. Existing controller beeps are unchanged.
+
 ## Phone control
 
 On the Windows panel choose **Connect phone**, select your trusted home network and enable the QR code. Scan it and accept the connection. The phone has Map, Controls and Aircraft shortcuts. The code expires in two minutes and is single-use. Use a fresh code each time you start a new session.
