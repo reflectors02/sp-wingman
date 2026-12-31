@@ -1,15 +1,15 @@
 # Wingman 3.8 Experimental
 
-A separate SimplePlanes 2 controller for the Windows F6F Hellcat wingman. **3.7.1 remains the stable release.** The 3.8 package includes the new panel, flight controller, Sport predictor and offline checks.
+Wingman 3.8 adds a 3D formation editor, Sport turn corrections and an optional [desktop radio](#desktop-radio) with three takes per call. [3.7.1](../Wingman-3.7.1/README.md) remains the stable release.
 
 ## Start on Windows
 
-1. Stop any running Wingman session with **F9**. Extract the ZIP beside your existing folder so that `Wingman-3.8\CHECK.cmd` and `Wingman-3.7.1\CHECK.cmd` sit under the same parent. Keep both folders intact.
-2. Open **CHECK.cmd** inside 3.8. Look for `Sport turn forecast: neural` and `Wingman 3.8 checks passed`. The check uses simulated inputs. A linear forecast means the fallback loaded. Extract the complete ZIP again to restore the included weights.
-3. Open **PREVIEW.cmd** with the Windows game running. Check that the panel says **v3.8**. Select **Aircraft** to check the Windows aircraft against the game gauges. Choose **Remember Mac** to save your leader or **Follow** for a temporary choice. Preview sends no flight keys.
+1. Press **F9** to stop any running session. Extract the [project ZIP](https://github.com/reflectors02/sp-wingman/archive/refs/heads/main.zip) or clone the repository. Keep `Wingman-3.8`, `Wingman-3.7.1` and `AI Voice` side by side. If upgrading, keep the same parent folder to reuse your pairing and controls.
+2. Open **CHECK.cmd** inside 3.8. On a fresh checkout it restores the controller from `app\standard.zip` and runs offline checks with simulated inputs. Look for `Sport turn forecast: neural` and `Wingman 3.8 checks passed`. A linear forecast means the fallback loaded. For a new installation, finish [Account Roster setup](#setup-and-recordings) before launching the game.
+3. Open **PREVIEW.cmd** with the Windows game running. Check that the panel says **v3.8**. Select **Aircraft** to check the Windows aircraft against the game gauges. Choose **Remember Mac** to save your leader. If you use **Follow**, select the leader again when you start Live. Preview sends no flight keys.
 4. Press **F9** to end Preview. Launch **LIVE.cmd** in 3.8 to fly. Select **Sport** for the new turn assistance. Take off manually, leave room to maneuver, focus the Windows game and release the flight controls. Keep the in-game autopilot off.
 
-To try the editor without running Python or the game, open [controller/panel.html](controller/panel.html) in a browser. Its sample position is local to that page. The Windows session starts with the usual **Trail 200 m**, level with the recorded path.
+After the first check, open `controller\panel.html` locally to try the editor without a game session. Its sample position stays in the browser. Use **PREVIEW.cmd** for the radio and live telemetry. The Windows session starts with the usual **Trail 200 m**, level with the recorded path.
 
 **To switch back**, stop 3.8 with **F9** and open `Wingman-3.7.1\LIVE.cmd`. Run one controller at a time. Each release has its own runs folder. Both use the saved account and shared control profile when installed side by side. Changing or forgetting a shared Mac pairing affects both releases.
 
@@ -56,11 +56,11 @@ The neural weights are the same as 3.7.1. The new corrections apply to automatic
 
 ## Desktop radio
 
-Use the 30 WAVs from the generator you already ran. The radio starts off. Audio plays on the Windows PC, even after the browser closes. The importer and radio use the Python standard library. They do not run a voice model during flight.
+The repository includes [30 Fubuki recordings](../AI%20Voice/Output/Takes) and a [bilingual script](../AI%20Voice/Dialogue.txt). Playback needs no Irodori installation. The radio starts off and plays on the Windows PC, even after the browser closes.
 
-1. Find the generator's **`Output\Takes`** folder. It contains **A**, **B** and **C**, each with ten WAVs. The old exported voice ZIP contains just ten selections.
-2. Drag **Takes** onto **`IMPORT_VOICES.cmd`** in this release, or double-click the command and choose the folder. It also accepts the enclosing Output or generator folder. It checks all 30 WAVs before replacing a pack and keeps the previous one under `voices\previous-…`. It leaves the source recordings alone.
-3. Open **PREVIEW.cmd → Radio** beside **Connect phone**. Check for **30 / 30 takes**. Choose a call and click **Preview** three times to hear all its versions. Select **Enable in flight**, set the volume and **Save settings**. Stop preview with **F9** and start **LIVE.cmd**.
+1. Find **`AI Voice`** next to **`Wingman-3.8`**. Its `Output\Takes` folder contains ten calls in each set. **A** is standard, **B** is brief and **C** is playful. The older `Fubuki-Sora.zip` export has only ten files.
+2. Drag the entire **`AI Voice`** folder onto **`Wingman-3.8\IMPORT_VOICES.cmd`**. You can also double-click the command and select `Output` or `Takes`. It checks all 30 WAVs before replacing a pack and keeps the previous one under `voices\previous-…`. It leaves the source recordings alone.
+3. Run **PREVIEW.cmd** and open **Radio** beside **Connect phone**. Check for **30 / 30 takes**. Choose a call and click **Preview** three times to hear all its versions. Select **Enable in flight**, set the volume and **Save settings**. Stop preview with **F9** and start **LIVE.cmd**.
 
 Each call plays all its available takes once in random order, then reshuffles. With two or more takes, the first one after a reshuffle always differs from the last one you heard for that call. Preview and flight have separate histories. A resume tries to match the previous pause when the corresponding take is available in its current round.
 
@@ -68,7 +68,7 @@ The radio checks stable panel changes and skips outdated calls. The radio check 
 
 For manual installation, copy the **Takes** folder into **`Wingman-3.8\voices`**. Each of `voices\Takes\A`, `B` and `C` accepts `test.wav`, `join.wav`, `formed.wav`, `left.wav`, `right.wav`, `trail.wav`, `lost.wav`, `rejoin.wav`, `pause.wav` and `resume.wav`. Use 16-bit PCM, mono or stereo, 8–48 kHz, up to ten seconds per file. Choose **Refresh** to rescan. Missing or unreadable takes are skipped. A call with no usable take stays silent.
 
-The `voices` folder and `radio.json` preferences are local and ignored by Git. The phone panel has no radio controls or audio access. Existing controller beeps are unchanged.
+Git ignores the installed copies in `Wingman-3.8\voices` and your `radio.json` preferences. The source files in `AI Voice` are tracked separately. The phone panel has no radio controls or audio access. Existing controller beeps are unchanged.
 
 ## Phone control
 
@@ -83,4 +83,4 @@ Access starts off. The local connection uses unencrypted HTTP. Allow private net
 - If the wrong leader is selected, pause with **F8**, check Aircraft, then change the selection or forget and pair again. If no inputs reach the game, check focus, key bindings and the selected Windows aircraft. Only **LIVE.cmd** sends flight keys.
 - `Wingman-3.8\runs` holds new CSVs, text summaries and HTML replays. Drag a previous recording folder onto **IMPORT_RUNS.cmd** to copy recordings to `runs\previous` without replacing existing files. Keep logs and saved accounts private.
 - Shared preferences are `Wingman-Controls\profiles.json` and `Wingman-Pairing\mac-account.txt` under the parent folder. The release contains no personal pairing, session keys or flight data.
-- The controller is included. On a clean checkout without `controller`, **CHECK.cmd** restores the matching 3.8 copy from `app\standard.zip`. Older controllers lack the three-coordinate interface. Keep the 3.7.1 controller in its own folder.
+- Keep the 3.7.1 controller in its own folder. Older controllers lack the three-coordinate interface.
