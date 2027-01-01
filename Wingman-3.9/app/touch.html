@@ -1,34 +1,35 @@
 <style>
 html.wmTouch{scroll-padding-top:var(--wt-head,146px);-webkit-text-size-adjust:100%}
-.wmTouch .brand em{font:550 12px system-ui,sans-serif;color:var(--mint)}
-.wmTouch .brand small,.wmTouch kbd,.wmTouch #wmSections{display:none}
-.wmTouch main :is(button,select){min-height:41px;touch-action:manipulation}
-.wmTouch .layout{margin-bottom:14px}
+.wmTouch .brand em{color:#c0c2c6}
+.wmTouch .brand span,.wmTouch kbd,.wmTouch #wmSections{display:none}
+.wmTouch main :is(button,select){min-height:42px;touch-action:manipulation}
 .wmTouch .tools,.wmTouch .tools button{gap:6px}
-.wmTouch main .modes button{min-height:60px}
-.wmTouch .wmMast{position:sticky;top:0;background:#0a1018f7;z-index:11;backdrop-filter:blur(12px);padding-top:max(10px,env(safe-area-inset-top));box-shadow:0 6px 15px #0b121b55}
-.wmTouch .field input[type=range]{height:34px}
+.wmTouch .field input[type=range]{height:36px}
 .wmTouch #macPairing :is(select,button),.wmTouch #roster :is(.flight button,#clearLead,#resetPlanes){min-height:44px}
-.wmTouch .views .icon{min-width:41px}
-.wmTouch main .zoom button{min-height:37px;width:38px}
+.wmTouch main .views .icon{min-width:41px}
+.wmTouch main .zoom button{min-height:36px;width:37px}
 .wmTouch main .views .seg button{min-height:36px}
 @media(max-width:860px){
- .wmTouch #wmSections{display:flex;align-items:center;width:100%;gap:4px;min-width:0;padding:3px;background:var(--well);border:1px solid var(--edge);border-radius:11px}
- .wmTouch #wmSections button{flex:1;min-width:0;gap:6px;padding:0 4px;border:0;font-size:13px;background:none;color:var(--muted);min-height:37px}
- .wmTouch #wmSections button[aria-current=location]{background:var(--soft);color:var(--mint)}
- .wmTouch header{padding-bottom:9px}
- .wmTouch .layout{gap:13px}
- .wmTouch .title{margin:14px 0}
- .wmTouch .mapGuide{display:none}
+ .wmTouch .wmMast{padding-top:max(9px,env(safe-area-inset-top));padding-bottom:0;row-gap:6px}
+ .wmTouch #wmSections{order:4;display:flex;align-items:center;width:100%;min-width:0;gap:4px}
+ .wmTouch #wmSections button{flex:1;min-width:0;gap:6px;padding:0 4px;border:0;border-radius:0;border-bottom:2px solid transparent;font-size:13px;background:none;color:var(--muted)}
+ .wmTouch #wmSections button[aria-current=location]{border-color:var(--accent);color:var(--accent)}
+ .wmTouch #wmSections svg{width:16px;height:16px}
+ .wmTouch .scope{min-height:clamp(310px,48svh,500px)}
 }
-@media(max-width:395px){
+@media(max-width:710px){
+ .wmTouch .tag{margin-left:auto;margin-right:0}
+ .wmTouch main .tools{margin:0}
+ .wmTouch .brand em{font-size:11px}
+}
+@media(max-width:380px){
  .wmTouch .brand em{display:none}
  .wmTouch #wmSections button{font-size:12px;gap:4px}
- .wmTouch #wmSections svg{width:15px;height:15px}
 }
 @media(max-height:545px){
- .wmTouch .wmMast{position:relative}
+ .wmTouch .wmMast{padding-block:5px}
  .wmTouch #wmSections{display:none}
+ .wmTouch #aircraftList{display:inline-flex}
 }
 </style>
 <nav id="wmSections" hidden aria-label="Remote sections">

@@ -1,5 +1,6 @@
 """Run one fixed, local controller. No version searches or source rewrites."""
 import argparse
+import hashlib
 import inspect
 import os
 from pathlib import Path
@@ -7,6 +8,15 @@ import sys
 import gateway
 import tight
 from paths import APP, HOME, CONTROLLER, RUNS, PAIRING
+
+
+def panel_page(root):
+    """Use the new UI for old stock installs. Never write over a local edit."""
+    installed=(root/'panel.html').read_text(encoding='utf-8')
+    legacy='ca738bf4d68179a25c2c86c13ede351010ff80fdf5ac0cd4f4896e697908d60b'
+    if hashlib.sha256(installed.encode('utf-8')).hexdigest()==legacy:
+        return (APP/'panel.html').read_text(encoding='utf-8')
+    return installed
 
 
 def load(root, diagnostic=False):
@@ -29,7 +39,7 @@ def load(root, diagnostic=False):
     if not hasattr(pilot.Formation, 'from_request') or 'lift_m' not in pilot.Sample._fields:
         raise ValueError('This controller lacks 3D positions. Extract Wingman 3.9 into its own folder.')
     tight.install(pilot)
-    html=(root/'panel.html').read_text(encoding='utf8')
+    html=panel_page(root)
     original=panel.Panel
     gateway.integrate(panel,html,diagnostic)
     if getattr(pilot,'Panel',None) is original:
