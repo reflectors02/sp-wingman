@@ -1,4 +1,4 @@
-"""Exercise the 3.8.1 Sport corrections without a game, network or keyboard."""
+"""Exercise the 3.9 Sport corrections without a game, network or keyboard."""
 from dataclasses import replace
 from math import isclose
 from types import SimpleNamespace

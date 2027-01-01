@@ -97,7 +97,7 @@ def check(base,pilot,panel,acc):
             assert http(channel,test)[0]==200 and not g.radio.config.exists()
             assert http(channel,dict(action='save',enabled=True,volume=25))[0]==200
             assert http(channel)[1]['enabled'] and g.radio.config.exists() and ui.commands.empty()
-            assert b'Wingman 3.8.1' in desktop
+            assert b'Wingman 3.9' in desktop
             assert not http(admin)[1]['active'] and not g.server
             args=dict(action='open',ip='127.0.0.1')
             assert http(admin,args,override={'Origin':'http://bad.test'})[0]==403

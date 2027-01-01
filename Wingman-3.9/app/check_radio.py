@@ -59,7 +59,7 @@ def run():
         first = install(root, root)
         assert first is None
         dest = root / 'voices' / 'Takes'
-        assert len(list(dest.glob('*/*'))) == 30
+        assert len(list(dest.glob('*/*'))) == len(EVENTS)*3
         assert not (dest / 'A' / 'private.wav').exists()
         backup = install(source, root)
         assert backup and (backup / 'C' / 'test.wav').is_file()
@@ -92,7 +92,7 @@ def run():
         r._tick(1.)
         panel.snapshot.update(phase='Joining')
         r._tick(3.)
-        assert len(speaker.calls) == 60  # Preview never follows flight events.
+        assert len(speaker.calls) == len(EVENTS)*6  # Preview never follows flight events.
         panel.snapshot.update(phase='Waiting', live=True)
         r._tick(4.)
         panel.snapshot.update(phase='Joining')
@@ -111,7 +111,7 @@ def run():
             r._tick(start + 4)
             r._tick(start + 5)
             assert r.live.last['pause'] == r.live.last['resume']
-        assert len(speaker.calls) == 70
+        assert len(speaker.calls) == len(EVENTS)*6 + 10
         (dest / 'B' / 'left.wav').unlink()
         malformed = b'RIFF' + (36).to_bytes(4, 'little') + b'WAVEJUNK' + (80).to_bytes(4, 'little')
         (dest / 'C' / 'left.wav').write_bytes(malformed + bytes(36))
@@ -122,13 +122,13 @@ def run():
         (dest / 'A' / 'left.wav').unlink()
         r.control(dict(action='test', event='left', volume=35))
         r._tick(91.)
-        assert len(speaker.calls) == 71 and r.status()['counts']['left'] == 0
+        assert len(speaker.calls) == len(EVENTS)*6 + 11 and r.status()['counts']['left'] == 0
         restored = Radio(panel, root, Speaker(), start=False)
         assert restored.options == dict(enabled=True, volume=40)
         restored.close()
         r.close()
         assert speaker.closed
-    print('Passed all 30 radio takes, shuffle, preview, volume, settings and voice import checks.')
+    print('Passed all 102 radio takes, shuffle, preview, volume, settings and voice import checks.')
 
 
 if __name__ == '__main__':

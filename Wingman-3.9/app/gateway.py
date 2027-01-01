@@ -361,11 +361,22 @@ def attach(panel,desk,mobile,adapters=networks.interfaces):
     panel.server.RequestHandlerClass=Desktop
     return gate
 
-def integrate(module,html):
+def integrate(module,html,diagnostic=False):
     desk,mobile=pages(html)
     original=module.Panel
     class RemotePanel(original):
         gate=None
+        radio_test=diagnostic
+        radio_frame=None
+
+        def publish(self, session):
+            super().publish(session)
+            item=getattr(session.roster, 'radio_frame', None)
+            view=self.snapshot.get('roster', {})
+            self.radio_frame=(item if item and view.get('ready') and
+                              (view['epoch'],view['local'],view['selected'] or 0)==item.binding
+                              else None)
+
         def open(self,session,launch=True):
             super().open(session,launch=False)
             self.gate=attach(self,desk,mobile)

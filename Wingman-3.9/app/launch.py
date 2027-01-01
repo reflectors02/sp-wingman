@@ -9,7 +9,7 @@ import tight
 from paths import APP, HOME, CONTROLLER, RUNS, PAIRING
 
 
-def load(root):
+def load(root, diagnostic=False):
     root=root.resolve()
     if root.parent!=HOME or root==APP:
         raise ValueError('Expected a controller inside the Wingman folder.')
@@ -27,11 +27,11 @@ def load(root):
     if pilot.CONTROLLER_ROOT!=root:
         raise ValueError('The controller is using the wrong path.')
     if not hasattr(pilot.Formation, 'from_request') or 'lift_m' not in pilot.Sample._fields:
-        raise ValueError('This controller lacks 3D positions. Extract Wingman 3.8.1 into its own folder.')
+        raise ValueError('This controller lacks 3D positions. Extract Wingman 3.9 into its own folder.')
     tight.install(pilot)
     html=(root/'panel.html').read_text(encoding='utf8')
     original=panel.Panel
-    gateway.integrate(panel,html)
+    gateway.integrate(panel,html,diagnostic)
     if getattr(pilot,'Panel',None) is original:
         pilot.Panel=panel.Panel
     return pilot,panel,account_roster
@@ -50,6 +50,8 @@ def check(root):
     check_lookahead.run()
     check_entry.run()
     check_radio_events.run()
+    import check_signals
+    check_signals.run()
     check_radio.run()
     check_remote.test_adapters()
     check_remote.check(root,pilot,panel,accounts)
@@ -58,10 +60,10 @@ def check(root):
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('mode',choices=['check','preview','live'])
+    parser.add_argument('mode',choices=['check','preview','live','radio-test'])
     parser.add_argument('source',nargs='?',type=Path)
     args=parser.parse_args()
-    print('Wingman 3.8.1 Experimental   /   SimplePlanes 2',flush=True)
+    print('Wingman 3.9 Experimental   /   SimplePlanes 2',flush=True)
     print('Sport turn forecast:',tight.FORECAST.__name__,flush=True)
     if args.source and args.mode!='check':
         raise ValueError('Only CHECK.cmd accepts an import folder on first use.')
@@ -82,11 +84,13 @@ def main():
     print('Pairing   ',PAIRING)
     print('Flight logs',RUNS,flush=True)
     if args.mode=='check':
-        print('Wingman 3.8.1 checks passed. No game keys sent.')
+        print('Wingman 3.9 checks passed. No game keys sent.')
         return
     if os.name!='nt':
         raise ValueError('Run the game connection on Windows.')
-    pilot,_,_=load(CONTROLLER)
+    pilot,_,_=load(CONTROLLER, diagnostic=args.mode=='radio-test')
+    if args.mode=='radio-test':
+        print('RADIO TEST | Fly manually. Open Radio to see events. Trace saved to runs/radio-*.csv.')
     print('Phone access starts off. Choose Connect phone on the PC panel to enable it.')
     print('LIVE. F8 pauses and F9 ends the session.' if args.mode=='live' else 'PREVIEW. No game keys sent.',flush=True)
     sys.argv=['pilot.py','--roster']+(['--live'] if args.mode=='live' else [])
@@ -97,4 +101,4 @@ if __name__=='__main__':
     try:
         main()
     except (AttributeError,ValueError,TypeError,ImportError,OSError,SyntaxError) as exc:
-        raise SystemExit('Wingman 3.8.1 stopped. '+str(exc))
+        raise SystemExit('Wingman 3.9 stopped. '+str(exc))

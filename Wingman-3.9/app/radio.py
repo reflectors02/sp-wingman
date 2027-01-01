@@ -11,6 +11,20 @@ import wave
 from paths import HOME
 from radio_clips import EVENTS, Pack, Rotation
 from radio_events import Detector
+from radio_signals import Observer, EXTRA
+
+# Higher priorities may interrupt routine speech. No delayed combat queue.
+PRIORITY = dict.fromkeys(EXTRA, 1)
+PRIORITY.update(dict.fromkeys(('guns','rocket','missile','bomb','leader_fire','lock','empty','traffic'), 2))
+PRIORITY.update(locked=3, leader_locked=3, damage=4, leader_damage=4,
+                incoming=5, leader_incoming=5, terrain=5, destroyed=6, leader_destroyed=6)
+COOLDOWN = dict(damage=9, leader_damage=8, locked=12, leader_locked=12, incoming=6,
+                leader_incoming=6, terrain=12, traffic=30, fuel_low=90, maneuvers=18,
+                guns=10, leader_fire=9, empty=20, takeoff=25, landed=25, gear_up=20)
+
+
+def group(event):
+    return 'maneuvers' if event in ('bank','dive','high_g') else event
 
 
 def validate(settings):
@@ -74,6 +88,10 @@ class Radio:
         self.preview = Rotation()
         self.pause_take = None
         self.detector = Detector()
+        self.observer = Observer(home, getattr(panel, 'radio_test', False))
+        self.cooldowns = {}
+        self.priority = 0
+        self.aircraft = None
         self.config = home / 'radio.json'
         self.options = dict(enabled=False, volume=65)
         self.message = ''
@@ -100,7 +118,7 @@ class Radio:
             if not self.options['volume']:
                 note = 'Volume is zero.'
             return dict(self.options, ready=self.player.ready, counts=counts,
-                        message=self.message or note)
+                        message=self.message or note, observer=self.observer.status())
 
     def _save(self, settings):
         tmp = None
@@ -153,20 +171,58 @@ class Radio:
         take = rotation.choose(event, available, preferred)
         if take is None:
             self.message = f'No playable {event} recordings.'
-            return
+            return False
         clip = available[take]
         self.player.play(clip, volume)
         if not preview and event == 'pause':
             self.pause_take = take
         self.until = now + clip.seconds + .25
+        self.priority = 7 if preview else PRIORITY.get(event, 1)
         label = 'Preview' if preview else 'Last call'
         self.message = f'{label} · {event.capitalize()} · Take {take}'
+
+        return True
+
+    def _signals(self, calls, now):
+        for event in sorted(set(calls), key=lambda e: (-PRIORITY[e], e)):
+            level = PRIORITY[event]
+            if now < self.until and (level < 3 or level <= self.priority):
+                continue
+            key = group(event)
+            if now < self.cooldowns.get(key, 0):
+                continue
+            # Never interrupt an audible clip for a missing or corrupt file.
+            if not self.pack.clips(event):
+                continue
+            if now < self.until:
+                self.player.stop()
+            if self._play(event, self.options['volume'], False, now):
+                self.cooldowns[key] = now + COOLDOWN.get(key, 6)
+                return True
+        return False
 
     def _tick(self, now):
         if self.reset:
             self.reset = False
             self.until = 0.
             self.player.stop()
+        state = self.panel.snapshot
+        enabled = self.options['enabled'] and self.options['volume']
+        stopped = bool(state.get('stopped'))
+        paused = bool(state.get('pause') or state.get('game_paused'))
+        test = self.observer.diagnostic
+        active = not stopped and (test or (state.get('live') and enabled and not state.get('standby')))
+        sample = getattr(self.panel, 'radio_frame', None)
+        calls = self.observer.poll(now, sample, active, paused)
+        binding = self.observer.binding
+        if binding and binding != self.aircraft:
+            if self.aircraft is None or self.aircraft[:2] != binding[:2]:
+                self.cooldowns.clear()
+            else:
+                for k in tuple(self.cooldowns):
+                    if k.startswith('leader_') or k == 'traffic':
+                        del self.cooldowns[k]
+            self.aircraft = binding
         if not self.player.ready:
             self.pending = None
             return
@@ -177,7 +233,8 @@ class Radio:
             return
         if not self.options['enabled'] or not self.options['volume']:
             return
-        state = self.panel.snapshot
+        if calls and self._signals(calls, now):
+            return
         if state.get('stopped') or state.get('standby') or not state.get('live'):
             self.pause_take = None
         elif now < self.until:
@@ -190,13 +247,14 @@ class Radio:
 
     def _run(self):
         try:
-            while not self.closing.wait(.15):
+            while not self.closing.wait(.10):
                 with self.lock:
                     try:
                         self._tick(time.monotonic())
                     except (RuntimeError, OSError, ValueError, wave.Error):
                         self.message = 'Cannot play this call. Check the WAVs and Windows audio output.'
         finally:
+            self.observer.close()
             self.player.close()
 
     def close(self):
@@ -204,4 +262,5 @@ class Radio:
         if self.worker:
             self.worker.join(timeout=1.)
         else:
+            self.observer.close()
             self.player.close()

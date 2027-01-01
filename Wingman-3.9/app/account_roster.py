@@ -10,6 +10,7 @@ from flight_roster import FlightRoster
 from roster import ROSTER, MissingLocal, LeaderLost
 
 from paths import PAIRING
+from radio_signals import Sample as RadioSample
 
 ACCOUNT_PORT = ('127.0.0.1', 5578)
 PREFERENCE = PAIRING/'mac-account.txt'
@@ -76,6 +77,7 @@ class AccountRoster(FlightRoster):
         self.message='Waiting for Account Roster. Run SETUP_ACCOUNTS.cmd with the game closed.'
 
     def reset_evidence(self):
+        self.radio_frame=None
         self.roles={}
         self.keys={}
         self.ready_keys={}
@@ -89,6 +91,7 @@ class AccountRoster(FlightRoster):
         self.reset_evidence()
 
     def clear_leader(self):
+        self.radio_frame=None
         super().clear_leader()
         self.manual_key=''
 
@@ -269,6 +272,7 @@ class AccountRoster(FlightRoster):
     def feed(self,is_pair,data,src,now):
         if not is_pair or src!=ACCOUNT_PORT:
             return
+        self.radio_frame=None
         try:
             base,roles,keys=split_packet(data)
             r,frames=self.unpack(base)
@@ -331,3 +335,8 @@ class AccountRoster(FlightRoster):
         # The existing roster validates same-frame position, motion,
         # marker uniqueness, timestamps and the selected pair again.
         yield from super().feed(True,base,ROSTER,now)
+        # Audio observes only accepted frames, after the existing identity checks.
+        # No data is added to the network roster or the public panel snapshot.
+        if self.local==local and self.seen==now:
+            leader=self.selected if roles.get(self.selected)=='remote' else 0
+            self.radio_frame=RadioSample(now,self.epoch,local,leader,frames[local],r['planes'],roles)

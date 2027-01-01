@@ -409,5 +409,5 @@ def run(pilot):
         assert f.tight_speed==f.tight_heading==0. and nav.slot_error_m<.01
     f=f.reacquire(next_frame,[(0.,moving._replace(t=next_frame.game))],same_leader=True)
     assert type(f) is pilot.Follower and f._emitted is None
-    assert any('Wingman 3.8.1' in line for line in f.summary())
+    assert any('Wingman 3.9' in line for line in f.summary())
     print('Passed straight flight, fresh rejoin and report checks on your installed controller.')

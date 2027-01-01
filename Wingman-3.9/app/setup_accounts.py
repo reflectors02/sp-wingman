@@ -35,7 +35,7 @@ def compile_plugin(refs, six):
         cmd = [str(csc),'/nologo','/target:library','/out:'+str(dll),'/codepage:65001']
         if six: cmd.append('/define:BEP6')
         cmd.extend('/reference:'+str(x) for x in refs)
-        cmd.append(str(ROOT/(PLUGIN+'.cs')))
+        cmd.extend((str(ROOT/(PLUGIN+'.cs')), str(ROOT/'WingmanSignals.cs')))
         subprocess.run(cmd,check=True)
         return dll.read_bytes()
 
@@ -136,7 +136,7 @@ def build(game):
         if current(game, target) != before:
             raise ValueError('Plugin changed during setup. Try again.')
         os.replace(staged, target)
-    print('Installed. Launch SimplePlanes 2 and run PREVIEW.cmd.')
+    print('Installed. Launch SimplePlanes 2 and run RADIO_TEST.cmd.')
     print('To remove it, close the game and choose R in SETUP_ACCOUNTS.cmd.')
 
 

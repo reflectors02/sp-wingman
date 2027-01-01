@@ -1,17 +1,15 @@
-# Wingman 3.8.1 Experimental
+# Wingman 3.9 Experimental
 
-Wingman 3.8.1 updates Sport guidance for fast outside turns and recovery. It keeps the 3.8 editor and optional [desktop radio](#desktop-radio). [3.7.1](../Wingman-3.7.1/README.md) remains the stable release.
+Formation flight for a Windows SimplePlanes 2 wingman following a multiplayer leader. This build keeps the 3.8.1 flight controls and adds local radio reactions to flight and combat events. The Mac can keep running the regular game.
 
 ## Start on Windows
 
-1. Press **F9** to stop any running session. Extract the project ZIP containing this version or check out the branch that includes it. Keep `Wingman-3.8.1`, `Wingman-3.8`, `Wingman-3.7.1` and `AI Voice` side by side. If upgrading, keep the same parent folder to reuse your pairing and controls.
-2. Open **CHECK.cmd** inside 3.8.1. On a fresh checkout it restores the controller from `app\standard.zip` and runs offline checks with simulated inputs. Look for `Sport turn forecast: neural` and `Wingman 3.8.1 checks passed`. A linear forecast means the fallback loaded. For a new installation, finish [Account Roster setup](#setup-and-recordings) before launching the game.
-3. Open **PREVIEW.cmd** with the Windows game running. Check that the panel says **v3.8.1**. Select **Aircraft** to check the Windows aircraft against the game gauges. Choose **Remember Mac** to save your leader. If you use **Follow**, select the leader again when you start Live. Preview sends no flight keys.
-4. Press **F9** to end Preview. Launch **LIVE.cmd** in 3.8.1 to fly. Select **Sport** for the new turn assistance. Take off manually, leave room to maneuver, focus the Windows game and release the flight controls. Keep the in-game autopilot off.
+1. End the previous Wingman session with **F9**. Extract **Wingman-3.9** alongside your existing Wingman folders to reuse your shared Mac pairing and controller profile.
+2. Close SimplePlanes 2. Run **CHECK.cmd** and look for **Wingman 3.9 checks passed**. Run **SETUP_ACCOUNTS.cmd** and press **Y**, even if you already used 3.8.1. This installs Account Roster 3.1.0 with the new event observer. Keep the older folder for rollback.
+3. Start both aircraft in SP2. Open **RADIO_TEST.cmd** and select your Mac under **Aircraft**. The **Radio** dialog shows events from the two aircraft separately. Follow [the short multiplayer test](RADIO_TEST.md). No audio files or flight automation are needed for this check.
+4. Press **F9** to finish. **PREVIEW.cmd** is the standard dry run with manual audio previews. Use **LIVE.cmd** for automatic formation. Only run one session at a time. Select Sport for turn assistance. Take off manually with space to maneuver. Focus the Windows game, keep the in-game autopilot off and release the flight controls to join.
 
-After the first check, open `controller\panel.html` locally to try the editor without a game session. Its sample position stays in the browser. Use **PREVIEW.cmd** for the radio and live telemetry. The Windows session starts with the usual **Trail 200 m**, level with the recorded path.
-
-**To switch back**, stop 3.8.1 with **F9** and open `Wingman-3.7.1\LIVE.cmd`. Run one controller at a time. Each release has its own runs folder. Versions installed side by side share a saved account and control profile. Import any radio takes into the new version separately.
+After the first check, open `controller/panel.html` locally. It shows the formation editor with sample data. Start a Windows session to access the desktop radio. Each release has its own runs folder. Changing or forgetting the shared Mac pairing affects both releases.
 
 ## Set the position
 
@@ -45,7 +43,7 @@ Custom horizontal distance is measured diagonally and must be **60–300 m**. He
 
 The wingman can move behind the leader before changing sides. For a fixed position directly ahead, it first aims off to one side to pass. **These paths do not guarantee clearance.** Use a private session with space to recover and take over if either plane gets too close. The controller has no terrain awareness. A negative height can put the target below the ground. Stop before landing or opening chat.
 
-## What changed in Sport
+## Sport guidance carried over from 3.8.1
 
 - **Turn entry** uses the growing speed demand of the outside position to lead an existing bank request and start the pull as the wings roll. The extra bank builds at up to 15° per second and stops adding to requests at 74°. The underlying controller can still request steeper banks.
 - **Power** comes in earlier when the outside arc grows or the Hellcat has to climb back to its assigned height. High closing speed can strengthen an existing braking command during the return.
@@ -57,19 +55,29 @@ A full-power F6F can still lose distance on a long outside arc. Reversals can st
 
 ## Desktop radio
 
-The repository includes [30 Fubuki recordings](../AI%20Voice/Output/Takes) and a [bilingual script](../AI%20Voice/Dialogue.txt). Playback needs no Irodori installation. The radio starts off and plays on the Windows PC, even after the browser closes.
+The radio starts off. Audio plays on Windows from local WAV files, even if the browser closes. The original ten calls use 30 recordings. This package supplies **72 new Japanese lines for 24 additional events** and the script to render them on your PC. The project includes the original 30 takes under AI Voice. Generate the extra takes locally.
 
-1. Find **`AI Voice`** next to **`Wingman-3.8.1`**. Its `Output\Takes` folder contains ten calls in each set. **A** is standard, **B** is brief and **C** is playful. The older `Fubuki-Sora.zip` export has only ten files.
-2. Drag the entire **`AI Voice`** folder onto **`Wingman-3.8.1\IMPORT_VOICES.cmd`**. You can also double-click the command and select `Output` or `Takes`. It checks all 30 WAVs before replacing a pack and keeps the previous one under `voices\previous-…`. It leaves the source recordings alone.
-3. Run **PREVIEW.cmd** and open **Radio** beside **Connect phone**. Check for **30 / 30 takes**. Choose a call and click **Preview** three times to hear all its versions. Select **Enable in flight**, set the volume and **Save settings**. Stop preview with **F9** and start **LIVE.cmd**.
+1. Drag the **AI Voice** folder from the project root or a previous Wingman folder with installed takes onto this version's **IMPORT_VOICES.cmd** to keep the existing 30 takes. The original generator's Output or Takes folder also works.
+2. Review [the dialogue and translations](Irodori/Dialogue.txt). To match the original voice, drop the same clean reference WAV, or your old generator's cached original WAV, onto **Irodori/GENERATE.cmd**. See [the Irodori instructions](Irodori/README.txt) for other options. You can edit the Japanese and delivery instructions in Irodori/lines.json. The local model runs only during generation.
+3. Drag **Irodori/Output** onto **IMPORT_VOICES.cmd**. The importer accepts partial packs in either order, updates matching files and retains other calls. A backup of the previous installation stays under voices/previous-…. All 34 events with A, B and C give **102 / 102 takes**.
+4. Under **Radio**, select a call and choose **Preview**. Enable in-flight audio, adjust volume and save. **RADIO_TEST.cmd** plays the new event calls with manual flight when enabled. Full formation chatter runs in **LIVE.cmd**.
 
-Each call plays all its available takes once in random order, then reshuffles. With two or more takes, the first one after a reshuffle always differs from the last one you heard for that call. Preview and flight have separate histories. A resume tries to match the previous pause when the corresponding take is available in its current round.
+All available takes play in shuffled order before the next cycle. With at least two takes, a cycle never starts with the previous cycle's last recording. Preview and flight keep separate histories. Missing recordings stay silent. Manual files belong under voices/Takes/A, B or C and must be 16-bit PCM WAVs, mono or stereo, 8–48 kHz and at most ten seconds each. The phone panel has no radio controls or audio access.
 
-The radio checks stable panel changes and skips outdated calls. The radio check is manual. Live calls cover joining, reaching formation, moving left, right or into trail, losing contact while holding course, rejoining, pausing and resuming. Custom positions use the dominant lateral or aft offset. There is no forward call.
+### What can trigger a call
 
-For manual installation, copy the **Takes** folder into **`Wingman-3.8.1\voices`**. Each of `voices\Takes\A`, `B` and `C` accepts `test.wav`, `join.wav`, `formed.wav`, `left.wav`, `right.wav`, `trail.wav`, `lost.wav`, `rejoin.wav`, `pause.wav` and `resume.wav`. Use 16-bit PCM, mono or stereo, 8–48 kHz, up to ten seconds per file. Choose **Refresh** to rescan. Missing or unreadable takes are skipped. A call with no usable take stays silent.
+| Source | Calls |
+| --- | --- |
+| Windows aircraft | Damage, destruction, confirmed gun burst, missile, rocket, bomb, target lock, lock warning, incoming missile, weapon empty |
+| Windows flight | Takeoff, landing, gear up, low fuel, high G, low and descending, hard bank, dive |
+| Selected leader | Damage, destruction, firing, lock warning and incoming missile when observed on Windows |
+| Other roster traffic | A third aircraft closing behind the moving leader. Its allegiance is unknown |
 
-Git ignores the installed copies in `Wingman-3.8.1\voices` and your `radio.json` preferences. The source files in `AI Voice` are tracked separately. The phone panel has no radio controls or audio access. Existing controller beeps are unchanged.
+Damage does not identify an attacker. A lock warning alone cannot trigger the incoming missile call. Gunfire needs trigger input and a decrease in finite gun ammunition. The observer may miss very short bursts, unlimited ammo or events that SP2 keeps on the other machine. An empty indication applies to one weapon system. No kill credit or specific engine or wing damage is inferred.
+
+For motion calls, a 60° bank or a descent of 25 m/s must persist for one second. Both share an 18-second cooldown with high G. A third aircraft must be closing at 12 m/s or faster from behind the leader within 800 m for at least 0.6 s. Motion works with the original roster. Other events require the updated plugin and available game properties. Flight warnings are advisory. They never steer the aircraft.
+
+Damage, locks and more urgent warnings can interrupt routine chatter. A manual audio preview has priority while it plays. Repeated events are limited and old calls are discarded. The existing formation announcements still cover joining, forming up, changing sides, trail, losing contact, rejoining, pause and resume.
 
 ## Phone control
 
@@ -80,8 +88,8 @@ Access starts off. The local connection uses unencrypted HTTP. Allow private net
 ## Setup and recordings
 
 - Use 64-bit Python 3.10 or newer. The launchers look for a shared `.venv` beside the version folders, a local `.venv` or the Windows Python launcher.
-- A working Account Roster plugin can stay installed. For first setup, install BepInEx 5 x64 for Unity Mono in SimplePlanes 2 on Windows. Launch the game once, close it and run **SETUP_ACCOUNTS.cmd**. This uses the Windows .NET Framework compiler. For an empty list, check `BepInEx\LogOutput.log` for `Wingman Account Roster ready on loopback UDP 5578`.
+- For first setup, install BepInEx 5 x64 for Unity Mono in SimplePlanes 2 on Windows. Launch the game once, close it and run **SETUP_ACCOUNTS.cmd**. This uses the Windows .NET Framework compiler. For an empty list, check `BepInEx\LogOutput.log` for `Wingman Account Roster ready on loopback UDP 5578`.
 - If the wrong leader is selected, pause with **F8**, check Aircraft, then change the selection or forget and pair again. If no inputs reach the game, check focus, key bindings and the selected Windows aircraft. Only **LIVE.cmd** sends flight keys.
-- `Wingman-3.8.1\runs` holds new CSVs, text summaries and HTML replays. Drag a previous recording folder onto **IMPORT_RUNS.cmd** to copy recordings to `runs\previous` without replacing existing files. Keep logs and saved accounts private.
+- `Wingman-3.9\runs` holds new CSVs, text summaries and HTML replays. Drag a previous recording folder onto **IMPORT_RUNS.cmd** to copy recordings to `runs\previous` without replacing existing files. Keep logs and saved accounts private.
 - Shared preferences are `Wingman-Controls\profiles.json` and `Wingman-Pairing\mac-account.txt` under the parent folder. The release contains no personal pairing, session keys or flight data.
-- Keep the 3.7.1 controller in its own folder. Older controllers lack the three-coordinate interface.
+- On a clean checkout without `controller`, **CHECK.cmd** restores the matching 3.9 copy from `app\standard.zip`. Older controllers lack the three-coordinate interface. Keep the 3.7.1 controller in its own folder.

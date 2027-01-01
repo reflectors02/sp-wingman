@@ -12,6 +12,7 @@ Extract the whole ZIP. Only the wingman PC needs this software. Keep the folders
 
 | Version | Choose it for |
 | --- | --- |
+| [3.9 experimental](Wingman-3.9/README.md) | 3.8.1 Sport guidance plus flight and combat radio calls and a [manual event test](Wingman-3.9/RADIO_TEST.md) |
 | [3.8.1 experimental](Wingman-3.8.1/README.md) | Earlier Sport turn entry and lighter corrections when returning to formation |
 | [3.8 experimental](Wingman-3.8/README.md) | Fubuki radio, the 3D formation editor and the previous Sport guidance |
 | [3.7.1 stable](Wingman-3.7.1/README.md) | The stable controller with Sport recovery and the earlier formation panel |
@@ -25,9 +26,15 @@ These steps use **3.8.1**. Install 64-bit Python 3.10 or newer on Windows with t
 3. **Pair the aircraft.** Join a private room on both computers. With both aircraft parked, run `PREVIEW.cmd` on Windows and open **Aircraft**. Compare the Windows aircraft with the game gauges. Choose **Remember Mac** to save the leader for the next session. **Follow** lasts only for the current session. Press **F9** to end preview.
 4. **Fly.** Start `LIVE.cmd` and verify the leader. For a first run, try two F6F Hellcats in **Sport** at **Trail 150 m**. Take off manually, keep the Windows game focused and give both aircraft room to maneuver. With the in-game autopilot off, release the Windows flight controls to let Wingman join.
 
-> **F8** pauses or resumes. **F9** releases the keys and stops Wingman. Closing the browser leaves the controller running. Stop before landing or opening chat. Use automation only where permitted. Wingman has no collision avoidance, terrain awareness or automatic takeoff or landing.
+> **F8** pauses or resumes. **F9** releases the keys and stops Wingman. Closing the browser leaves the controller running. Stop before landing or opening chat. Use automation only where permitted. You remain responsible for avoiding terrain and other aircraft. Takeoff and landing are manual.
 
 ## Fubuki radio
+
+**Trying 3.9?** Run `Wingman-3.9\CHECK.cmd`, close SimplePlanes 2 and run that folder’s `SETUP_ACCOUNTS.cmd` even if you already have the previous plugin. Use [RADIO_TEST.cmd](Wingman-3.9/RADIO_TEST.md) to check events on both aircraft without automatic flight or voice generation. Remote event availability still needs multiplayer testing.
+
+The [3.9 generator](Wingman-3.9/Irodori/README.txt) adds [72 Japanese lines](Wingman-3.9/Irodori/Dialogue.txt) for 24 events. Import the original **AI Voice** folder and your locally generated **Irodori/Output** folder with the 3.9 importer for up to 102 takes.
+
+### Original formation calls in 3.8.1
 
 The download includes **30 AI-generated Japanese recordings**. Open `AI Voice\Output\Audition.html` locally to listen before setup, or [read the bilingual script](AI%20Voice/Dialogue.txt). Playback needs no Irodori installation.
 
@@ -42,7 +49,7 @@ Each call plays all three takes in random order before reshuffling. The next rou
 
 ## Formation and controls
 
-**Left** and **Right** rotate with the leader. **Trail** follows the route the leader actually flew. In 3.8 and 3.8.1, **Custom** lets you set a fixed offset relative to the leader's current heading and altitude. A custom point straight behind the leader can cut across a turn that Trail would follow.
+**Left** and **Right** rotate with the leader. **Trail** follows the route the leader actually flew. In 3.8 and later, **Custom** lets you set a fixed offset relative to the leader's current heading and altitude. A custom point straight behind the leader can cut across a turn that Trail would follow.
 
 The panel measures **slot error** from the selected target. At **Right 100 m**, a wingman exactly 100 m to the right, level and abeam, has zero slot error.
 

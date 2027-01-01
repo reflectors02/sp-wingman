@@ -1,0 +1,122 @@
+{
+  "damage": [
+    ["司令官、こちら吹雪。機体に損傷あり！", "Commander, Fubuki here. My aircraft’s damaged!", "緊張を抑えて、報告は明瞭に。"],
+    ["機体、損傷！", "Aircraft damaged!", "息をのんで、短く鋭く。"],
+    ["あっ！　どこかやられたみたいです！", "Ah! Something’s damaged!", "驚きが声に出るが、すぐに気を取り直す。"]
+  ],
+  "destroyed": [
+    ["きゃあっ！", "Aah!", "一瞬だけ甲高く叫び、ぷつりと途切れる。"],
+    ["うわっ！", "Whoa!", "不意を突かれた短い叫び声。"],
+    ["し、司令官っ！", "C-Commander!", "思わず呼びかけ、語尾は短く切る。"]
+  ],
+  "guns": [
+    ["吹雪、射撃開始！", "Fubuki, opening fire!", "集中して、きっぱりと。"],
+    ["撃ちます！", "Firing!", "ひと息で鋭く。"],
+    ["そこっ！　当たって！", "There! Come on, hit!", "狙いを定め、思わず力が入る。"]
+  ],
+  "missile": [
+    ["吹雪、ミサイル発射！", "Fubuki, missile away!", "明瞭に、力強く。"],
+    ["ミサイル、発射！", "Missile away!", "短く切って報告する。"],
+    ["ミサイル、行きました！　追いついて！", "Missile away! Catch up to it!", "前半はきびきびと、後半は小さく祈るように。"]
+  ],
+  "rocket": [
+    ["吹雪、ロケット弾発射！", "Fubuki, rockets away!", "きびきびと、少し声を張る。"],
+    ["ロケット、発射！", "Rockets away!", "鋭く、はっきりと。"],
+    ["そこです！　ロケット弾、発射！", "Right there! Rockets away!", "機を逃さず、勢いよく。"]
+  ],
+  "bomb": [
+    ["吹雪、爆弾を投下しました！", "Fubuki, bombs away!", "落ち着いた声で、確実に報告する。"],
+    ["爆弾、投下！", "Bombs away!", "簡潔に、歯切れよく。"],
+    ["投下しました！　お願い、当たって！", "Bombs away! Please, hit the mark!", "報告のあと、思わず本音が出る。"]
+  ],
+  "lock": [
+    ["こちら吹雪、目標をロックしました！", "Fubuki here. I have a lock!", "張りのある明るい報告。"],
+    ["ロック完了！", "Target locked!", "短く、明快に。"],
+    ["捉えました！　もう逃がしませんよ！", "Got a lock! You’re not getting away now!", "嬉しさを抑えながら、後半はぐっと力を込める。"]
+  ],
+  "locked": [
+    ["司令官、私がロックされています！", "Commander, they’ve got a lock on me!", "私が、を強め、焦りを抑えて。"],
+    ["ロックされました！", "They’ve locked on to me!", "緊迫した短い報告。"],
+    ["えっ、私！？　ロックされてます！", "What, me?! They’ve locked on!", "驚いて、すぐに報告へ切り替える。"]
+  ],
+  "incoming": [
+    ["ミサイル接近！　私を追ってきます！", "Missile inbound! It’s coming after me!", "最初の言葉を強く、切迫した声で。"],
+    ["ミサイル、来ます！", "Missile incoming!", "一瞬で危険を伝える。"],
+    ["ミサイルです！　こっちに来る！", "A missile! It’s heading my way!", "息が上がり、最後は思わず叫ぶ。"]
+  ],
+  "empty": [
+    ["司令官、この兵装は使い切りました！", "Commander, I’m out of ammo for this weapon!", "はっきりと、少し悔しそうに。"],
+    ["残弾、ゼロ！", "Ammo zero!", "落ち着いて手短に。"],
+    ["あっ……今ので最後です！", "Oh… that was my last one!", "はっと気づき、少しだけ声が沈む。"]
+  ],
+  "takeoff": [
+    ["こちら吹雪、離陸しました！", "Fubuki here. I’m airborne!", "明るく、気持ちよく声を伸ばす。"],
+    ["吹雪、離陸！", "Fubuki, airborne!", "張りのある声で短く。"],
+    ["ふわっと浮きました！　この瞬間、好きです！", "There we go, up in the air! I love that feeling!", "ふわっと、をやわらかく。自然に笑みがこぼれる。"]
+  ],
+  "landed": [
+    ["司令官、吹雪、着陸しました！", "Commander, Fubuki’s back on the ground!", "肩の力が抜けて、ほっとした声で。"],
+    ["着陸しました！", "Touchdown!", "簡潔に報告する。"],
+    ["ふうっ、地面だ……足に力が入っちゃいました。", "Whew, solid ground… My legs were all tensed up.", "息をついて、ちょっと照れくさそうに。"]
+  ],
+  "gear_up": [
+    ["吹雪、脚を上げました！", "Fubuki, gear up!", "平常どおり、はっきり報告する。"],
+    ["脚、上げ！", "Gear up!", "短く、歯切れよく。"],
+    ["よし、脚を上げて……っと！", "Right, gear coming up… there!", "手順を口ずさむように、最後は軽く弾ませる。"]
+  ],
+  "fuel_low": [
+    ["司令官、こちらの燃料、残りわずかです。", "Commander, I’m running low on fuel.", "落ち着いて、真剣な声で。"],
+    ["燃料、残りわずか！", "Low fuel!", "明瞭かつ簡潔に。"],
+    ["司令官、そろそろ帰りませんか？　燃料が……。", "Commander, can we head back soon? My fuel…", "ためらいがちに切り出し、心配そうに。"]
+  ],
+  "high_g": [
+    ["くっ……！　まだ、ついていけます！", "Ngh… I can still keep up!", "息をこらえ、最後まで声を絞り出す。"],
+    ["ううっ、きつい……！", "Ugh, that’s rough…!", "歯を食いしばり、短く息を吐く。"],
+    ["んっ……！　体が、重いっ！", "Ngh… I can barely move!", "力がかかり、息が途切れがちになる。"]
+  ],
+  "terrain": [
+    ["高度低下！　地面が近いです！", "Losing altitude! Ground’s close!", "危険を察して、声を強める。"],
+    ["低すぎます！", "Too low!", "間を置かず鋭く。"],
+    ["わっ、もうこんなに低く！？", "Whoa, how’d I get this low?!", "はっとして、切迫した声で。"]
+  ],
+  "bank": [
+    ["急旋回ですね！　吹雪、ついていきます！", "Tight turn! I’m right with you!", "弾む声で、頼もしく。"],
+    ["旋回中です！", "In the turn!", "短く、落ち着いて。"],
+    ["わっ、空が横になっちゃった！", "Whoa, the sky’s gone sideways!", "びっくりして、少し楽しそうに。"]
+  ],
+  "dive": [
+    ["吹雪、急降下に入りました！", "Fubuki, in a dive!", "緊張を保って、明瞭に。"],
+    ["急降下中！", "Diving!", "端的に、声を張る。"],
+    ["ひゃっ！　お腹がふわっとしました！", "Eek! My stomach just did a little flip!", "一瞬ひるんでから、照れた笑い声を交える。"]
+  ],
+  "traffic": [
+    ["司令官、後ろから一機、近づいてきます！", "Commander, one aircraft closing from behind you!", "呼びかけて、方角と数をはっきり伝える。"],
+    ["後方、一機接近！", "One closing from behind!", "短く冷静な注意喚起。"],
+    ["司令官、後ろを見てください！　一機来ます！", "Commander, check your six! One coming up!", "急かすように、最後まで明瞭に。"]
+  ],
+  "leader_damage": [
+    ["司令官、そちらの機体に損傷が！　大丈夫ですか？", "Commander, your aircraft’s damaged! Are you all right?", "驚いて、後半は相手を心配する声で。"],
+    ["司令官機、損傷！", "Commander’s aircraft damaged!", "緊迫した報告を短く。"],
+    ["司令官っ！？　お怪我はありませんか？", "Commander?! Are you hurt?", "驚いて声が裏返り、返事を待つように。"]
+  ],
+  "leader_destroyed": [
+    ["司令官……？　司令官、応答してください！", "Commander…? Commander, please respond!", "一度小さく呼びかけ、二度目は必死に。"],
+    ["司令官っ！　聞こえますか！？", "Commander! Can you hear me?!", "返事を求め、声を張り上げる。"],
+    ["そんな……司令官！　返事をしてください！", "No… Commander! Please answer me!", "一瞬言葉を失ってから、震える声で呼びかける。"]
+  ],
+  "leader_fire": [
+    ["司令官、攻撃ですね！　後ろは任せてください！", "Going in, Commander? I’ll watch your back!", "状況を察し、きびきびと頼もしく。"],
+    ["司令官の攻撃、確認！", "Commander’s attack confirmed!", "手短に、明瞭に報告する。"],
+    ["いけっ！　……あっ、つい声が出ちゃいました。", "Go on! …Oh, did I say that out loud?", "思わず応援して、あとから照れて声を落とす。"]
+  ],
+  "leader_locked": [
+    ["司令官、そちらがロックされています！", "Commander, they’ve got a lock on you!", "そちら、を強めて急いで伝える。"],
+    ["司令官機にロック！", "Lock on the Commander’s aircraft!", "緊迫感を込めた短い警告。"],
+    ["司令官、気をつけて！　ロックされてますよ！", "Commander, watch out! They’ve locked on to you!", "相手を心配して、切迫した声で。"]
+  ],
+  "leader_incoming": [
+    ["司令官、ミサイルがそちらに向かってます！", "Commander, a missile’s heading your way!", "一刻を争う警告を強い声で。"],
+    ["司令官、ミサイルです！", "Commander, missile!", "短く、鋭く叫ぶ。"],
+    ["ミサイルです！　司令官、逃げてください！", "Missile! Commander, get clear!", "必死に呼びかけ、語尾を力強く。"]
+  ]
+}

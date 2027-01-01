@@ -2,7 +2,7 @@
 #wmRadioLaunch{background:transparent;min-height:35px;padding:0 12px}
 #wmRadioLaunch[data-active=true]{color:var(--mint);background:var(--teal);border-color:#226759}
 #wmRadioLaunch:hover:enabled{background:#213545}
-#wmRadio{width:min(424px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:22px 24px;border:1px solid var(--hi);border-radius:20px;background:var(--card);color:var(--text);box-shadow:0 22px 90px #0007}
+#wmRadio{width:min(464px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:22px 24px;border:1px solid var(--hi);border-radius:20px;background:var(--card);color:var(--text);box-shadow:0 22px 90px #0007}
 #wmRadio::backdrop{background:#040b1375;backdrop-filter:blur(3px)}
 #wmRadio h2{font-size:23px;letter-spacing:-.035em;outline:none}
 #wmRadio svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -27,6 +27,19 @@
 #wmRadio #wrMessage{margin-top:10px;overflow-wrap:anywhere}
 #wmRadio #wrError{color:var(--danger);margin-top:8px}
 #wmRadio #wrError:empty{display:none}
+#wmRadio #wrSignals{margin-top:14px;border-top:1px solid var(--edge);padding-top:13px}
+#wmRadio #wrSource{font-size:13px;color:var(--text);font-weight:600}
+#wmRadio #wrSource b{color:var(--gold);font:500 11px var(--mono)}
+#wmRadio #wrFeed{margin-top:4px}
+#wmRadio #wrTrace{margin-top:5px;font:11px/1.45 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+#wmRadio #wrStream{margin-top:7px;display:grid;gap:4px}
+#wmRadio #wrStream:empty,#wmRadio #wrTrace:empty{display:none}
+#wmRadio #wrStream div{display:flex;align-items:center;gap:16px;font-size:13px}
+#wmRadio #wrStream span{font:500 11px var(--mono);text-transform:uppercase;color:var(--mint);width:55px}
+#wmRadio #wrStream span[data-plane=leader]{color:var(--gold)}
+#wmRadio #wrMethods{margin-top:7px;font-size:12px;color:var(--muted)}
+#wmRadio #wrMethods summary{cursor:pointer}
+#wmRadio #wrMethods p{font:11px/1.5 var(--mono);padding-top:6px;overflow-wrap:anywhere}
 #wmRadio #wrSave{margin-top:16px;width:100%;color:#092620;background:var(--mint);border:none}
 #wmRadio #wrSave:hover:enabled{filter:brightness(1.08)}
 @media(max-width:860px){#wmRadioLaunch{padding:0 8px}}
@@ -43,7 +56,7 @@
   <h2 id="wrTitle" tabindex="-1" autofocus>Wingman radio</h2>
   <button id="wrClose" type="button" aria-label="Close radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
  </div>
- <p id="wrHelp">Each call plays its takes in shuffled order. You can preview them on this PC even with the radio off.</p>
+ <p id="wrHelp">Preview calls even with the radio off. Each call cycles through its available takes in shuffled order.</p>
  <fieldset id="wrControls" disabled>
   <label class="row wrSwitch">Enable in flight<input id="wrEnabled" type="checkbox" role="switch"></label>
   <label class="row" for="wrVolume">Volume<output id="wrLevel" for="wrVolume"></output></label>
@@ -53,9 +66,10 @@
     <span id="wrCount">Checking recordings…</span>
     <button id="wrRefresh" type="button">Refresh</button>
    </div>
-   <p id="wrHint" hidden>Drag your generated <code>Output\Takes</code> folder onto <code>IMPORT_VOICES.cmd</code>, then choose Refresh. Calls without recordings stay silent.</p>
+   <p id="wrHint" hidden>Drag your old Wingman folder or new <code>Output</code> onto <code>IMPORT_VOICES.cmd</code>, then refresh. Missing calls stay silent.</p>
    <div class="row wrPreview">
     <select id="wrEvent" aria-label="Call to preview">
+     <optgroup label="Formation">
      <option value="test">Radio check</option>
      <option value="join">Joining</option>
      <option value="formed">In formation</option>
@@ -66,12 +80,54 @@
      <option value="rejoin">Rejoining</option>
      <option value="pause">Pause</option>
      <option value="resume">Resume</option>
+     </optgroup>
+     <optgroup label="Weapons and damage">
+      <option value="damage">Aircraft damage</option>
+      <option value="destroyed">Aircraft lost</option>
+      <option value="guns">Gun burst</option>
+      <option value="missile">Missile launch</option>
+      <option value="rocket">Rocket launch</option>
+      <option value="bomb">Bomb release</option>
+      <option value="lock">Target locked</option>
+      <option value="locked">Lock warning</option>
+      <option value="incoming">Incoming missile</option>
+      <option value="empty">Weapon empty</option>
+     </optgroup>
+     <optgroup label="Flight">
+      <option value="takeoff">Takeoff</option>
+      <option value="landed">Touchdown</option>
+      <option value="gear_up">Gear up</option>
+      <option value="fuel_low">Low fuel</option>
+      <option value="high_g">High G</option>
+      <option value="terrain">Low and descending</option>
+      <option value="bank">Hard bank</option>
+      <option value="dive">Dive</option>
+      <option value="traffic">Traffic behind leader</option>
+     </optgroup>
+     <optgroup label="Leader">
+      <option value="leader_damage">Leader damaged</option>
+      <option value="leader_destroyed">Leader lost</option>
+      <option value="leader_fire">Leader firing</option>
+      <option value="leader_locked">Lock on leader</option>
+      <option value="leader_incoming">Missile at leader</option>
+     </optgroup>
     </select>
     <button id="wrTest" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8Z"/></svg>Preview</button>
    </div>
    <p id="wrMessage" role="status"></p>
   </div>
  </fieldset>
+ <section id="wrSignals" aria-label="Game events">
+  <div class="row" id="wrSource">Game events<b id="wrMode"></b></div>
+  <p id="wrFeed"></p>
+  <div id="wrStream"></div>
+  <p id="wrTrace"></p>
+  <details id="wrMethods" hidden>
+   <summary>Detected channels</summary>
+   <p id="wrCaps"></p>
+   <p>Available properties can stay silent on remote aircraft. Check the event list for actual activity.</p>
+  </details>
+ </section>
  <p id="wrError" role="alert"></p>
  <button id="wrSave" type="button" disabled>Save settings</button>
 </dialog>
@@ -115,8 +171,22 @@
    }
    if(!s.counts[select.value])select.value=options.find(({o})=>!o.disabled)?.o.value||'';
    select.disabled=!total;
-   el('Count').textContent=total+' / 30 takes';
-   el('Hint').hidden=total===30;
+   el('Count').textContent=total+' / '+(3*options.length)+' takes';
+   el('Hint').hidden=total===3*options.length;
+   const obs=s.observer||{};
+   el('Mode').textContent=obs.diagnostic?'RADIO TEST':'';
+   el('Feed').textContent=obs.message==='Observer idle.'?'Run RADIO_TEST.cmd for a manual flight with event logging.':obs.message;
+   el('Trace').textContent=obs.error||(obs.log?'runs/'+obs.log:'');
+   const caps=Object.entries(obs.capabilities||{});
+   el('Methods').hidden=!caps.length;
+   el('Caps').textContent=caps.map(([role,names])=>role.toUpperCase()+' · '+names.split(',').join(', ')).join('   /   ');
+   const rows=(obs.recent||[]).slice(0,4).map(([role,kind])=>{
+     const row=document.createElement('div'),badge=document.createElement('span');
+     badge.textContent=role;badge.dataset.plane=role;
+     const text=kind==='trigger'?'Trigger input only':options.find(({o})=>o.value===kind)?.name||kind;
+     row.append(badge,document.createTextNode(text));return row;
+   });
+   el('Stream').replaceChildren(...rows);
    const note=ready?s.message:'Windows audio is unavailable.';
    if(el('Message').textContent!==note)el('Message').textContent=note;
    controls();
@@ -149,7 +219,7 @@
      if(request===current){
        current=null;
        el('Controls').disabled=save.disabled=!loaded;
-       if(dialog.open)timer=setTimeout(()=>sync(),action==='test'?400:3000);
+       if(dialog.open)timer=setTimeout(()=>sync(),action==='test'?400:1200);
      }
    }
  }

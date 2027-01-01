@@ -1,4 +1,4 @@
-"""Wingman 3.8.1. Sport formation guidance in SimplePlanes 2.
+"""Wingman 3.9. Sport formation guidance in SimplePlanes 2.
 
 All inputs are game telemetry. The existing game-key scheduler, response checks,
 manual priority, link handling and target position remain authoritative.
@@ -383,7 +383,7 @@ def PrecisionFollower(base, *, precision=True, predictor=FORECAST):
             if self.rejoin:
                 recovery.append(f'Sport recovery | DROP BACK blend {self.rejoin.drop_frames} frames | '
                                 f'ALIGN preview {self.rejoin.align_frames} frames')
-            return [*super().summary(),f'Wingman 3.8.1 | Sport formation guidance | Turn forecast: {forecast}',
+            return [*super().summary(),f'Wingman 3.9 | Sport formation guidance | Turn forecast: {forecast}',
                     *recovery,*self.report]
 
     return TightFollower
@@ -421,7 +421,7 @@ def session_with_diagnostics(base):
             if assist and assist.frame!=m.frame.game:
                 assist=None
             self.pending[tap.axis].update(
-                controller_version='3.8.1',
+                controller_version='3.9',
                 precision_active=int(bool(servo)),
                 precision_axis=int(bool(servo and ((tap.axis=='pitch' and servo.pitch) or
                                                    (tap.axis=='roll' and servo.roll_sign)))),

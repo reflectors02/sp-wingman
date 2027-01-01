@@ -8,3 +8,8 @@ mac-account.txt
 voices/
 radio.json
 .radio-*.tmp
+
+Irodori/Output/
+Irodori/**/*.wav
+Irodori/**/Audition.html
+Irodori/.cache/

@@ -14,8 +14,8 @@ using BepInEx;
 using BepInEx.Unity.Mono;
 #endif
 
-[BepInPlugin("flightlab.wingman.accountroster", "Wingman Account Roster", "3.0.0")]
-public sealed class WingmanAccountRoster : BaseUnityPlugin
+[BepInPlugin("flightlab.wingman.accountroster", "Wingman Account Roster", "3.1.0")]
+public sealed partial class WingmanAccountRoster : BaseUnityPlugin
 {
     const string Network = "Assets.Scripts.Multiplayer.";
     static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
@@ -56,7 +56,7 @@ public sealed class WingmanAccountRoster : BaseUnityPlugin
                 PropertyInfo prop = type.GetProperty(key,flags);
                 member = prop;
                 if (prop == null) {
-                    if (oldField) member = type.GetField(key,flags);
+                    if (oldField || signalFields.Contains(key)) member = type.GetField(key,flags);
                 } else if (prop.GetGetMethod(oldField) == null || prop.GetIndexParameters().Length != 0)
                     member = null;
                 map.Add(key,member);
@@ -187,7 +187,7 @@ public sealed class WingmanAccountRoster : BaseUnityPlugin
     {
         public Component link, craft;
         public object scene;
-        public int number;
+        public int number, ticketId;
         public string role;
     }
 
@@ -283,7 +283,8 @@ public sealed class WingmanAccountRoster : BaseUnityPlugin
             if (match.steam!=0UL && accountOwners[match.steam]==1)
                 fields[17]=AccountKey(match.steam);
         }
-        fields[0]=AircraftNumber(plane,fields[17]).ToString(Inv);
+        plane.ticketId=AircraftNumber(plane,fields[17]);
+        fields[0]=plane.ticketId.ToString(Inv);
         if (plane.role=="local") {
             object controls=Read(ac,"Controls");
             fields[9]=Num(ac,"Altitude"); fields[10]=Num(ac,"PitchAngle");
@@ -309,6 +310,7 @@ public sealed class WingmanAccountRoster : BaseUnityPlugin
 
     void Publish(float now)
     {
+        signalFrame=-1f; // A failed or oversized frame cannot authorize observations.
         SampleObjects();
         StringBuilder rows = new StringBuilder();
         int published=0;
@@ -326,6 +328,7 @@ public sealed class WingmanAccountRoster : BaseUnityPlugin
            .Append("|").Append(published.ToString(Inv)).Append("|")
            .Append((links.Count-published).ToString(Inv)).Append(rows.ToString());
         Send(msg.ToString());
+        signalFrame=now;
     }
 
     void Awake()
@@ -333,11 +336,13 @@ public sealed class WingmanAccountRoster : BaseUnityPlugin
         try {
             socket=new UdpClient(new IPEndPoint(IPAddress.Loopback,5578));
             socket.Client.Blocking=false;
-            Logger.LogInfo("Wingman Account Roster ready on loopback UDP 5578 (3.0.0)");
+            Logger.LogInfo("Wingman Account Roster ready on loopback UDP 5578 (3.1.0)");
         } catch (Exception ex) {
             Logger.LogWarning("Account roster failed to open UDP 5578. "+ex.GetType().Name);
             OnDestroy();
+            return;
         }
+        OpenSignals();
     }
 
     void LateUpdate()
@@ -383,11 +388,12 @@ public sealed class WingmanAccountRoster : BaseUnityPlugin
                 Logger.LogWarning("Account roster sample failed. "+ex.GetType().Name);
                 try { Status(now,"ERROR"); } catch (Exception) { peer=null; }
             }
-        }
+        } finally { PollSignals(now); }
     }
 
     void OnDestroy()
     {
+        CloseSignals();
         if (socket!=null) socket.Close();
         socket=null;
         players.Clear(); links.Clear(); keys.Clear(); ClearFrame();

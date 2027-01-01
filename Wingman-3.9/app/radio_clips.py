@@ -5,8 +5,9 @@ import random
 import stat
 import struct
 import wave
+from radio_signals import EXTRA
 
-EVENTS = ('test', 'join', 'formed', 'left', 'right', 'trail', 'lost', 'rejoin', 'pause', 'resume')
+EVENTS = ('test', 'join', 'formed', 'left', 'right', 'trail', 'lost', 'rejoin', 'pause', 'resume') + EXTRA
 TAKES = ('A', 'B', 'C')
 # wave can also raise RuntimeError when a chunk extends beyond the RIFF file.
 BAD_CLIP = (OSError, ValueError, EOFError, RuntimeError, struct.error, wave.Error)

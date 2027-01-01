@@ -82,6 +82,8 @@ def run(folder):
             assert b'Remember Mac' in request('GET')[1]
             state=json.loads(request('GET','state')[1])
             assert len(state['roster']['pairing']['candidates'])==2
+            assert ui.radio_frame.binding == (EPOCH,6,0)
+            assert 'radio_frame' not in state
             assert request('POST','control',json.dumps(dict(req,id=True)))[0]==400
             assert request('POST','control',json.dumps(req))[0]==200
             ui.poll(a,1.56)
@@ -89,8 +91,14 @@ def run(folder):
             ui.close()
     assert r.path.read_text().strip()==MAC and r.auto
     assert feed(r,40)[0][0].leader_id==4
+    with patch.object(acc.time,'monotonic',return_value=1.60):
+        ui.publish(a)
+        assert ui.radio_frame.binding == (EPOCH,6,4)
     assert feed(r,41,remote_name='Renamed')[0][0].leader_id==4
     assert not feed(r,42,account=OTHER) and r.selected is None
+    with patch.object(acc.time,'monotonic',return_value=1.68):
+        ui.publish(a)
+        assert ui.radio_frame is None or ui.radio_frame.leader==0
     for i in range(43,62):
         assert not feed(r,i,mac=8,extra=MAC)
     assert not r.snapshot(2.44)['pairing']['candidates']
@@ -234,7 +242,7 @@ def exercise(controller,desktop,accounts):
         stopped,_,_=make(data)
         with contextlib.redirect_stdout(io.StringIO()):
             stopped.save(data)
-        assert next(data.glob('activation-*.txt')).read_text(encoding='utf-8').startswith('Wingman 3.8.1 / ')
+        assert next(data.glob('activation-*.txt')).read_text(encoding='utf-8').startswith('Wingman 3.9 / ')
         for name in ['swap','gap','duplicate','direct','preview','pause','position']:
             with contextlib.redirect_stdout(io.StringIO()):
                 a=flight(data,name)
@@ -259,11 +267,11 @@ def exercise(controller,desktop,accounts):
                     saved=Path(str(stem)+end)
                     assert saved.is_file() and saved.stat().st_size>0,(end,output.getvalue())
                 summary=stem.with_suffix('.txt').read_text(encoding='utf-8')
-                assert summary.startswith('Wingman 3.8.1 / ')
+                assert summary.startswith('Wingman 3.9 / ')
                 assert 'Sport after first join' in summary and 'Sport on target' in summary
                 with Path(str(stem)+'-inputs.csv').open(encoding='utf8',newline='') as file:
                     events=list(csv.DictReader(file))
-                assert events and all(row['controller_version']=='3.8.1' for row in events)
+                assert events and all(row['controller_version']=='3.9' for row in events)
                 assert 'Sport recovery | DROP BACK blend' in summary
                 assert 'Sport lookahead | spacing' in summary
                 assert all({'projected_spacing_m','spacing_pressure','power_advance_kmh',
@@ -273,6 +281,6 @@ def exercise(controller,desktop,accounts):
                 assert any(row['precision_active']=='1' and row['forecast_dps'] for row in events)
                 assert any(row['precision_axis']=='1' for row in events)
                 replay=reports[-1].read_text(encoding='utf-8')
-                assert 'Wingman 3.8.1' in replay and 'WINGMAN / 3.8.1<' in replay
+                assert 'Wingman 3.9' in replay and 'WINGMAN / 3.9<' in replay
         print('Passed simulated pairing, signal hold, rejoin, pause, F9 and six-file archive in runs.')
         print('Passed custom position restore, panel projection, CSV fields and replay labels.')
