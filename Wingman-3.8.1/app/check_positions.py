@@ -1,4 +1,4 @@
-"""Offline checks for the 3.8 editor, requested positions and rejoin geometry."""
+"""Offline checks for the 3.8.1 editor, requested positions and rejoin geometry."""
 from dataclasses import replace
 from math import cos, hypot, isclose, radians, sin
 from types import SimpleNamespace

@@ -132,6 +132,12 @@ class SportServo:
                 gain = min(gain, max(18.0, h.turn_route.rollout.gain))
             effort = abs(demand) / gain
             length = min(1.20, max(0.042, 0.92 * max(sqrt(effort / 5.0), effort)))
+            # Short pulses can carry the aircraft past level, prompting
+            # another pulse in the opposite direction at the next release.
+            assist = getattr(getattr(h, "turn_route", None), "assist", None)
+            if assist and assist.frame == s.game and assist.settle and abs(demand) < 6.:
+                fade = assist.settle * min(1., (6. - abs(demand)) / 2.)
+                length = max(.042, length * (1. - .28 * fade))
             self.roll_sign = sign
             h.roll_response.start(s, h.roll_rate, sign, length)
             h.due["roll"] = t + length + 0.16
@@ -147,10 +153,11 @@ class SportServo:
         # Command the component of the desired acceleration aligned with
         # lift now, not lift at the eventual target bank.
         desired = lateral * sin(bank) + up * cos(bank)
+        assist = getattr(getattr(h, "turn_route", None), "assist", None)
+        fresh = assist and assist.frame == s.game
         if s.bank * g.turn < 0.0 and abs(g.turn) > 4.0 and abs(s.bank) < 55.0:
             limit = max(5.0, up / max(0.60, cos(bank)))
-            assist = getattr(getattr(h, "turn_route", None), "assist", None)
-            if assist and assist.frame == s.game:
+            if fresh:
                 limit += 8.0 * assist.lift
             desired = min(desired, limit)
         if abs(s.bank) > 50.0 and s.bank * g.turn < 0.0:
@@ -169,14 +176,20 @@ class SportServo:
         length = 0.0
         if abs(duty) > 0.035:
             # Triangular axis for short taps, trapezoidal for sustained pulls.
+            # Once nearly level after an outside turn, distribute the
+            # same small upward effort over shorter pulses. Preserve the
+            # minimum release interval and all urgent height corrections.
+            interval = 0.44
+            if fresh and sign > 0 and abs(g.climb - h.filtered_vy) < 5.:
+                interval -= 0.08 * assist.settle
             effort = min(0.87, abs(duty))
-            length = min(1.2, max(0.045, sqrt(effort * 0.44 / 5.0), 0.20 * effort / (1.0 - effort)))
+            length = min(1.2, max(0.045, sqrt(effort * interval / 5.0), 0.20 * effort / (1.0 - effort)))
             if sign < 0:
                 # A straight dive can use more W. In a bank this same input
                 # unloads the turn, so keep it short and re-evaluate.
                 straight = abs(g.turn) < 3.0 and abs(s.bank) < 30.0
                 length = min(0.27 if straight else 0.145, length)
-            h.due["pitch"] = t + max(0.44, length + 0.20)
+            h.due["pitch"] = t + max(interval, length + 0.20)
             h.pitch_demand = desired - 5.15
             self.pitch = self.keep = sign
         replace_axis(taps, Tap("pitch", sign, length))

@@ -234,7 +234,7 @@ def exercise(controller,desktop,accounts):
         stopped,_,_=make(data)
         with contextlib.redirect_stdout(io.StringIO()):
             stopped.save(data)
-        assert next(data.glob('activation-*.txt')).read_text(encoding='utf-8').startswith('Wingman 3.8 / ')
+        assert next(data.glob('activation-*.txt')).read_text(encoding='utf-8').startswith('Wingman 3.8.1 / ')
         for name in ['swap','gap','duplicate','direct','preview','pause','position']:
             with contextlib.redirect_stdout(io.StringIO()):
                 a=flight(data,name)
@@ -259,19 +259,20 @@ def exercise(controller,desktop,accounts):
                     saved=Path(str(stem)+end)
                     assert saved.is_file() and saved.stat().st_size>0,(end,output.getvalue())
                 summary=stem.with_suffix('.txt').read_text(encoding='utf-8')
-                assert summary.startswith('Wingman 3.8 / ')
+                assert summary.startswith('Wingman 3.8.1 / ')
                 assert 'Sport after first join' in summary and 'Sport on target' in summary
                 with Path(str(stem)+'-inputs.csv').open(encoding='utf8',newline='') as file:
                     events=list(csv.DictReader(file))
-                assert events and all(row['controller_version']=='3.8' for row in events)
+                assert events and all(row['controller_version']=='3.8.1' for row in events)
                 assert 'Sport recovery | DROP BACK blend' in summary
                 assert 'Sport lookahead | spacing' in summary
                 assert all({'projected_spacing_m','spacing_pressure','power_advance_kmh',
-                            'pullout_advance_mps','inside_reserve_kmh'}<=row.keys() for row in events)
+                            'pullout_advance_mps','inside_reserve_kmh','outside_entry_deg','outside_lift_fraction',
+                            'reserve_kmh','capture_trim_kmh','settling_fraction'}<=row.keys() for row in events)
                 assert all('drop_blend_deg' in row and 'align_preview_dps' in row for row in events)
                 assert any(row['precision_active']=='1' and row['forecast_dps'] for row in events)
                 assert any(row['precision_axis']=='1' for row in events)
                 replay=reports[-1].read_text(encoding='utf-8')
-                assert 'Wingman 3.8' in replay and 'WINGMAN / 3.8<' in replay
+                assert 'Wingman 3.8.1' in replay and 'WINGMAN / 3.8.1<' in replay
         print('Passed simulated pairing, signal hold, rejoin, pause, F9 and six-file archive in runs.')
         print('Passed custom position restore, panel projection, CSV fields and replay labels.')

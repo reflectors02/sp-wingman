@@ -1,4 +1,4 @@
-"""Restore a missing 3.8 controller without adopting or modifying older releases."""
+"""Restore a missing 3.8.1 controller without adopting or modifying older releases."""
 import re
 import shutil
 import subprocess
@@ -22,26 +22,26 @@ def populate(stage, source):
     # the installed controller. The archive is a self-contained fallback for
     # a fresh checkout where the local controller directory is ignored.
     if source is None:
-        print('Installing the bundled Wingman 3.8 controller and 3D panel.', flush=True)
+        print('Installing the bundled Wingman 3.8.1 controller and 3D panel.', flush=True)
         with ZipFile(APP/'standard.zip') as archive:
             names = archive.namelist()
             if set(names) != REQUIRED or len(names) != len(REQUIRED):
-                raise ValueError('Incomplete 3.8 archive. Extract a fresh copy of Wingman 3.8.')
+                raise ValueError('Incomplete 3.8.1 archive. Extract a fresh copy of Wingman 3.8.1.')
             for name in names:
                 (stage/name).write_bytes(archive.read(name))
         return
-    print('Checking the supplied Wingman 3.8 controller in', source, flush=True)
+    print('Checking the supplied Wingman 3.8.1 controller in', source, flush=True)
     if not source.is_dir() or source.resolve()!=source.absolute():
         raise ValueError('Choose an existing controller directory without redirects.')
     if not all((source/name).is_file() for name in REQUIRED):
-        raise ValueError('Incomplete controller. Run CHECK.cmd without an argument to use the bundled 3.8 files.')
+        raise ValueError('Incomplete controller. Run CHECK.cmd without an argument to use the bundled 3.8.1 files.')
     for name in REQUIRED:
         f=source/name
         if f.is_symlink() or f.resolve().parent!=source:
             raise ValueError('Cannot import a redirected file. '+str(f))
         shutil.copyfile(f, stage/name)
     if 'def from_request(' not in (stage/'formation.py').read_text(encoding='utf-8-sig'):
-        raise ValueError('The supplied controller lacks 3D positions. Run CHECK.cmd alone to use the 3.8 files.')
+        raise ValueError('The supplied controller lacks 3D positions. Run CHECK.cmd alone to use the 3.8.1 files.')
 
 
 def copy_preference():

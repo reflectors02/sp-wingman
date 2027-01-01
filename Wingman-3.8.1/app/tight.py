@@ -1,4 +1,4 @@
-"""Wingman 3.8. Sport formation guidance in SimplePlanes 2.
+"""Wingman 3.8.1. Sport formation guidance in SimplePlanes 2.
 
 All inputs are game telemetry. The existing game-key scheduler, response checks,
 manual priority, link handling and target position remain authoritative.
@@ -276,6 +276,8 @@ def PrecisionFollower(base, *, precision=True, predictor=FORECAST):
                 fresh.assist.power_frames=self.assist.power_frames
                 fresh.assist.exit_frames=self.assist.exit_frames
                 fresh.assist.inside_frames=self.assist.inside_frames
+                fresh.assist.entry_frames=self.assist.entry_frames
+                fresh.assist.reserve_frames=self.assist.reserve_frames
             return fresh
 
         def update_guidance(self,s,obs,nav):
@@ -376,10 +378,12 @@ def PrecisionFollower(base, *, precision=True, predictor=FORECAST):
                 recovery.append(f'Sport lookahead | spacing {a.cross_frames} frames | '
                                 f'power {a.power_frames} frames | pullout {a.exit_frames} frames | '
                                 f'inside speed {a.inside_frames} frames')
+                recovery.append(f'Sport outside entry | roll or lift {a.entry_frames} frames | '
+                                f'power reserve {a.reserve_frames} frames')
             if self.rejoin:
                 recovery.append(f'Sport recovery | DROP BACK blend {self.rejoin.drop_frames} frames | '
                                 f'ALIGN preview {self.rejoin.align_frames} frames')
-            return [*super().summary(),f'Wingman 3.8 | Sport formation guidance | Turn forecast: {forecast}',
+            return [*super().summary(),f'Wingman 3.8.1 | Sport formation guidance | Turn forecast: {forecast}',
                     *recovery,*self.report]
 
     return TightFollower
@@ -417,7 +421,7 @@ def session_with_diagnostics(base):
             if assist and assist.frame!=m.frame.game:
                 assist=None
             self.pending[tap.axis].update(
-                controller_version='3.8',
+                controller_version='3.8.1',
                 precision_active=int(bool(servo)),
                 precision_axis=int(bool(servo and ((tap.axis=='pitch' and servo.pitch) or
                                                    (tap.axis=='roll' and servo.roll_sign)))),
@@ -445,6 +449,11 @@ def session_with_diagnostics(base):
                 entry_extra_ms=round(1000.*c.extra_roll,2) if active and tap.axis=='roll' else '',
                 drop_blend_deg=round(recovery.heading_delta,3) if recovery else '',
                 align_preview_dps=round(recovery.rate_delta,3) if recovery else '',
+                outside_entry_deg=round(assist.entry_bank,3) if assist else '',
+                outside_lift_fraction=round(assist.entry_lift,3) if assist else '',
+                reserve_kmh=round(3.6*assist.reserve,3) if assist else '',
+                capture_trim_kmh=round(3.6*assist.capture,3) if assist else '',
+                settling_fraction=round(assist.settle,3) if assist else '',
                 projected_spacing_m=round(assist.projected,2) if assist and assist.projected is not None else '',
                 spacing_pressure=round(assist.pressure,3) if assist else '',
                 power_advance_kmh=round(3.6*assist.boost,2) if assist else '',

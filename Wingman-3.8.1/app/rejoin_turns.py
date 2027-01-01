@@ -214,5 +214,3 @@ class Rejoin:
         self.preview_time = self.frame
         self.align_frames += 1
         return nav._replace(slot_turn_dps=nav.slot_turn_dps + self.rate_delta)
-
-

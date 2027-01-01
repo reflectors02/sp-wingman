@@ -27,7 +27,7 @@ def load(root):
     if pilot.CONTROLLER_ROOT!=root:
         raise ValueError('The controller is using the wrong path.')
     if not hasattr(pilot.Formation, 'from_request') or 'lift_m' not in pilot.Sample._fields:
-        raise ValueError('This controller lacks 3D positions. Extract Wingman 3.8 into its own folder.')
+        raise ValueError('This controller lacks 3D positions. Extract Wingman 3.8.1 into its own folder.')
     tight.install(pilot)
     html=(root/'panel.html').read_text(encoding='utf8')
     original=panel.Panel
@@ -42,12 +42,13 @@ def check(root):
         raise ValueError('Enable Python assertions for the offline checks.')
     pilot,panel,accounts=load(root)
     import check_tight,check_remote,check_pairing,check_formation,check_rejoin,check_positions
-    import check_lookahead,check_radio,check_radio_events
+    import check_lookahead,check_entry,check_radio,check_radio_events
     check_tight.run(pilot)
     check_formation.run(pilot)
     check_rejoin.run(pilot)
     check_positions.run(pilot,panel)
     check_lookahead.run()
+    check_entry.run()
     check_radio_events.run()
     check_radio.run()
     check_remote.test_adapters()
@@ -60,7 +61,7 @@ def main():
     parser.add_argument('mode',choices=['check','preview','live'])
     parser.add_argument('source',nargs='?',type=Path)
     args=parser.parse_args()
-    print('Wingman 3.8 Experimental   /   SimplePlanes 2',flush=True)
+    print('Wingman 3.8.1 Experimental   /   SimplePlanes 2',flush=True)
     print('Sport turn forecast:',tight.FORECAST.__name__,flush=True)
     if args.source and args.mode!='check':
         raise ValueError('Only CHECK.cmd accepts an import folder on first use.')
@@ -81,7 +82,7 @@ def main():
     print('Pairing   ',PAIRING)
     print('Flight logs',RUNS,flush=True)
     if args.mode=='check':
-        print('Wingman 3.8 checks passed. No game keys sent.')
+        print('Wingman 3.8.1 checks passed. No game keys sent.')
         return
     if os.name!='nt':
         raise ValueError('Run the game connection on Windows.')
@@ -96,4 +97,4 @@ if __name__=='__main__':
     try:
         main()
     except (AttributeError,ValueError,TypeError,ImportError,OSError,SyntaxError) as exc:
-        raise SystemExit('Wingman 3.8 stopped. '+str(exc))
+        raise SystemExit('Wingman 3.8.1 stopped. '+str(exc))
