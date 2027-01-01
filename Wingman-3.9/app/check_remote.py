@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import tempfile
 from urllib.parse import urlsplit
+from zipfile import ZipFile
 import networks
 import phone_qr
 
@@ -66,6 +67,12 @@ def http(url,payload=None,auth='',override=None):
         c.close()
 
 def check(base,pilot,panel,acc):
+    app=Path(__file__).resolve().parent
+    source=(app/'panel.html').read_text(encoding='utf-8')
+    with ZipFile(app/'standard.zip') as bundle:
+        packaged=bundle.read('panel.html').decode('utf-8').replace('\r\n','\n')
+    assert source==packaged, 'The offline panel and standard.zip are out of sync.'
+    assert (app/'pairing.html').read_text(encoding='utf-8').strip() in source
     with tempfile.TemporaryDirectory() as td:
         folder=Path(td)
         s=pilot.Session(Keys(),pilot.profile()[0],False)

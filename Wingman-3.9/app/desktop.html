@@ -1,27 +1,18 @@
 <style>
-#wmPhoneLaunch{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;min-width:36px;padding:0 12px;border:1px solid var(--edge,#859b8c70);background:transparent;color:inherit;font:550 13px/1.2 "Segoe UI",system-ui,sans-serif;border-radius:9px;white-space:nowrap}
-#wmPhoneLaunch[data-active=true]{background:#65e1c515;border-color:#226759}
-#wmPhoneLaunch:hover:enabled{background:#708b7729}
-#wmPhoneLaunch svg{width:17px;height:17px;flex:none}
-header.wmHasPhone{gap:16px;flex-wrap:wrap}
-@media(max-width:860px){header.wmHasPhone{gap:9px}#wmPhoneLaunch{padding:0 8px}}
-@media(max-width:680px){.wmHasPhone .tools{width:100%}.wmHasPhone .tools button{flex:1}}
-@media(max-width:520px){#wmPhoneLaunch span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}#wmPhoneLaunch{min-height:38px}}
-header.wmHasPhone #tag{margin-inline-start:auto}
-#wmPhoneDialog{color-scheme:light;--paper:#edf0e9;--ink:#192d24;--sub:#475d52;--line:#c7d1c8;--accent:#225a44;--tint:#d9e6dc;--warn:#9b4739;--primary:#245a45;--inverse:#fafbf5;box-sizing:border-box;position:fixed;inset:0;width:min(410px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:23px 24px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 22px 90px #061c1542;text-align:left;font:14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#wmPhoneDialog.wmDark{color-scheme:dark;--paper:#111b26;--ink:#f1f6fa;--sub:#a4b7c8;--line:#2d4356;--accent:#65e1c5;--tint:#173a3b;--warn:#ffa6a3;--primary:#65e1c5;--inverse:#092620}
-#wmPhoneDialog::backdrop{background:rgba(18,32,24,.42);backdrop-filter:blur(3px)}
+#wmPhoneDialog{color-scheme:light;--paper:#edf0e9;--ink:#192d24;--sub:#475d52;--line:#c7d1c8;--accent:#225a44;--tint:#d9e6dc;--warn:#9b4739;--primary:#245a45;--inverse:#fafbf5;box-sizing:border-box;position:fixed;inset:0;width:min(410px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;margin:auto;padding:23px 24px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px;box-shadow:0 22px 90px #061c1542;text-align:left;font:14px/1.5 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+#wmPhoneDialog.wmDark{color-scheme:dark;--paper:var(--card);--ink:var(--text);--sub:var(--muted);--line:#47494d;--accent:#ff743b;--tint:var(--well);--warn:var(--danger);--primary:var(--accent);--inverse:#191411}
+#wmPhoneDialog::backdrop{background:rgba(6,7,8,.65);backdrop-filter:blur(3px)}
 #wmPhoneDialog [hidden],#wmPhoneLaunch[hidden],#wmPhoneDialog:not([open]){display:none!important}
 #wmPhoneDialog *{box-sizing:border-box}
 #wmPhoneDialog .wmTop,#wmPhoneDialog .wmActions,#wmPhoneDialog .wmLine,#wmPhoneDialog .wmCopy{display:flex;align-items:center;gap:10px}
 #wmPhoneDialog .wmTop{justify-content:space-between;color:var(--accent);margin-bottom:10px}
 #wmPhoneDialog .wmTop strong{display:flex;align-items:center;gap:8px;font:600 11px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}
 #wmPhoneDialog .wmTop svg{width:20px;height:20px}
-#wmPhoneDialog h2{color:inherit;margin:0 0 5px;padding:0;font:600 23px/1.22 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.035em;outline:none}
+#wmPhoneDialog h2{color:inherit;margin:0 0 5px;padding:0;font:600 23px/1.22 "Segoe UI Variable Display","Segoe UI",Arial,sans-serif;letter-spacing:-.035em;outline:none}
 #wmPhoneDialog p{margin:0;color:var(--sub);font:inherit;overflow-wrap:anywhere}
-#wmPhoneDialog .wmLine{margin-top:16px;background:var(--tint);border-radius:10px;padding:12px;justify-content:space-between;font-size:13px;flex-wrap:wrap;overflow-wrap:anywhere}
+#wmPhoneDialog .wmLine{margin-top:16px;background:var(--tint);border-radius:5px;padding:12px;justify-content:space-between;font-size:13px;flex-wrap:wrap;overflow-wrap:anywhere}
 #wmPhoneDialog .wmLine b{color:var(--accent);font-weight:600;min-width:0}
-#wmPhoneDialog button,#wmPhoneDialog input,#wmPhoneDialog select{min-height:40px;height:auto;border-radius:9px;color:var(--ink);background:transparent;border:1px solid var(--line);font:550 13px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;padding:0 12px;min-width:0;margin:0;cursor:pointer}
+#wmPhoneDialog button,#wmPhoneDialog input,#wmPhoneDialog select{min-height:40px;height:auto;border-radius:5px;color:var(--ink);background:transparent;border:1px solid var(--line);font:550 13px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:normal;padding:0 12px;min-width:0;margin:0;cursor:pointer}
 #wmPhoneDialog button:hover:enabled{background:var(--tint)}
 #wmPhoneDialog #wmPhoneDismiss{display:grid;place-items:center;width:34px;min-height:34px;padding:0;margin:-5px -5px -5px 0;border:0;color:var(--sub)}
 #wmPhoneDialog #wmPhoneIp{width:100%;padding:0 8px;background:var(--paper)}
@@ -39,11 +30,8 @@ header.wmHasPhone #tag{margin-inline-start:auto}
 #wmPhoneDialog #wmPhoneEnable:hover:enabled{filter:brightness(1.08)}
 #wmPhoneDialog #wmPhoneOff{color:var(--warn)}
 #wmPhoneDialog button:disabled{opacity:.52;cursor:default}
-#wmPhoneLaunch:focus-visible,#wmPhoneDialog :is(button,a,summary,input,select):focus-visible{outline:2px solid #599e80;outline-offset:3px}
+#wmPhoneLaunch:focus-visible,#wmPhoneDialog :is(button,a,summary,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:540px){
- header.wmHasPhone{gap:7px}
- #wmPhoneLaunch{padding:0}
- #wmPhoneLaunch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  #wmPhoneDialog{padding:18px}
 }
 @media(max-height:650px){
@@ -53,7 +41,7 @@ header.wmHasPhone #tag{margin-inline-start:auto}
  #wmPhoneDialog .wmActions,#wmPhoneDialog #wmPhoneWarning{margin-top:10px}
 }
 </style>
-<button id="wmPhoneLaunch" type="button" aria-label="Connect phone" hidden aria-haspopup="dialog" aria-controls="wmPhoneDialog">
+<button id="wmPhoneLaunch" class="utility" type="button" aria-label="Connect phone" hidden aria-haspopup="dialog" aria-controls="wmPhoneDialog">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="5.7" y="1.8" width="12.6" height="20.4" rx="3"/><path d="M10.5 18.8h3"/></svg>
  <span>Connect phone</span>
 </button>
@@ -96,7 +84,8 @@ header.wmHasPhone #tag{margin-inline-start:auto}
  const network=part('Network'),ip=part('Ip'),code=part('Code'),qr=part('Qr'),manual=part('Manual');
  const enable=part('Enable'),renew=part('Renew'),off=part('Off'),link=part('Link'),copy=part('Copy');
  if(location.hostname!=='127.0.0.1'||location.protocol!=='http:'||!tag||!dialog.showModal)return;
- tag.insertAdjacentElement('afterend',launch);
+ const aircraft=document.getElementById('aircraftList');
+ (aircraft?.parentElement===tag.parentElement?aircraft:tag).insertAdjacentElement('afterend',launch);
  tag.closest('header')?.classList.add('wmHasPhone');
  launch.hidden=false;
  let busy=false,active=false,paired=false,networks='',drawing='',deadline=0,timer,expiry,copyTimer;

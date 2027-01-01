@@ -1,9 +1,6 @@
 <style>
-#wmRadioLaunch{background:transparent;min-height:35px;padding:0 12px}
-#wmRadioLaunch[data-active=true]{color:var(--mint);background:var(--teal);border-color:#226759}
-#wmRadioLaunch:hover:enabled{background:#213545}
-#wmRadio{width:min(464px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:22px 24px;border:1px solid var(--hi);border-radius:20px;background:var(--card);color:var(--text);box-shadow:0 22px 90px #0007}
-#wmRadio::backdrop{background:#040b1375;backdrop-filter:blur(3px)}
+#wmRadio{font-family:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;width:min(464px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:22px 24px;border:1px solid var(--hi);border-radius:9px;background:var(--card);color:var(--text);box-shadow:0 22px 90px #0007}
+#wmRadio::backdrop{background:#060708aa;backdrop-filter:blur(3px)}
 #wmRadio h2{font-size:23px;letter-spacing:-.035em;outline:none}
 #wmRadio svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #wmRadio button{min-height:40px}
@@ -12,18 +9,18 @@
 #wmRadio #wrControls{padding:0;border:none;margin:16px 0 0;min-width:0}
 #wmRadio label{font-weight:550;cursor:pointer}
 #wmRadio .wrSwitch{border-top:1px solid var(--edge);padding-top:16px;margin-bottom:12px}
-#wmRadio #wrEnabled{appearance:none;width:38px;height:22px;border:1px solid #647b8d;background:#34495c;border-radius:12px;margin:0;padding:3px;cursor:pointer}
+#wmRadio #wrEnabled{appearance:none;width:38px;height:22px;border:1px solid #66696e;background:#414449;border-radius:12px;margin:0;padding:3px;cursor:pointer}
 #wmRadio #wrEnabled:before{content:"";display:block;border-radius:50%;width:14px;height:14px;background:var(--text)}
-#wmRadio #wrEnabled:checked{background:var(--mint);border-color:var(--mint)}
+#wmRadio #wrEnabled:checked{background:var(--accent);border-color:var(--accent)}
 #wmRadio #wrEnabled:checked:before{transform:translateX(16px);background:var(--back)}
-#wmRadio output,#wmRadio #wrCount{font:500 13px var(--mono);color:var(--mint)}
+#wmRadio output,#wmRadio #wrCount{font:500 13px var(--mono);color:var(--accent)}
 #wmRadio #wrVolume{--lo:0%;margin:6px 0 14px}
-#wmRadio .wrPack{background:var(--well);border:1px solid var(--edge);border-radius:12px;padding:10px 14px 14px}
+#wmRadio .wrPack{background:var(--well);border:1px solid var(--edge);border-radius:5px;padding:10px 14px 14px}
 #wmRadio #wrRefresh{min-height:32px;font-size:12px;padding:0 8px}
 #wmRadio #wrHint{margin-top:8px;overflow-wrap:anywhere}
 #wmRadio code{font:12px var(--mono);color:var(--text)}
 #wmRadio .wrPreview{margin-top:12px;gap:8px}
-#wmRadio select{flex:1;width:0;min-width:0;font-size:13px;height:40px;background:var(--card);border:1px solid var(--hi);border-radius:9px;padding:0 6px}
+#wmRadio select{flex:1;width:0;min-width:0;font-size:13px;height:40px;background:var(--card);border:1px solid var(--hi);border-radius:5px;padding:0 6px}
 #wmRadio #wrMessage{margin-top:10px;overflow-wrap:anywhere}
 #wmRadio #wrError{color:var(--danger);margin-top:8px}
 #wmRadio #wrError:empty{display:none}
@@ -35,19 +32,19 @@
 #wmRadio #wrStream{margin-top:7px;display:grid;gap:4px}
 #wmRadio #wrStream:empty,#wmRadio #wrTrace:empty{display:none}
 #wmRadio #wrStream div{display:flex;align-items:center;gap:16px;font-size:13px}
-#wmRadio #wrStream span{font:500 11px var(--mono);text-transform:uppercase;color:var(--mint);width:55px}
-#wmRadio #wrStream span[data-plane=leader]{color:var(--gold)}
+#wmRadio #wrStream span{font:500 11px var(--mono);text-transform:uppercase;color:var(--signal);width:55px}
+#wmRadio #wrStream span[data-plane=leader]{color:var(--text)}
 #wmRadio #wrMethods{margin-top:7px;font-size:12px;color:var(--muted)}
 #wmRadio #wrMethods summary{cursor:pointer}
 #wmRadio #wrMethods p{font:11px/1.5 var(--mono);padding-top:6px;overflow-wrap:anywhere}
-#wmRadio #wrSave{margin-top:16px;width:100%;color:#092620;background:var(--mint);border:none}
+#wmRadio #wrSave{margin-top:16px;width:100%;color:#191411;background:var(--accent);border:none}
 #wmRadio #wrSave:hover:enabled{filter:brightness(1.08)}
 @media(max-width:860px){#wmRadioLaunch{padding:0 8px}}
 @media(max-width:540px){#wmRadioLaunch{min-height:38px;padding:0}#wmRadioLaunch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:420px),(max-height:610px){#wmRadio{padding:15px}#wmRadio .wrPack{padding:10px}#wmRadio #wrTest{padding:0 9px}}
 @media(forced-colors:active){#wmRadio #wrEnabled{appearance:auto}#wmRadio #wrEnabled:before{display:none}}
 </style>
-<button id="wmRadioLaunch" type="button" hidden aria-haspopup="dialog" aria-controls="wmRadio" title="Radio">
+<button id="wmRadioLaunch" class="utility" type="button" hidden aria-haspopup="dialog" aria-controls="wmRadio" title="Radio">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>
  <span>Radio</span>
 </button>

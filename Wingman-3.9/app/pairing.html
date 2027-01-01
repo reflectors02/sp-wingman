@@ -1,5 +1,5 @@
 <style>
-#macPairing{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:14px 20px;margin:0 0 12px;border:1px solid var(--edge,#84968c70);border-radius:12px;background:color-mix(in srgb,currentColor 3%,transparent);color:inherit}
+#macPairing{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:18px var(--pad);border-bottom:1px solid var(--edge);background:var(--card);color:inherit}
 #macPairing[hidden],#macPairing [hidden]{display:none!important}
 #macPairing .macCopy{flex:1 1 320px;min-width:0}
 #macPairing .macTitle,#macPairing .macTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -9,15 +9,15 @@
 #macPairing #macSaved{font:500 12px/1.45 var(--mono,monospace);opacity:.85}
 #macPairing p{margin:3px 0 0;font-size:13px;line-height:1.45;overflow-wrap:anywhere;color:inherit;opacity:.82}
 #macPairing .macTools{max-width:100%;min-width:0}
-#macPairing :is(select,button){min-width:0;min-height:36px;border-radius:8px;font:550 13px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:0;padding:0 12px}
+#macPairing :is(select,button){min-width:0;min-height:36px;border-radius:5px;font:550 13px/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:0;padding:0 12px}
 #macPairing select{width:clamp(215px,24vw,325px);max-width:100%;padding:0 8px;background:transparent;border:1px solid var(--edge,#84968c70);border-color:color-mix(in srgb,currentColor 24%,transparent);color:inherit;text-overflow:ellipsis;cursor:pointer}
 #macPairing option{background:Canvas;color:CanvasText;font:14px "Segoe UI",system-ui,sans-serif}
-#macPairing .macAction{color:#092620;background:#65e1c5;border:1px solid #65e1c5;white-space:nowrap}
-#macPairing .macAction:hover:enabled{background:#95f0d9}
+#macPairing .macAction{color:#191411;background:var(--accent);border:1px solid var(--accent);white-space:nowrap}
+#macPairing .macAction:hover:enabled{background:#ff935f}
 #macPairing #forgetMac{background:transparent;border-color:var(--edge,#84968c70);color:inherit}
 #macPairing #forgetMac:hover:enabled{border-color:currentColor}
 #macPairing :disabled{cursor:default;opacity:.55}
-#macPairing :focus-visible{outline:2px solid #65e1c5;outline-offset:3px}
+#macPairing :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @media(max-width:790px){
  #macPairing{padding:13px 14px}
  #macPairing .macTools{width:100%}
