@@ -1,0 +1,174 @@
+<style>
+#wmRadioLaunch{background:transparent;min-height:35px;padding:0 12px}
+#wmRadioLaunch[data-active=true]{color:var(--mint);background:var(--teal);border-color:#226759}
+#wmRadioLaunch:hover:enabled{background:#213545}
+#wmRadio{width:min(424px,calc(100% - 24px));max-width:none;max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;padding:22px 24px;border:1px solid var(--hi);border-radius:20px;background:var(--card);color:var(--text);box-shadow:0 22px 90px #0007}
+#wmRadio::backdrop{background:#040b1375;backdrop-filter:blur(3px)}
+#wmRadio h2{font-size:23px;letter-spacing:-.035em;outline:none}
+#wmRadio svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#wmRadio button{min-height:40px}
+#wmRadio #wrClose{min-height:34px;width:34px;background:transparent;border:none;padding:0;margin-right:-6px;color:var(--muted)}
+#wmRadio #wrHelp{margin-top:4px}
+#wmRadio #wrControls{padding:0;border:none;margin:16px 0 0;min-width:0}
+#wmRadio label{font-weight:550;cursor:pointer}
+#wmRadio .wrSwitch{border-top:1px solid var(--edge);padding-top:16px;margin-bottom:12px}
+#wmRadio #wrEnabled{appearance:none;width:38px;height:22px;border:1px solid #647b8d;background:#34495c;border-radius:12px;margin:0;padding:3px;cursor:pointer}
+#wmRadio #wrEnabled:before{content:"";display:block;border-radius:50%;width:14px;height:14px;background:var(--text)}
+#wmRadio #wrEnabled:checked{background:var(--mint);border-color:var(--mint)}
+#wmRadio #wrEnabled:checked:before{transform:translateX(16px);background:var(--back)}
+#wmRadio output,#wmRadio #wrCount{font:500 13px var(--mono);color:var(--mint)}
+#wmRadio #wrVolume{--lo:0%;margin:6px 0 14px}
+#wmRadio .wrPack{background:var(--well);border:1px solid var(--edge);border-radius:12px;padding:10px 14px 14px}
+#wmRadio #wrRefresh{min-height:32px;font-size:12px;padding:0 8px}
+#wmRadio #wrHint{margin-top:8px;overflow-wrap:anywhere}
+#wmRadio code{font:12px var(--mono);color:var(--text)}
+#wmRadio .wrPreview{margin-top:12px;gap:8px}
+#wmRadio select{flex:1;width:0;min-width:0;font-size:13px;height:40px;background:var(--card);border:1px solid var(--hi);border-radius:9px;padding:0 6px}
+#wmRadio #wrMessage{margin-top:10px;overflow-wrap:anywhere}
+#wmRadio #wrError{color:var(--danger);margin-top:8px}
+#wmRadio #wrError:empty{display:none}
+#wmRadio #wrSave{margin-top:16px;width:100%;color:#092620;background:var(--mint);border:none}
+#wmRadio #wrSave:hover:enabled{filter:brightness(1.08)}
+@media(max-width:860px){#wmRadioLaunch{padding:0 8px}}
+@media(max-width:540px){#wmRadioLaunch{min-height:38px;padding:0}#wmRadioLaunch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:420px),(max-height:610px){#wmRadio{padding:15px}#wmRadio .wrPack{padding:10px}#wmRadio #wrTest{padding:0 9px}}
+@media(forced-colors:active){#wmRadio #wrEnabled{appearance:auto}#wmRadio #wrEnabled:before{display:none}}
+</style>
+<button id="wmRadioLaunch" type="button" hidden aria-haspopup="dialog" aria-controls="wmRadio" title="Radio">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></svg>
+ <span>Radio</span>
+</button>
+<dialog id="wmRadio" aria-labelledby="wrTitle" aria-describedby="wrHelp">
+ <div class="row">
+  <h2 id="wrTitle" tabindex="-1" autofocus>Wingman radio</h2>
+  <button id="wrClose" type="button" aria-label="Close radio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+ </div>
+ <p id="wrHelp">Each call plays its takes in shuffled order. You can preview them on this PC even with the radio off.</p>
+ <fieldset id="wrControls" disabled>
+  <label class="row wrSwitch">Enable in flight<input id="wrEnabled" type="checkbox" role="switch"></label>
+  <label class="row" for="wrVolume">Volume<output id="wrLevel" for="wrVolume"></output></label>
+  <input id="wrVolume" type="range" min="0" max="100" step="1">
+  <div class="wrPack">
+   <div class="row">
+    <span id="wrCount">Checking recordings…</span>
+    <button id="wrRefresh" type="button">Refresh</button>
+   </div>
+   <p id="wrHint" hidden>Drag your generated <code>Output\Takes</code> folder onto <code>IMPORT_VOICES.cmd</code>, then choose Refresh. Calls without recordings stay silent.</p>
+   <div class="row wrPreview">
+    <select id="wrEvent" aria-label="Call to preview">
+     <option value="test">Radio check</option>
+     <option value="join">Joining</option>
+     <option value="formed">In formation</option>
+     <option value="left">Left wing</option>
+     <option value="right">Right wing</option>
+     <option value="trail">Trail</option>
+     <option value="lost">Contact lost</option>
+     <option value="rejoin">Rejoining</option>
+     <option value="pause">Pause</option>
+     <option value="resume">Resume</option>
+    </select>
+    <button id="wrTest" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8Z"/></svg>Preview</button>
+   </div>
+   <p id="wrMessage" role="status"></p>
+  </div>
+ </fieldset>
+ <p id="wrError" role="alert"></p>
+ <button id="wrSave" type="button" disabled>Save settings</button>
+</dialog>
+<script>
+(function(){
+ 'use strict';
+ const launch=document.getElementById('wmRadioLaunch'),dialog=document.getElementById('wmRadio');
+ const phone=document.getElementById('wmPhoneLaunch');
+ if(location.hostname!=='127.0.0.1'||location.protocol!=='http:'||!phone||phone.hidden||!dialog.showModal)return;
+ phone.before(launch);
+ launch.hidden=false;
+ const el=id=>document.getElementById('wr'+id);
+ const enabled=el('Enabled'),volume=el('Volume'),select=el('Event'),save=el('Save'),test=el('Test');
+ const options=Array.from(select.options,o=>({o,name:o.textContent}));
+ let loaded=false,ready=false,current,timer;
+ function controls(){
+   const level=volume.value+'%';
+   el('Level').textContent=level;
+   volume.style.setProperty('--hi',level);
+   volume.setAttribute('aria-valuetext',level);
+   test.disabled=!ready||!select.value||volume.value==='0';
+ }
+ function show(s,action){
+   if(typeof s?.enabled!=='boolean'||typeof s.ready!=='boolean'||!Number.isInteger(s.volume)||
+      s.volume<0||s.volume>100||!options.every(({o})=>[0,1,2,3].includes(s.counts?.[o.value])))throw Error();
+   // Refresh availability and feedback without disturbing unsaved edits.
+   if(!loaded||action==='save'){
+     enabled.checked=s.enabled;
+     volume.value=s.volume;
+     loaded=true;
+   }
+   ready=s.ready;
+   launch.dataset.active=String(s.enabled&&ready);
+   let total=0;
+   for(const {o,name} of options){
+     const n=s.counts[o.value];
+     total+=n;
+     o.disabled=!n;
+     const label=name+' · '+n+(n===1?' take':' takes');
+     if(o.textContent!==label)o.textContent=label;
+   }
+   if(!s.counts[select.value])select.value=options.find(({o})=>!o.disabled)?.o.value||'';
+   select.disabled=!total;
+   el('Count').textContent=total+' / 30 takes';
+   el('Hint').hidden=total===30;
+   const note=ready?s.message:'Windows audio is unavailable.';
+   if(el('Message').textContent!==note)el('Message').textContent=note;
+   controls();
+ }
+ async function sync(action){
+   clearTimeout(timer);
+   current?.abort();
+   const request=current=new AbortController();
+   const timeout=setTimeout(()=>request.abort(),5000);
+   const config={cache:'no-store',signal:request.signal};
+   if(action){
+     const body={action,volume:+volume.value};
+     if(action==='save')body.enabled=enabled.checked;
+     else body.event=select.value;
+     Object.assign(config,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+     el('Controls').disabled=save.disabled=true;
+   }
+   try{
+     const response=await fetch('radio',config),s=await response.json();
+     if(request!==current)return;
+     if(!response.ok||s?.error)throw Error();
+     show(s,action);
+     el('Error').textContent='';
+     if(action==='save')save.textContent='Saved';
+   }catch{
+     if(request===current)el('Error').textContent=action==='save'?'Save unconfirmed. Reopen Radio to check your settings.':
+       action==='test'?'Preview unavailable. Check the recordings and audio output.':'Cannot reach the radio. Retrying…';
+   }finally{
+     clearTimeout(timeout);
+     if(request===current){
+       current=null;
+       el('Controls').disabled=save.disabled=!loaded;
+       if(dialog.open)timer=setTimeout(()=>sync(),action==='test'?400:3000);
+     }
+   }
+ }
+ launch.onclick=()=>{
+   loaded=false;
+   el('Controls').disabled=save.disabled=true;
+   el('Count').textContent='Checking recordings…';
+   el('Hint').hidden=true;
+   el('Message').textContent=el('Error').textContent='';
+   save.textContent='Save settings';
+   dialog.showModal();
+   sync();
+ };
+ enabled.oninput=volume.oninput=()=>{controls();save.textContent='Save settings'};
+ select.onchange=controls;
+ el('Refresh').onclick=()=>sync();
+ el('Close').onclick=()=>dialog.close();
+ dialog.onclose=()=>{clearTimeout(timer);current?.abort();current=null;launch.focus()};
+ test.onclick=()=>sync('test');
+ save.onclick=()=>sync('save');
+})();
+</script>
